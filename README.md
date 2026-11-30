@@ -47,6 +47,8 @@ Dans `projects.list` des deux fichiers de contenu. Champs utiles :
 - `start` et `end` (AAAA-MM-JJ) : les dates montrées dans la chronologie. Sans elles, le site prend celles du dépôt GitHub (premier commit, dernier push), qui sous-estiment souvent le temps passé.
 - `site` : l'adresse du projet en ligne ; un bouton « Voir le site » apparaît sur sa page.
 - `cover.focus` : le cadrage de la couverture, par exemple `"50% 42%"`.
+- `photos` : une rangée de photos sur la page du projet, même format que les photos d'une expérience (`stem`, `w`, `h`, `alt`, `caption`), fichiers dans `assets/photos/`.
+- `video` : une vidéo sur la page du projet, `{"src": "/assets/video/nom.mp4", "poster": "/assets/video/nom.jpg", "w": 1920, "h": 1080, "alt": "…", "caption": "…"}`.
 
 ## Mangas, logos de certifications
 

@@ -552,6 +552,11 @@ html:not(.js) .shelf__nav, .shelf:not(:has(.marquee.is-live)) .shelf__nav { disp
 .pp__gallery .shot img { aspect-ratio: 3 / 2; object-fit: cover; }
 .pp__gallery--3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; max-width: 620px; }
 .pp__gallery--3 .shot img { aspect-ratio: 4 / 5; }
+.pp__gallery--row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+@media (max-width: 619px) { .pp__gallery--row { grid-template-columns: minmax(0, 1fr); } }
+.pp__gallery--row .shot img { border-radius: 14px; }
+.pp__video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #0b0a10; box-shadow: 0 0 0 1px var(--line); }
+.pp__video figcaption { margin-top: 0.7rem; font-family: var(--mono); font-size: 0.72rem; line-height: 1.45; color: var(--muted); }
 .pp__side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-content: start; }
 .pp__norepo { padding: 0.8rem 1rem; border: 1px dashed var(--line-2); border-radius: 14px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-align: center; }
 .side__row, .side__block { padding-block: 1.1rem; border-top: 1px solid var(--line); }

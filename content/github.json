@@ -1,52 +1,52 @@
 {
  "login": "BuildRunnerFr",
- "synced": "2026-11-27",
+ "synced": "2026-11-30",
  "account_opened": "2026-06-02",
- "repos": 12,
- "public_repos": 6,
- "contributions": 198,
- "active_days": 19,
+ "repos": 13,
+ "public_repos": 7,
+ "contributions": 471,
+ "active_days": 22,
  "best_day": {
-  "date": "2026-11-20",
-  "count": 60
+  "date": "2026-11-28",
+  "count": 143
  },
  "languages_count": 11,
  "languages": [
   [
    "Python",
-   45.8
+   35.7
   ],
   [
    "TypeScript",
-   27.3
-  ],
-  [
-   "HTML",
-   8.7
+   27.4
   ],
   [
    "JavaScript",
-   5.9
+   15.5
+  ],
+  [
+   "HTML",
+   7.7
   ],
   [
    "CSS",
-   5.1
+   5.4
   ],
   [
    "other",
-   7.2
+   8.3
   ]
  ],
  "language_repos": {
   "Python": 7,
-  "TypeScript": 4,
-  "CSS": 6,
+  "TypeScript": 5,
+  "CSS": 7,
   "PLpgSQL": 2,
-  "HTML": 5,
-  "JavaScript": 5,
+  "HTML": 6,
+  "JavaScript": 7,
   "PHP": 1,
   "Dockerfile": 2,
-  "Shell": 3,
+  "Shell": 5,
   "HCL": 1,
   "Makefile": 1
  },
@@ -72,7 +72,7 @@
   },
   "attest": {
    "created": "2026-11-02",
-   "pushed": "2026-11-12",
+   "pushed": "2026-11-27",
    "languages": [
     [
      "Python",
@@ -143,23 +143,50 @@
   },
   "BuildRunnerFr.github.io": {
    "created": "2026-11-24",
-   "pushed": "2026-11-27",
+   "pushed": "2026-11-30",
    "languages": [
     [
      "HTML",
-     70.4
-    ],
-    [
-     "Python",
-     10.8
+     67.6
     ],
     [
      "CSS",
-     10.7
+     12.5
+    ],
+    [
+     "Python",
+     11.6
     ],
     [
      "JavaScript",
-     8.1
+     8.2
+    ]
+   ],
+   "branch": "main"
+  },
+  "Deezer-Hackathon": {
+   "created": "2026-11-28",
+   "pushed": "2026-11-30",
+   "languages": [
+    [
+     "Python",
+     34.0
+    ],
+    [
+     "JavaScript",
+     29.6
+    ],
+    [
+     "TypeScript",
+     29.4
+    ],
+    [
+     "CSS",
+     6.0
+    ],
+    [
+     "HTML",
+     0.8
     ]
    ],
    "branch": "main"
@@ -183,12 +210,12 @@
    "2026-09-16"
   ],
   [
-   "2026-11-15",
-   "2026-11-15"
-  ],
-  [
    "2026-11-23",
    "2026-11-24"
+  ],
+  [
+   "2026-11-30",
+   "2026-11-30"
   ]
  ],
  "days": [
@@ -910,7 +937,19 @@
   ],
   [
    "2026-11-27",
-   9
+   14
+  ],
+  [
+   "2026-11-28",
+   143
+  ],
+  [
+   "2026-11-29",
+   118
+  ],
+  [
+   "2026-11-30",
+   7
   ]
  ]
 }

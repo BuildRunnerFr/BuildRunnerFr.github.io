@@ -920,6 +920,18 @@ def project_page(c, gh, p, prev, nxt, alt_path):
     if p.get("photo"):
         ph = p["photo"]
         gallery = '<div class="pp__gallery reveal">' + photo(ph["stem"], ph["w"], ph["h"], ph, "(min-width: 960px) 700px, 66vw", "shot") + "</div>"
+    if p.get("photos"):
+        gallery = '<div class="pp__gallery pp__gallery--row reveal">' + "".join(
+            photo(ph["stem"], ph["w"], ph["h"], ph, "(min-width: 960px) 340px, (min-width: 620px) 46vw, 90vw", "shot") for ph in p["photos"]
+        ) + "</div>"
+    video = ""
+    if p.get("video"):
+        v = p["video"]
+        video = (
+            f'<figure class="pp__video reveal"><video controls muted playsinline preload="metadata" poster="{v["poster"]}" '
+            f'width="{v["w"]}" height="{v["h"]}" aria-label="{escape(v["alt"])}"><source src="{v["src"]}" type="video/mp4"></video>'
+            f'<figcaption>{v["caption"]}</figcaption></figure>'
+        )
     if p.get("gallery"):
         org = next(it for it in c["experience"]["items"] if it["logo"] == p["gallery"])
         gallery = '<div class="pp__gallery pp__gallery--3 reveal">' + "".join(
@@ -964,6 +976,7 @@ def project_page(c, gh, p, prev, nxt, alt_path):
         <p class="pp__sum">{p["desc"]}</p>
         <ul class="hl hl--big">{hl}</ul>
         {part}
+        {video}
         {gallery}
         {note}
         {readme}

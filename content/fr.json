@@ -719,6 +719,88 @@
     },
     "list": [
       {
+        "logos": [
+          [
+            "deezer",
+            "Deezer"
+          ]
+        ],
+        "kind": "team",
+        "tags": [
+          "TypeScript",
+          "Node.js",
+          "Gradium",
+          "Gemini",
+          "SDK Deezer",
+          "Python"
+        ],
+        "url": "https://github.com/BuildRunnerFr/Deezer-Hackathon",
+        "slug": "parle-a-deezer",
+        "cats": [
+          "ia",
+          "web"
+        ],
+        "status": "done",
+        "repo": "Deezer-Hackathon",
+        "key": "deezer",
+        "start": "2026-11-28",
+        "end": "2026-11-29",
+        "name": "Parle à Deezer",
+        "tagline": "Un agent vocal dans l'appli de musique",
+        "context": "Hackathon Deezer × Unaite",
+        "period": "Nov. 2026",
+        "desc": "Un agent vit dans l'appli Deezer, derrière un bouton. On lui parle ou on lui fredonne un air, et il agit : il retrouve un titre, trace un voyage musical de Paris à São Paulo, présente un artiste à voix haute, mélange les goûts d'un groupe. Les artistes sont placés sur une carte, la galaxie, où ceux qui se ressemblent à l'écoute sont voisins.",
+        "part": "La voix de l'agent : écoute et parole avec Gradium, compréhension des demandes avec Gemini et un modèle de secours, et la fiche d'artiste « C'est qui ? », écrite à partir de sources vérifiées puis lue à voix haute. Sur le second sujet du hackathon, la complétion de playlists, j'ai fait tourner des modèles sur deux machines pour l'équipe.",
+        "highlights": [
+          "Agent vocal qui pilote l'appli",
+          "Un air fredonné retrouvé",
+          "Construit en un week-end, à quatre"
+        ],
+        "readme_keep": [
+          "En deux mots",
+          "Comment ça marche",
+          "Le track 2"
+        ],
+        "cover": {
+          "src": "/assets/parle-a-deezer-voyage.webp",
+          "w": 1600,
+          "h": 1000,
+          "focus": "50% 34%",
+          "alt": "L'appli : un voyage de Paris à São Paulo tracé en violet sur la galaxie des artistes, avec sa playlist de neuf titres à droite"
+        },
+        "video": {
+          "src": "/assets/video/parle-a-deezer.mp4",
+          "poster": "/assets/video/parle-a-deezer.jpg",
+          "w": 1920,
+          "h": 1080,
+          "alt": "Vidéo de présentation de Parle à Deezer, 32 secondes, sans son",
+          "caption": "La solution en 32 secondes (sans son)"
+        },
+        "photos": [
+          {
+            "stem": "deezer-pitch",
+            "w": 1400,
+            "h": 935,
+            "alt": "Deux membres de l'équipe présentent le projet, l'un au micro, l'appli projetée à droite",
+            "caption": "Le pitch devant le jury"
+          },
+          {
+            "stem": "deezer-salle",
+            "w": 1400,
+            "h": 935,
+            "alt": "L'équipe présente le projet devant la salle, l'appli projetée à l'écran",
+            "caption": "Quatre minutes pour montrer l'appli qui tourne"
+          },
+          {
+            "stem": "deezer-build",
+            "w": 1400,
+            "h": 935,
+            "alt": "Ethan Blombou devant son ordinateur portable, concentré, la main sur le menton",
+            "caption": "Pendant le week-end de construction"
+          }
+        ]
+      },
+      {
         "name": "TRIAD",
         "tagline": "Audit cyber NIS2 contradictoire",
         "context": "Hackathon Deloitte × Google Cloud",

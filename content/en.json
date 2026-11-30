@@ -719,6 +719,88 @@
     },
     "list": [
       {
+        "logos": [
+          [
+            "deezer",
+            "Deezer"
+          ]
+        ],
+        "kind": "team",
+        "tags": [
+          "TypeScript",
+          "Node.js",
+          "Gradium",
+          "Gemini",
+          "SDK Deezer",
+          "Python"
+        ],
+        "url": "https://github.com/BuildRunnerFr/Deezer-Hackathon",
+        "slug": "parle-a-deezer",
+        "cats": [
+          "ia",
+          "web"
+        ],
+        "status": "done",
+        "repo": "Deezer-Hackathon",
+        "key": "deezer",
+        "start": "2026-11-28",
+        "end": "2026-11-29",
+        "name": "Parle à Deezer",
+        "tagline": "A voice agent inside the music app",
+        "context": "Deezer × Unaite hackathon",
+        "period": "Nov 2026",
+        "desc": "An agent lives inside the Deezer app, behind a button. You talk to it or hum a tune, and it acts: it finds a track, draws a musical journey from Paris to São Paulo, introduces an artist out loud, blends a group's tastes. Artists sit on a map, the galaxy, where those that sound alike are neighbours.",
+        "part": "The agent's voice: listening and speaking with Gradium, understanding requests with Gemini and a fallback model, and the “Who is this?” artist card, written from verified sources then read aloud. On the hackathon's second challenge, playlist completion, I ran models on two machines for the team.",
+        "highlights": [
+          "Voice agent that drives the app",
+          "Finds a hummed tune",
+          "Built in a weekend, by four"
+        ],
+        "readme_keep": [
+          "En deux mots",
+          "Comment ça marche",
+          "Le track 2"
+        ],
+        "cover": {
+          "src": "/assets/parle-a-deezer-voyage.webp",
+          "w": 1600,
+          "h": 1000,
+          "focus": "50% 34%",
+          "alt": "The app: a journey from Paris to São Paulo drawn in purple across the galaxy of artists, with its nine-track playlist on the right"
+        },
+        "video": {
+          "src": "/assets/video/parle-a-deezer.mp4",
+          "poster": "/assets/video/parle-a-deezer.jpg",
+          "w": 1920,
+          "h": 1080,
+          "alt": "Presentation video of Parle à Deezer, 32 seconds, no sound",
+          "caption": "The solution in 32 seconds (no sound, captions in French)"
+        },
+        "photos": [
+          {
+            "stem": "deezer-pitch",
+            "w": 1400,
+            "h": 935,
+            "alt": "Two team members present the project, one holding the microphone, the app projected on the right",
+            "caption": "The pitch in front of the jury"
+          },
+          {
+            "stem": "deezer-salle",
+            "w": 1400,
+            "h": 935,
+            "alt": "The team presents the project to the room, the app projected on screen",
+            "caption": "Four minutes to show the app running"
+          },
+          {
+            "stem": "deezer-build",
+            "w": 1400,
+            "h": 935,
+            "alt": "Ethan Blombou at his laptop, focused, hand on his chin",
+            "caption": "During the build weekend"
+          }
+        ]
+      },
+      {
         "name": "TRIAD",
         "tagline": "Adversarial NIS2 cyber audit",
         "context": "Deloitte × Google Cloud hackathon",
