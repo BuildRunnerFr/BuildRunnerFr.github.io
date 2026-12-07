@@ -1,8 +1,8 @@
-# buildrunnerfr.github.io
+# ethanblombou.com
 
-Site personnel d'Ethan Blombou : <https://buildrunnerfr.github.io> (français) et <https://buildrunnerfr.github.io/en/> (anglais).
+Site personnel d'Ethan Blombou : <https://ethanblombou.com> (français) et <https://ethanblombou.com/en/> (anglais).
 
-Site statique sans framework, publié par GitHub Pages depuis la branche `main`.
+Site statique sans framework, publié par Cloudflare Pages à chaque fusion dans la branche `main`. L'adresse du site est réglée par `SITE`, en haut de `build.py`.
 
 ## Ce que contient le site
 

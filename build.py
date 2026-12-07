@@ -14,7 +14,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SITE = "https://buildrunnerfr.github.io"
+SITE = "https://ethanblombou.com"
 EMAIL = "ethancte@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/ethan-blombou"
 GITHUB = "https://github.com/BuildRunnerFr"
@@ -595,7 +595,7 @@ def home(c, gh):
     rows += [dict(r, title=r["name"]) for r in stt.get("gantt_extra", [])]
     site_repo = gh["public"].get("BuildRunnerFr.github.io")
     if site_repo:
-        rows.append({"name": "Ce site" if lang == "fr" else "This site", "start": site_repo["created"], "end": "", "cat": "web", "title": "buildrunnerfr.github.io"})
+        rows.append({"name": "Ce site" if lang == "fr" else "This site", "start": site_repo["created"], "end": "", "cat": "web", "title": SITE.split("//")[1]})
     for s, e in gh["private"]:
         rows.append({"name": ui["private_repo"], "start": s, "end": e, "cat": "private", "title": ui["private_repo"]})
     g_first, g_last = min(r["start"] for r in rows), date.today().isoformat()
