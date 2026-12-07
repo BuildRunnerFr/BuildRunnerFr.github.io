@@ -6,6 +6,7 @@ content/github.json (relevés par tools/github_stats.py).
 Après une modification :  python3 build.py
 Aucune dépendance : bibliothèque standard uniquement.
 """
+import hashlib
 import json
 import re
 import struct
@@ -22,6 +23,16 @@ CV = "/assets/cv-ethan-blombou.pdf"
 SECTIONS = ["about", "skills", "journey", "projects", "stats", "life", "contact"]
 THEME = "#ffffff"             # couleur de la barre du navigateur sur téléphone (fond du thème clair)
 THEME_CHOICE = False          # False : thème clair pour tout le monde, sans bouton ; True : le visiteur choisit
+
+
+def asset(path):
+    """Adresse d'un fichier de style ou de script, suivie d'un numéro tiré de son contenu.
+    Le numéro change quand le fichier change : le navigateur d'un visiteur déjà venu recharge
+    alors le fichier tout de suite, au lieu de garder l'ancien en mémoire pendant des heures."""
+    digest = hashlib.sha256((ROOT / path.lstrip("/")).read_bytes()).hexdigest()[:10]
+    return f"{path}?v={digest}"
+
+
 ICONS = '<link rel="icon" href="/favicon-v4.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-v4-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon-v4.png">'
 
 
@@ -279,7 +290,7 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
     can_play = "true" if page == "home" else "false"
     theme_js = "t==='dark'?'dark':'light'" if THEME_CHOICE else "'light'"
     theme_btn = f'<button class="tool tool--theme" type="button" data-theme-toggle aria-label="{escape(ui["theme"])}">{SVG["moon"]}{SVG["sun"]}</button>' if THEME_CHOICE else ""
-    script_tags = "".join(f'<script src="/assets/js/{s}.js" defer></script>' for s in scripts)
+    script_tags = "".join(f'<script src="{asset(f"/assets/js/{s}.js")}" defer></script>' for s in scripts)
     return f"""<!doctype html>
 <html lang="{lang}" data-theme="light">
 <head>
@@ -305,7 +316,7 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
 <meta property="og:image:alt" content="Ethan Blombou">
 <meta name="twitter:card" content="summary_large_image">
 {ICONS}
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="{asset("/assets/css/style.css")}">
 <script>(function(){{var d=document.documentElement,h=location.hash.slice(1),m=null,t=null;d.classList.add('js');try{{m=localStorage.getItem('mode');t=localStorage.getItem('theme')}}catch(e){{}}d.setAttribute('data-theme',{theme_js});if(h==='jeu'||h==='play')m='play';else if(h)m='classic';d.setAttribute('data-mode',m==='play'&&{can_play}?'play':'classic')}})()</script>
 {extra_head}</head>
 <body class="page--{page}">
@@ -968,7 +979,7 @@ def render_404(c):
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="{THEME}">
 {ICONS}
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="{asset("/assets/css/style.css")}">
 </head>
 <body class="nf">
 <main class="nf__in">
@@ -977,7 +988,7 @@ def render_404(c):
   <p class="nf__text">{ui["nf_text"]}</p>
   <p><a class="btn btn--accent" href="/">{ui["nf_back"]}{SVG["arrow"]}</a></p>
 </main>
-<script src="/assets/js/pixel.js" defer></script>
+<script src="{asset("/assets/js/pixel.js")}" defer></script>
 </body>
 </html>
 """

@@ -20,6 +20,8 @@ python3 build.py
 
 Aucune dépendance : Python 3 standard. Pour prévisualiser : `python3 -m http.server 4173`.
 
+Relancer aussi `python3 build.py` après avoir modifié un script (`assets/js/`) ou la feuille de style : les pages appellent ces fichiers avec un numéro tiré de leur contenu (`main.js?v=…`), pour que le navigateur d'un visiteur déjà venu recharge la nouvelle version tout de suite.
+
 ## Mettre à jour les données GitHub
 
 Les chiffres, les dates et les langages des dépôts (`content/github.json`) sont un relevé daté. Pour le refaire (il faut l'outil `gh`, connecté au compte) :
