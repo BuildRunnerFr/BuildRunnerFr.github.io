@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://buildrunnerfr.github.io/</loc></url>
+  <url><loc>https://buildrunnerfr.github.io/projets/nodehop/</loc></url>
+  <url><loc>https://buildrunnerfr.github.io/projets/amnesia/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/projets/parle-a-deezer/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/projets/triad/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/projets/attest/</loc></url>
@@ -8,6 +10,8 @@
   <url><loc>https://buildrunnerfr.github.io/projets/clair/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/projets/turtlescope/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/en/</loc></url>
+  <url><loc>https://buildrunnerfr.github.io/en/projects/nodehop/</loc></url>
+  <url><loc>https://buildrunnerfr.github.io/en/projects/amnesia/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/en/projects/parle-a-deezer/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/en/projects/triad/</loc></url>
   <url><loc>https://buildrunnerfr.github.io/en/projects/attest/</loc></url>
