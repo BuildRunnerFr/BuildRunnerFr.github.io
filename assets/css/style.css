@@ -337,7 +337,6 @@ html:not(.js) .netcap { display: none; }
 .pc__tagline { margin-top: 0.35rem; color: var(--muted); }
 .pc .tags { margin-top: 1rem; }
 /* classement, posé sur la couverture */
-.pc__rank { position: absolute; border-radius: 999px; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; }
 /* le projet mis en avant : toute la largeur, la couverture à gauche */
 .pc--feat { grid-column: 1 / -1; }
 .pc--feat .pc__name { font-size: clamp(2rem, 4.6vw, 3.1rem); }
@@ -818,8 +817,6 @@ body { line-height: 1.6; letter-spacing: -0.006em; }
 .pc:nth-child(4n) .pc__cover { background-position: 20% 20%; }
 .pc__img { min-height: 0; border-radius: 8px; box-shadow: 0 0 0 1px rgba(20, 18, 46, 0.1), 0 20px 34px -20px rgba(20, 18, 46, 0.55); }
 
-.pc__cover:has(.pc__rank) { padding-top: 2.75rem; }
-.pc__rank { display: inline-flex; align-items: center; gap: 0.4rem; top: 0.7rem; left: 0.7rem; padding: 0.26rem 0.7rem 0.26rem 0.5rem; background: var(--ink); color: #ffffff; box-shadow: none; --px-ink: #ffffff; --px-a: #ffd27a; --px-l: #fff1c9; }
 .pc__name { font-weight: 600; letter-spacing: -0.035em; }
 .pc__go { color: var(--ink); }
 .pc__points li::before { top: 0.6em; width: 6px; height: 6px; border-radius: 0; }
@@ -890,7 +887,6 @@ body { line-height: 1.6; letter-spacing: -0.006em; }
 /* une photo de projet peut remplir toute sa tuile */
 .pc__cover--bleed { padding: 0; background: var(--wash); }
 .pc__cover--bleed .pc__img { border-radius: 0; box-shadow: none; }
-.pc__cover--bleed:has(.pc__rank) { padding-top: 0; }
 
 /* classement et lots gagnés, sur une plaque large */
 .pc__plate--wide { width: min(86%, 400px); aspect-ratio: auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: clamp(0.9rem, 2vw, 1.5rem); padding: clamp(1rem, 2.2vw, 1.5rem) clamp(1.1rem, 2.4vw, 1.7rem); border-radius: 22px; text-align: left; }
@@ -933,3 +929,21 @@ a.ct__in { transition: background-color 0.25s; }
 /* une photo seule dans une page projet reste petite : c'est un souvenir, pas le sujet */
 .pp__gallery:not(.pp__gallery--row):not(.pp__gallery--3) { max-width: 320px; }
 .pp__gallery:not(.pp__gallery--row):not(.pp__gallery--3) .shot img { border-radius: 14px; }
+
+/* classement d'un hackathon : une étiquette sous l'image sur l'accueil, un bloc sombre en haut de la page du projet */
+.pc__award { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; max-width: 100%; margin-top: 1.1rem; padding: 0.34rem 0.85rem 0.34rem 0.6rem; background: var(--dark); color: rgba(255, 255, 255, 0.82); border-radius: 999px; font-size: 0.8rem; line-height: 1.3; --px-ink: #ffffff; --px-a: #ffd27a; --px-l: #fff1c9; }
+.pc__award b { font-weight: 600; color: #ffffff; }
+.pc__award + .pc__meta { margin-top: 0.85rem; }
+.award { display: grid; gap: clamp(1.2rem, 2.4vw, 1.7rem); padding: clamp(1.3rem, 3vw, 2.1rem); background: var(--dark); color: #ffffff; border-radius: var(--tile-r); --px-ink: #ffffff; --px-a: #ffd27a; --px-l: #fff1c9; }
+.award__head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 2.6vw, 1.8rem); }
+.award__head .pix { width: clamp(52px, 8vw, 76px); height: auto; }
+.award__text { display: grid; gap: 0.3rem; }
+.award__kicker { font-family: var(--mono); font-size: 0.72rem; color: var(--spark); }
+.award__place { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; letter-spacing: -0.045em; }
+.award__event { margin-top: 0.35rem; font-size: 1.02rem; line-height: 1.4; color: rgba(255, 255, 255, 0.86); }
+.award__event b { font-weight: 600; color: #ffffff; }
+.award__detail { font-size: 0.9rem; color: var(--muted-on-dark); }
+.award__prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-top: clamp(1rem, 2vw, 1.4rem); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.award__prizes li { display: grid; gap: 0.15rem; }
+.award__prizes b { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.05; letter-spacing: -0.04em; }
+.award__prizes span { font-size: 0.86rem; color: var(--muted-on-dark); }

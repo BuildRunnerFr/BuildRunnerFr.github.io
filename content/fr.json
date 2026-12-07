@@ -86,7 +86,8 @@
     },
     "site": "Voir le site",
     "site_short": "clairfinances.com",
-    "theme": "Changer de thème, clair ou sombre"
+    "theme": "Changer de thème, clair ou sombre",
+    "hackathon": "Hackathon"
   },
   "nav": {
     "home": "Accueil",
@@ -754,7 +755,7 @@
       {
         "name": "Amnesia",
         "tagline": "Des agents qui évitent les ruptures de stock",
-        "context": "Hackathon Mistral × ClickHouse · 3e",
+        "context": "Hackathon Mistral AI × ClickHouse · 3e",
         "logos": [],
         "kind": "team",
         "desc": "Amnesia prévoit les ruptures de stock sur les ventes Walmart M5, soit 59,2 millions de lignes dans ClickHouse. Des agents proposent ensuite des transferts entre magasins, puis des commandes fournisseur. La prévision vient du modèle Timestral, les quantités sont calculées par le code, jamais par le modèle de langage, et rien ne part sans validation humaine. Construit en une journée, à cinq.",
@@ -771,8 +772,6 @@
         "url": "https://github.com/Hackaton-Amnesia/Amnesia",
         "period": "5 déc. 2026",
         "highlights": [
-          "3e du hackathon",
-          "1 000 $ de crédits Mistral AI et 1 400 $ de crédits ClickHouse",
           "28 % d'erreur de prévision en moins que la méthode naïve",
           "Deux validations humaines avant toute action"
         ],
@@ -797,11 +796,13 @@
           "prizes": [
             [
               "1 000 $",
-              "de crédits Mistral AI"
+              "de crédits Mistral AI",
+              "Crédits Mistral AI"
             ],
             [
               "1 400 $",
-              "de crédits ClickHouse"
+              "de crédits ClickHouse",
+              "Crédits ClickHouse"
             ]
           ]
         },
@@ -823,7 +824,12 @@
             "Le résultat",
             "Construit en une journée, à cinq. Notre prévision se trompe 28 % de moins que la méthode simple qui sert de référence. Nous avons terminé 3e, avec 1 000 $ de crédits Mistral AI et 1 400 $ de crédits ClickHouse."
           ]
-        ]
+        ],
+        "award": {
+          "event": "Finale du hackathon Ahead of Time · <b>Mistral AI</b> × ClickHouse",
+          "detail": "50 équipes · Paris · 5 décembre 2026",
+          "tag": "<b>Mistral AI</b> × ClickHouse"
+        }
       },
       {
         "logos": [
@@ -859,7 +865,6 @@
         "desc": "Un agent vit dans l'appli Deezer, derrière un bouton. On lui parle ou on lui fredonne un air, et il agit : il retrouve un titre, trace un voyage musical de Paris à São Paulo, présente un artiste à voix haute, mélange les goûts d'un groupe. Les artistes sont placés sur une carte, la galaxie, où ceux qui se ressemblent à l'écoute sont voisins.",
         "part": "La voix de l'agent : écoute et parole avec Gradium, compréhension des demandes avec Gemini et un modèle de secours, et la fiche d'artiste « C'est qui ? », écrite à partir de sources vérifiées puis lue à voix haute. Sur le second sujet du hackathon, la complétion de playlists, j'ai fait tourner des modèles sur deux machines pour l'équipe.",
         "highlights": [
-          "4e du hackathon",
           "Agent vocal qui pilote l'appli",
           "Un air fredonné retrouvé",
           "Construit en un week-end, à quatre"
@@ -924,7 +929,12 @@
             "Le résultat",
             "Construit en un week-end, à quatre, et classé 4e du hackathon Deezer × Unaite."
           ]
-        ]
+        ],
+        "award": {
+          "event": "Hackathon Deezer × Unaite",
+          "detail": "28 et 29 novembre 2026",
+          "tag": "Deezer × Unaite"
+        }
       },
       {
         "name": "TRIAD",
@@ -953,7 +963,6 @@
         "url": "https://github.com/BuildRunnerFr/triad",
         "period": "Nov. 2026",
         "highlights": [
-          "2e du hackathon",
           "Quatre agents IA",
           "Constats rattachés aux articles NIS2",
           "Sondes en lecture seule"
@@ -1023,6 +1032,11 @@
           "alt": "Ethan Blombou écoute une discussion d'équipe, un ordinateur portable contre lui",
           "bleed": true,
           "focus": "50% 8%"
+        },
+        "award": {
+          "event": "Hackathon Deloitte × Google Cloud",
+          "detail": "18 novembre 2026",
+          "tag": "Deloitte × Google Cloud"
         }
       },
       {
@@ -1102,7 +1116,6 @@
         "url": "https://github.com/BuildRunnerFr/epi84-european-ai-championship-2026",
         "period": "21-22 nov. 2026",
         "highlights": [
-          "9e sur plus de 50 équipes",
           "Tatouage : 0,762 au classement public",
           "Unlearning : 0,324 au classement public",
           "22 heures, un nœud de 4 GPU"
@@ -1141,7 +1154,13 @@
             "Le résultat",
             "Notre équipe, Epi84, a terminé 9e sur plus de 50."
           ]
-        ]
+        ],
+        "award": {
+          "event": "European AI Championship 2026",
+          "detail": "Plus de 50 équipes · Paris · 21 et 22 novembre 2026",
+          "tag": "European AI Championship",
+          "place": "9e place"
+        }
       },
       {
         "name": "Clair",
@@ -1297,7 +1316,7 @@
         [
           "amnesia",
           "5 déc.",
-          "Mistral × ClickHouse"
+          "Mistral AI × ClickHouse"
         ]
       ]
     }

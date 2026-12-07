@@ -503,11 +503,13 @@ def home(c, gh):
         feat = bool(p.get("spotlight"))
         tags_html = "".join(f"<li>{escape(t)}</li>" for t in p["tags"][: 4 if feat else 3])
         rank, plate = p.get("rank"), p.get("tile")
-        pill = ""
+        aw = p.get("award")
+        # classement : une étiquette sous l'image, la même pour tous les projets classés
+        award = f'<p class="pc__award">{pix("trophy", 14)}<span>{rank["badge"]} · {aw["tag"]}</span></p>' if rank and aw else ""
         cv = p.get("card") or p.get("cover") or {}
         bleed = " pc__cover--bleed" if cv.get("bleed") and plate is None else ""
         if plate == "rank" and rank and rank.get("prizes"):
-            won = "".join(f"<span><b>{a}</b> {b}</span>" for a, b in rank["prizes"])
+            won = "".join(f"<span><b>{pz[0]}</b> {pz[1]}</span>" for pz in rank["prizes"])
             cover = (
                 f'<span class="pc__plate pc__plate--rank pc__plate--wide">{pix("trophy", 60)}<span class="pc__won"><b>{rank["badge"]}</b>'
                 f'<small>{hack_of.get(p["key"], "")}</small><span class="pc__prizes">{won}</span></span></span>'
@@ -522,15 +524,14 @@ def home(c, gh):
         else:
             sizes = "(min-width: 900px) 620px, 92vw" if feat else "(min-width: 1000px) 480px, (min-width: 640px) 46vw, 92vw"
             cover = project_cover(p, "pc__img", sizes, card=True)
-            pill = f'<span class="pc__rank">{pix("trophy", 14)}{rank["badge"]}</span>' if rank else ""
         points = '<ul class="pc__points">' + "".join(f"<li>{t}</li>" for t in p["highlights"]) + "</ul>" if feat else ""
         go = f'<span class="pc__go">{ui["see_project"]}{SVG["arrow"]}</span>' if feat else ""
         return f"""
         <li class="pc{" pc--feat" if feat else ""} reveal" style="--i:{i % 3}">
           <a class="pc__link" href="{project_url(c, p)}">
-            <div class="pc__cover{bleed}" style="view-transition-name:cover-{p["key"]}">{cover}{pill}</div>
+            <div class="pc__cover{bleed}" style="view-transition-name:cover-{p["key"]}">{cover}</div>
             <div class="pc__body">
-              <p class="pc__meta"><span>{ui["kinds"][p["kind"]]}</span>{live_tag(c, p)}<span class="pc__period">{p["period"]}</span></p>
+              {award}<p class="pc__meta"><span>{ui["kinds"][p["kind"]]}</span>{live_tag(c, p)}<span class="pc__period">{p["period"]}</span></p>
               <h3 class="pc__name">{p["name"]}</h3>
               <p class="pc__tagline">{p["tagline"]}</p>{points}
               <ul class="tags">{tags_html}</ul>
@@ -892,6 +893,16 @@ def project_page(c, gh, p, prev, nxt, alt_path):
             f'<figure class="shot pp__shot reveal"><img src="{sh["src"]}" srcset="{srcset(files)}" sizes="(min-width: 960px) 700px, 92vw" '
             f'alt="{escape(sh["alt"])}" width="{sh["w"]}" height="{sh["h"]}" loading="lazy" decoding="async"><figcaption>{sh["caption"]}</figcaption></figure>'
         )
+    award = ""
+    if p.get("rank") and p.get("award"):
+        rk, aw = p["rank"], p["award"]
+        prizes = "".join(f"<li><b>{pz[0]}</b><span>{pz[2]}</span></li>" for pz in rk.get("prizes", []))
+        prizes = f'<ul class="award__prizes">{prizes}</ul>' if prizes else ""
+        award = (
+            f'<section class="award reveal" aria-labelledby="award-title"><div class="award__head">{pix("trophy", 72)}<div class="award__text">'
+            f'<p class="award__kicker">{ui["hackathon"]}</p><h2 class="award__place" id="award-title">{aw.get("place", rk["badge"])}</h2>'
+            f'<p class="award__event">{aw["event"]}</p><p class="award__detail">{aw["detail"]}</p></div></div>{prizes}</section>'
+        )
     langs = f'<div class="side__block"><p class="label">{ui["languages"]}</p>{lang_bar(repo["languages"], c["stats"]["other"], lang)}</div>' if repo and repo["languages"] else ""
     # dépôt public hors de mon compte (projet d'équipe) : le lien donné dans le contenu suffit pour le bouton
     repo_link = repo_url or (p.get("url") or "")
@@ -924,6 +935,7 @@ def project_page(c, gh, p, prev, nxt, alt_path):
     <p class="pp__tagline">{p["tagline"]}</p>
     <div class="pp__grid">
       <div class="pp__main">
+        {award}
         <p class="pp__sum">{p["desc"]}</p>
         <ul class="hl hl--big">{hl}</ul>
         {part}
