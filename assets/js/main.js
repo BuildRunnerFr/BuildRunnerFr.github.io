@@ -195,6 +195,68 @@
     copy.hidden = true;
   }
 
+  /* Défilement adouci à la molette : une souris fait avancer la page par à-coups, alors la page glisse
+     vers sa destination au lieu d'y sauter. Le pavé tactile, le doigt, le clavier et la barre de défilement
+     glissent déjà tout seuls : ils gardent le défilement du navigateur.
+     Coupé si le visiteur préfère moins de mouvement. */
+  if (!reduce) {
+    var glide = { to: 0, at: 0, set: 0, t: 0, raf: 0 };
+    var maxScroll = function () { return Math.max(0, root.scrollHeight - window.innerHeight); };
+    var stopGlide = function () {
+      if (!glide.raf) return;
+      cancelAnimationFrame(glide.raf);
+      glide.raf = 0;
+      root.style.removeProperty('scroll-behavior');
+    };
+    var glideStep = function (t) {
+      // la page a bougé autrement (lien du menu, clavier, barre de défilement) : on lui laisse la main
+      if (Math.abs(window.scrollY - glide.set) > 2) { stopGlide(); return; }
+      var dt = Math.min(0.05, (t - glide.t) / 1000);
+      glide.t = t;
+      glide.at += (glide.to - glide.at) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(glide.to - glide.at) < 0.5) glide.at = glide.to;
+      window.scrollTo(0, glide.at);
+      glide.set = window.scrollY;
+      if (glide.at === glide.to) stopGlide();
+      else glide.raf = requestAnimationFrame(glideStep);
+    };
+    /* Une souris ou un pavé tactile ? Le pavé envoie des pas fins, déjà lissés par le système, et les navigateurs
+       les signalent par un rapport fixe entre deux mesures du même geste. Dans le doute, on ne touche à rien. */
+    var fromMouse = function (e) {
+      if (e.deltaMode !== 0) return true;
+      if (typeof e.wheelDeltaY !== 'number' || !e.wheelDeltaY) return false;
+      return e.wheelDeltaY !== -3 * e.deltaY && Math.abs(e.deltaY) >= 4;
+    };
+    /* Une zone qui défile toute seule sous le pointeur garde sa molette */
+    var scrollsInside = function (el, dy) {
+      for (; el && el !== document.body && el !== root; el = el.parentElement) {
+        if (el.scrollHeight <= el.clientHeight + 1) continue;
+        var oy = getComputedStyle(el).overflowY;
+        if (oy !== 'auto' && oy !== 'scroll') continue;
+        if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+      }
+      return false;
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (!fromMouse(e)) { stopGlide(); return; }
+      var dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight * 0.9 : e.deltaY;
+      if (e.target.nodeType === 1 && scrollsInside(e.target, dy)) return;
+      e.preventDefault();
+      if (!glide.raf) {
+        glide.at = glide.to = glide.set = window.scrollY;
+        glide.t = performance.now();
+        root.style.setProperty('scroll-behavior', 'auto');
+        glide.raf = requestAnimationFrame(glideStep);
+      }
+      glide.to = Math.max(0, Math.min(maxScroll(), glide.to + dy));
+    }, { passive: false });
+    ['keydown', 'pointerdown', 'touchstart'].forEach(function (type) {
+      window.addEventListener(type, stopGlide, { passive: true });
+    });
+  }
+
   /* Lignes qui défilent (compétences, étagère de mangas) : en boucle, à vitesse constante, une ligne sur deux dans l'autre sens.
      On peut les faire défiler à la main : glisser à la souris ou au doigt (avec un peu d'élan), molette horizontale,
      flèches de l'étagère. Au survol, la ligne ralentit jusqu'à s'arrêter.
