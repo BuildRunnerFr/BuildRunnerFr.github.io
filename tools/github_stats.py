@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Relève sur GitHub ce que le site affiche, et le range dans content/.
+"""Relève sur GitHub ce que le site affiche, et le range dans content/github.json.
 
 - content/github.json : chiffres du compte, calendrier d'activité, et pour chaque dépôt ses dates et ses langages
-- content/readmes/<dépôt>.md : le README des dépôts publics, affiché sur la page de chaque projet
 
 Usage :  python3 tools/github_stats.py      (demande l'outil « gh », connecté au compte)
 Le site est statique : c'est un relevé daté, à refaire de temps en temps, puis `python3 build.py`.
@@ -77,17 +76,4 @@ out = {
 }
 (ROOT / "content" / "github.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-readmes = ROOT / "content" / "readmes"
-readmes.mkdir(exist_ok=True)
-saved = []
-for name in out["public"]:
-    if name == v["login"] or name.endswith(".github.io"):
-        continue
-    try:
-        text = gh("api", f"repos/{v['login']}/{name}/readme", "-H", "Accept: application/vnd.github.raw")
-    except subprocess.CalledProcessError:
-        continue
-    (readmes / f"{name}.md").write_text(text, encoding="utf-8")
-    saved.append(name)
 print("écrit github.json :", {k: out[k] for k in ("repos", "public_repos", "contributions", "active_days", "languages_count")})
-print("README relevés :", ", ".join(saved))

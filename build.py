@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Génère le site : la page d'accueil (français, anglais) et une page par projet.
 
-Les textes sont dans content/fr.json et content/en.json, les chiffres et les README dans
-content/github.json et content/readmes/ (relevés par tools/github_stats.py).
+Les textes sont dans content/fr.json et content/en.json, les chiffres de GitHub dans
+content/github.json (relevés par tools/github_stats.py).
 Après une modification :  python3 build.py
 Aucune dépendance : bibliothèque standard uniquement.
 """
@@ -20,8 +20,8 @@ LINKEDIN = "https://www.linkedin.com/in/ethan-blombou"
 GITHUB = "https://github.com/BuildRunnerFr"
 CV = "/assets/cv-ethan-blombou.pdf"
 SECTIONS = ["about", "skills", "journey", "projects", "stats", "life", "contact"]
-THEME = "#0b0c14"             # couleur de la barre du navigateur sur téléphone (fond du thème sombre)
-THEME_CHOICE = False          # False : thème sombre pour tout le monde, sans bouton ; True : le visiteur choisit
+THEME = "#ffffff"             # couleur de la barre du navigateur sur téléphone (fond du thème clair)
+THEME_CHOICE = False          # False : thème clair pour tout le monde, sans bouton ; True : le visiteur choisit
 ICONS = '<link rel="icon" href="/favicon-v4.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-v4-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon-v4.png">'
 
 
@@ -161,156 +161,6 @@ MINI = (
 )
 
 
-# ---------- Markdown (README des dépôts) ----------
-
-SKIP_SECTIONS = re.compile(r"quickstart|démarrage|repository|organisation du dépôt|prérequis|configuration|variables|lancer|déploiement|install", re.I)
-LIST_ITEM = re.compile(r"(\s*)([-*]|\d+\.)\s+(.*)")
-
-
-MD_TOKEN = re.compile(r"\[((?:`[^`]*`|[^\]`])+)\]\(([^)]+)\)|`([^`]+)`")
-
-
-def md_emph(text):
-    s = escape(text, quote=False)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
-    return re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", s)
-
-
-def md_inline(text, base):
-    text = re.sub(r"\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)", "", text)  # badges
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)  # images
-    text = re.sub(r"</?[a-zA-Z][^>]*>", " ", text)  # balises HTML
-    out, pos = [], 0
-    for m in MD_TOKEN.finditer(text):
-        out.append(md_emph(text[pos:m.start()]))
-        pos = m.end()
-        if m.group(3) is not None:  # code en ligne
-            out.append(f"<code>{escape(m.group(3))}</code>")
-            continue
-        # lien, dont le libellé peut lui-même contenir du code : [`fichier.py`](chemin/fichier.py)
-        label = "".join(
-            f"<code>{escape(part[1:-1])}</code>" if len(part) > 2 and part.startswith("`") and part.endswith("`") else md_emph(part)
-            for part in re.split(r"(`[^`]+`)", m.group(1))
-        )
-        url = m.group(2).split(" ")[0]
-        if url.startswith("#"):
-            out.append(label)
-            continue
-        if not re.match(r"https?://", url):
-            url = f"{base}/{url.lstrip('./')}"
-        out.append(f'<a href="{escape(url)}" rel="noopener">{label}</a>')
-    out.append(md_emph(text[pos:]))
-    return re.sub(r"\s{2,}", " ", "".join(out)).strip()
-
-
-def md(text, base, keep=None):
-    """Petit rendu Markdown : titres, paragraphes, listes, tableaux, code, citations. Les images sont laissées de côté."""
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    lines = text.split("\n")
-    html, para, i, skipping, seen_h2 = [], [], 0, False, False
-
-    def flush():
-        if para:
-            body = md_inline(" ".join(para), base)
-            if body:
-                html.append(f"<p>{body}</p>")
-            para.clear()
-
-    def cells(row):
-        return [cell.strip() for cell in row.strip().strip("|").split("|")]
-
-    while i < len(lines):
-        line = lines[i]
-        s = line.strip()
-        if s.startswith("```"):
-            flush()
-            code, diagram = [], s[3:].strip().lower() == "mermaid"
-            i += 1
-            while i < len(lines) and not lines[i].strip().startswith("```"):
-                code.append(lines[i])
-                i += 1
-            i += 1
-            # un schéma Mermaid ne se lit pas en code : il reste à voir sur le dépôt
-            if not skipping and not diagram:
-                html.append("<pre><code>" + escape("\n".join(code)) + "</code></pre>")
-            continue
-        m = re.match(r"(#{1,5})\s+(.*)", s)
-        if m:
-            flush()
-            level, title = len(m.group(1)), re.sub(r"\s*#+$", "", m.group(2))
-            if level == 2:
-                seen_h2 = True
-                skipping = (title not in keep) if keep else bool(SKIP_SECTIONS.search(title))
-            if level >= 2 and not skipping:
-                html.append(f"<h{level + 1}>{md_inline(title, base)}</h{level + 1}>")
-            i += 1
-            continue
-        if skipping or (keep and not seen_h2):
-            i += 1
-            continue
-        if not s or re.fullmatch(r"-{3,}|\*{3,}", s):
-            flush()
-            i += 1
-            continue
-        if s.startswith("|") and i + 1 < len(lines) and re.match(r"\s*\|?[\s:|-]+\|[\s:|-]*$", lines[i + 1]):
-            flush()
-            head = cells(s)
-            i += 2
-            rows = []
-            while i < len(lines) and lines[i].strip().startswith("|"):
-                rows.append(cells(lines[i]))
-                i += 1
-            thead = "".join(f"<th>{md_inline(cell, base)}</th>" for cell in head)
-            tbody = "".join("<tr>" + "".join(f"<td>{md_inline(cell, base)}</td>" for cell in r) + "</tr>" for r in rows)
-            html.append(f'<div class="md__table"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>')
-            continue
-        if s.startswith(">"):
-            flush()
-            quote = []
-            while i < len(lines) and lines[i].strip().startswith(">"):
-                quote.append(lines[i].strip().lstrip(">").strip())
-                i += 1
-            html.append(f"<blockquote><p>{md_inline(' '.join(quote), base)}</p></blockquote>")
-            continue
-        m = LIST_ITEM.match(line)
-        if m:
-            flush()
-            tag = "ol" if m.group(2)[0].isdigit() else "ul"
-            items = []
-            while i < len(lines):
-                mm = LIST_ITEM.match(lines[i])
-                if mm:
-                    items.append([len(mm.group(1)), mm.group(3)])
-                elif lines[i].strip() and lines[i].startswith(" ") and items:
-                    items[-1][1] += " " + lines[i].strip()
-                else:
-                    break
-                i += 1
-            out, open_sub = [f"<{tag}>"], False
-            for indent, body in items:
-                if indent >= 2 and not open_sub and len(out) > 1:
-                    out[-1] = out[-1].removesuffix("</li>")
-                    out.append("<ul>")
-                    open_sub = True
-                elif indent < 2 and open_sub:
-                    out.append("</ul></li>")
-                    open_sub = False
-                out.append(f"<li>{md_inline(body, base)}</li>")
-            if open_sub:
-                out.append("</ul></li>")
-            out.append(f"</{tag}>")
-            html.append("".join(out))
-            continue
-        if re.fullmatch(r"(\s*</?[a-zA-Z][^>]*>\s*)+", line):
-            flush()
-            i += 1
-            continue
-        para.append(s)
-        i += 1
-    flush()
-    return "\n".join(html)
-
-
 # ---------- graphiques ----------
 
 def heatmap(days, months):
@@ -383,22 +233,55 @@ def lang_bar(languages, other_label, lang):
     return f'<div class="langs__bar" aria-hidden="true">{bar}</div><ul class="langs__list">{items}</ul>'
 
 
+# ---------- icônes en pixels ----------
+# « # » encre, « a » couleur d'accent, « l » accent clair, « o » jaune ; tout autre caractère est vide
+PIX = {
+    "mark": ["..##", ".a#.", "#a..", "##.."],
+    "trophy": [".########.", "##aaaaaa##", "#.aaalaa.#", "##aaalaa##", ".#aaaaaa#.", "..#aaaa#..", "...#aa#...", "....##....", "...####...", "..######.."],
+    "solo": ["..####..", ".#aaaa#.", ".#aala#.", "..####..", ".######.", "#aaaaaa#", "#aaaaaa#", "########"],
+    "book": ["#########.", "#aaaaaaa##", "#allllaa##", "#aaaaaaa##", "#allaaaa##", "#aaaaaaa##", "#aaaaaaa##", "#########.", ".########."],
+    "piano": ["##########", "#l#l#l#l##", "#l#l#l#l##", "#l#l#l#l##", "#llllllll#", "#llllllll#", "##########"],
+    "globe": ["..####..", ".#alla#.", "#aallaa#", "#llaaal#", "#aalaaa#", "#alaala#", ".#aala#.", "..####.."],
+    "pin": ["..####..", ".#aaaa#.", "#aa##aa#", "#aa##aa#", ".#aaaa#.", "..#aa#..", "...##...", "...##..."],
+    "cap": ["....##....", "..##aa##..", "##aaaaaa##", "..##aa##.#", "..#aaaa#.#", "..######.#", ".........a"],
+    "case": ["...####...", "..#....#..", "##########", "#aaaaaaaa#", "#aaa##aaa#", "#aaaaaaaa#", "##########"],
+    "chat": ["#########.", "#aaaaaaa#.", "#a#a#a#a#.", "#aaaaaaa#.", "#########.", "..##......", ".##......."],
+    "hourglass": ["########", ".#llll#.", ".#aaaa#.", "..#aa#..", "...##...", "...##...", "..#la#..", ".#laal#.", ".#aaaa#.", "########"],
+    "heart": [".##..##.", "#aa##aa#", "#alaaaa#", "#aaaaaa#", ".#aaaa#.", "..#aa#..", "...##..."],
+}
+PIX_COLORS = {"#": "var(--px-ink, #0b0d0e)", "a": "var(--px-a, #5b4ff0)", "l": "var(--px-l, #c9c5ff)", "o": "#ffd27a"}
+
+
+def pix(name, size=28, cls=""):
+    """Petite icône en pixels, dessinée dans la page."""
+    rows = PIX[name]
+    w, h = max(len(r) for r in rows), len(rows)
+    rects = "".join(
+        f'<rect x="{x}" y="{y}" width="1" height="1" fill="{PIX_COLORS[ch]}"/>'
+        for y, row in enumerate(rows) for x, ch in enumerate(row) if ch in PIX_COLORS
+    )
+    return (
+        f'<svg class="pix{" " + cls if cls else ""}" viewBox="0 0 {w} {h}" width="{round(size * w / max(w, h))}" height="{round(size * h / max(w, h))}" '
+        f'shape-rendering="crispEdges" aria-hidden="true">{rects}</svg>'
+    )
+
+
 # ---------- gabarit commun ----------
 
 def shell(c, *, title, description, path, alt_path, body, home, page="home", extra_head="", scripts=("main",)):
     lang, ui = c["lang"], c["ui"]
     url = SITE + path
     alt_lang = "en" if lang == "fr" else "fr"
-    nav_links = "".join(f'<li><a href="{home}#{s}" data-nav="{s}">{c["nav"][s]}</a></li>' for s in SECTIONS)
+    nav_links = "".join(f'<li><a href="{home}#{s}" data-nav="{s}"><span class="nav__n" aria-hidden="true">{i:02d}</span>{c["nav"][s]}</a></li>' for i, s in enumerate(SECTIONS, 1))
     play_btn = ""
     if page == "home":
         play_btn = f'<button class="tool tool--play" type="button" data-mode-switch>{c["play"]["to_classic"]}</button>'
     can_play = "true" if page == "home" else "false"
-    theme_js = "t==='light'?'light':'dark'" if THEME_CHOICE else "'dark'"
+    theme_js = "t==='dark'?'dark':'light'" if THEME_CHOICE else "'light'"
     theme_btn = f'<button class="tool tool--theme" type="button" data-theme-toggle aria-label="{escape(ui["theme"])}">{SVG["moon"]}{SVG["sun"]}</button>' if THEME_CHOICE else ""
     script_tags = "".join(f'<script src="/assets/js/{s}.js" defer></script>' for s in scripts)
     return f"""<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -406,7 +289,7 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
 <meta name="description" content="{escape(description)}">
 <meta name="author" content="Ethan Blombou">
 <meta name="theme-color" content="{THEME}">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="{lang}" href="{url}">
 <link rel="alternate" hreflang="{alt_lang}" href="{SITE}{alt_path}">
@@ -422,8 +305,6 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
 <meta property="og:image:alt" content="Ethan Blombou">
 <meta name="twitter:card" content="summary_large_image">
 {ICONS}
-<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script>(function(){{var d=document.documentElement,h=location.hash.slice(1),m=null,t=null;d.classList.add('js');try{{m=localStorage.getItem('mode');t=localStorage.getItem('theme')}}catch(e){{}}d.setAttribute('data-theme',{theme_js});if(h==='jeu'||h==='play')m='play';else if(h)m='classic';d.setAttribute('data-mode',m==='play'&&{can_play}?'play':'classic')}})()</script>
 {extra_head}</head>
@@ -432,7 +313,7 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
 
 <header class="top">
   <nav class="nav wrap" aria-label="{ui["nav_label"]}">
-    <a class="nav__brand" href="{home}#home"><span class="nav__seal" aria-hidden="true"></span>Ethan Blombou</a>
+    <a class="nav__brand" href="{home}#home">{pix("mark", 16, "nav__mark")}Ethan Blombou</a>
     <ul class="nav__links" id="nav-links">{nav_links}</ul>
     <div class="nav__tools">
       {play_btn}
@@ -448,6 +329,7 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
 {body}
 
 <footer class="footer">
+  <div class="horizon" aria-hidden="true"></div>
   <div class="wrap footer__in">
     <p>© 2026 Ethan Blombou</p>
     <p>{c["footer"]["note"]}</p>
@@ -470,8 +352,8 @@ def live_tag(c, p):
     return f'<span class="live"><i></i>{c["ui"]["status"]["live"]}</span>' if p["status"] == "live" else ""
 
 
-def project_cover(p, cls, sizes, eager=False):
-    cv = p.get("cover")
+def project_cover(p, cls, sizes, eager=False, card=False):
+    cv = (p.get("card") if card else None) or p.get("cover")
     if cv:
         load = 'fetchpriority="high"' if eager else 'loading="lazy"'
         files = variants(cv["src"], cv["w"])
@@ -520,8 +402,8 @@ def home(c, gh):
 
     # légende du réseau de l'en-tête : le script y écrit la route calculée en direct
     net_cap = (
-        f'<figcaption class="netcap" id="net-cap" data-you="{escape(nt["you"])}" data-auto="{escape(nt["auto"])}" '
-        f'data-down="{escape(nt["down"])}" data-hop="{escape(nt["hop"])}"><b>ospf</b><span>{nt["idle"]}</span></figcaption>'
+        f'<p class="netcap" id="net-cap" data-you="{escape(nt["you"])}" data-auto="{escape(nt["auto"])}" '
+        f'data-hop="{escape(nt["hop"])}"><b>ospf</b><span>{nt["idle"]}</span></p>'
     )
 
     def figures(items):
@@ -534,9 +416,22 @@ def home(c, gh):
     keyfigs = figures([(st[0], st[1], st[2], st[3] if len(st) > 3 else "") for st in a["stats"]])
 
     # à propos
-    paragraphs = "".join(f"<p>{p}</p>" for p in a["paragraphs"])
     quote = f"« {a['quote']} »" if lang == "fr" else f"“{a['quote']}”"
-    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in a["facts"])
+    # tuiles : chaque fait a sa case ; les langues, données en une phrase, deviennent une liste
+    fact = {i: kv for i, kv in enumerate(a["facts"])}
+    fact_icons = ["pin", "cap", "case", "chat", "heart"]
+
+    def fact_tile(i, cls=""):
+        k, v = fact[i]
+        if i == 3:
+            rows = "".join(
+                f'<li><span>{part.split(" ", 1)[0].capitalize()}</span><span>{part.split(" ", 1)[1] if " " in part else ""}</span></li>'
+                for part in v.split(", ")
+            )
+            v_html = f'<ul class="tile__rows">{rows}</ul>'
+        else:
+            v_html = f'<p class="tile__v">{v}</p>'
+        return f'<div class="tile tile--{fact_icons[i]}{" " + cls if cls else ""} reveal"><p class="tile__k">{pix(fact_icons[i], 22)}{k}</p>{v_html}</div>'
 
     # compétences : une ligne par domaine ; l'usage (dépôts, projets) reste en info-bulle
     aliases = {"Bash": "Shell"}
@@ -558,38 +453,29 @@ def home(c, gh):
     skillrows = ""
     for g in sk["groups"]:
         items = "".join(skill(name, slug) for name, slug in g["items"])
-        skillrows += (
-            f'<div class="skillrow"><h3>{g["name"]}<span>{len(g["items"])}</span></h3>'
-            f'<div class="marquee" data-marquee><ul class="skilllist">{items}</ul></div></div>'
-        )
-    spoken = "".join(f"<li><span>{n}</span><small>{lv}</small></li>" for n, lv in sk["languages"])
-    skillrows += f'<div class="skillrow"><h3>{sk["languages_title"]}<span>{len(sk["languages"])}</span></h3><ul class="skilllist">{spoken}</ul></div>'
-    def badge(it):
-        f = ROOT / "assets" / "badges" / f'{it.get("badge", "")}.webp'
-        alt = escape(f'{it["name"]}, {it["issuer"]}')
-        return f'<img class="badge-img" src="/assets/badges/{f.name}" alt="{alt}" width="160" height="160" loading="lazy" decoding="async">' if f.exists() else ""
-
-    certs = "".join(f'<li class="cert">{badge(it)}<span><b>{it["name"]}</b><small>{it["issuer"]}</small></span></li>' for it in x["certs"])
-    skillrows += f'<div class="skillrow"><h3>{sk["certs_title"]}<span>{len(x["certs"])}</span></h3><ul class="skilllist">{certs}</ul></div>'
-
+        skillrows += f'<div class="skillrow"><h3>{g["name"]}</h3><ul class="skilllist">{items}</ul></div>'
     # parcours : expériences, formation, certifications sur un même fil
-    def step(kind, dates, title, org, logos="", extra=""):
-        tiles = f'<div class="step__logos">{logos}</div>' if logos else ""
+    def step(kind, dates, title, sub, logos="", extra="", current=False):
+        when, _, place = dates.partition(" · ")
+        place_html = f'<span class="step__place">{place}</span>' if place else ""
+        now = f'<span class="live"><i></i>{jn["now"]}</span>' if current else ""
         return (
-            f'<li class="step reveal" data-kind="{kind}"><p class="step__dates">{dates}</p><span class="step__dot" aria-hidden="true"></span>'
-            f'<div class="step__body">{tiles}<h3>{title}</h3><p class="step__org">{org}</p>{extra}</div></li>'
+            f'<li class="step reveal" data-kind="{kind}"><span class="step__dot" aria-hidden="true"></span>'
+            f'<p class="step__when"><span class="step__kind">{jn["kinds"][kind]}</span><span class="step__dates">{when}</span>{place_html}{now}</p>'
+            f'<div class="step__head">{logos}<h3>{title}</h3><p class="step__org">{sub}</p></div>'
+            f'<div class="step__body">{extra}</div></li>'
         )
 
-    def xp_entry(it):
+    def xp_entry(it, current=False):
         logos = tile(it["logo"], it["org"]) + (tile(it["logo2"], it["org2"]) if it.get("logo2") else "")
         bullets = "".join(f"<li>{b}</li>" for b in it.get("bullets", []))
         note = it.get("note")
         extra = (
             (f'<ul class="step__list">{bullets}</ul>' if bullets else "")
-            + shots_of(it)
             + (f'<p class="step__note"><span class="label">{note["label"]}</span>{note["text"]}</p>' if note else "")
+            + shots_of(it)
         )
-        return step("xp", it["dates"], it["role"], it["org"], logos, extra)
+        return step("xp", it["dates"], it["org"], it["role"], f'<div class="step__logos">{logos}</div>' if logos else "", extra, current)
 
     def shots_of(it):
         shots = "".join(
@@ -598,47 +484,105 @@ def home(c, gh):
         return f'<div class="step__shots">{shots}</div>' if shots else ""
 
     def edu_entry(it):
-        return step("edu", it["dates"], it["what"], it["org"], tile(it["logo"], it["org"]), shots_of(it))
+        logos = tile(it["logo"], it["org"])
+        return step("edu", it["dates"], it["org"], it["what"], f'<div class="step__logos">{logos}</div>' if logos else "", shots_of(it))
 
     def tile(stem, name):
         img = logo(stem, name)
         return f'<span class="logotile">{img}</span>' if img else ""
 
     steps = (
-        xp_entry(x["items"][0]) + xp_entry(x["items"][1]) + edu_entry(x["edu"][0]) + xp_entry(x["items"][2])
+        xp_entry(x["items"][0], current=True) + xp_entry(x["items"][1]) + edu_entry(x["edu"][0]) + xp_entry(x["items"][2])
         + edu_entry(x["edu"][2]) + edu_entry(x["edu"][1])
     )
-    counts = {"all": len(x["items"]) + len(x["edu"]), "xp": len(x["items"]), "edu": len(x["edu"])}
-    jtabs = "".join(
-        f'<button type="button" class="chipbtn" data-tab="{k}" aria-pressed="{"true" if k == "all" else "false"}">{label}<span>{counts[k]}</span></button>'
-        for k, label in jn["tabs"].items()
-    )
-
     # projets : une carte par projet, qui ouvre sa page
+    pm = pr.get("palmares")
+    hack_of = {it[0]: it[2] for it in pm["items"]} if pm else {}
+
     def card(p, i):
-        tags_html = "".join(f"<li>{escape(t)}</li>" for t in p["tags"][:4])
-        cat = pr["cats"][p["cats"][0]]
+        feat = bool(p.get("spotlight"))
+        tags_html = "".join(f"<li>{escape(t)}</li>" for t in p["tags"][: 4 if feat else 3])
+        rank, plate = p.get("rank"), p.get("tile")
+        pill = ""
+        cv = p.get("card") or p.get("cover") or {}
+        bleed = " pc__cover--bleed" if cv.get("bleed") and plate is None else ""
+        if plate == "rank" and rank and rank.get("prizes"):
+            won = "".join(f"<span><b>{a}</b> {b}</span>" for a, b in rank["prizes"])
+            cover = (
+                f'<span class="pc__plate pc__plate--rank pc__plate--wide">{pix("trophy", 60)}<span class="pc__won"><b>{rank["badge"]}</b>'
+                f'<small>{hack_of.get(p["key"], "")}</small><span class="pc__prizes">{won}</span></span></span>'
+            )
+        elif plate == "rank" and rank:
+            cover = (
+                f'<span class="pc__plate pc__plate--rank">{pix("trophy", 36)}<b>{rank["n"]}<sup>{rank["suffix"]}</sup></b>'
+                f'<small>{hack_of.get(p["key"], "")}</small></span>'
+            )
+        elif plate == "logo" and p["logos"]:
+            cover = f'<span class="pc__plate">{logo(p["logos"][0][0], p["logos"][0][1], "plogo")}</span>'
+        else:
+            sizes = "(min-width: 900px) 620px, 92vw" if feat else "(min-width: 1000px) 480px, (min-width: 640px) 46vw, 92vw"
+            cover = project_cover(p, "pc__img", sizes, card=True)
+            pill = f'<span class="pc__rank">{pix("trophy", 14)}{rank["badge"]}</span>' if rank else ""
+        points = '<ul class="pc__points">' + "".join(f"<li>{t}</li>" for t in p["highlights"]) + "</ul>" if feat else ""
+        go = f'<span class="pc__go">{ui["see_project"]}{SVG["arrow"]}</span>' if feat else ""
         return f"""
-        <li class="pc reveal" data-cats="{" ".join(p["cats"])}" style="--i:{i % 2}">
+        <li class="pc{" pc--feat" if feat else ""} reveal" style="--i:{i % 3}">
           <a class="pc__link" href="{project_url(c, p)}">
-            <div class="pc__cover" style="view-transition-name:cover-{p["key"]}">{project_cover(p, "pc__img", "(min-width: 760px) 520px, 62vw")}</div>
-            <p class="pc__meta"><i class="dot dot--{p["cats"][0]}"></i>{cat}<span>{ui["kinds"][p["kind"]]}</span>{live_tag(c, p)}<span class="pc__period">{p["period"]}</span></p>
-            <h3 class="pc__name">{p["name"]}</h3>
-            <p class="pc__tagline">{p["tagline"]}</p>
-            <ul class="tags">{tags_html}</ul>
-            <span class="pc__go">{ui["see_project"]}{SVG["arrow"]}</span>
+            <div class="pc__cover{bleed}" style="view-transition-name:cover-{p["key"]}">{cover}{pill}</div>
+            <div class="pc__body">
+              <p class="pc__meta"><span>{ui["kinds"][p["kind"]]}</span>{live_tag(c, p)}<span class="pc__period">{p["period"]}</span></p>
+              <h3 class="pc__name">{p["name"]}</h3>
+              <p class="pc__tagline">{p["tagline"]}</p>{points}
+              <ul class="tags">{tags_html}</ul>
+              {go}
+            </div>
           </a>
         </li>"""
 
+    # palmarès : les hackathons dans l'ordre, avec le classement quand il y en a un
+    def palm_item(key, when, hack, label=""):
+        p = next(q for q in projects if q["key"] == key)
+        r = p.get("rank")
+        if r:
+            top = int(r["n"]) <= 4
+            rank_html = f'<span class="palm__rank">{pix("trophy", 26, "palm__cup") if top else ""}{r["n"]}<sup>{r["suffix"]}</sup></span>'
+            sub = f'<span class="palm__of">{r["of"]}</span>' if r.get("of") else ""
+        else:
+            top = False
+            rank_html = '<span class="palm__rank palm__rank--none" aria-hidden="true">–</span>'
+            sub = f'<span class="palm__of">{pm["solo"]}</span>'
+        return (
+            f'<li class="palm__i{" palm__i--top" if top else ""}"><a href="{project_url(c, p)}">'
+            f'<span class="palm__date">{when}</span>{rank_html}{sub}'
+            f'<span class="palm__hack">{hack}</span><span class="palm__proj">{label or p["name"]}{SVG["arrow"]}</span></a></li>'
+        )
+
+    cz = c["certs"]
+
+    def cert_tile(it):
+        mark = (
+            f'<img class="ct__badge" src="/assets/badges/{it["badge"]}.webp" alt="" width="160" height="160" loading="lazy" decoding="async">'
+            if it.get("badge") else pix(it["icon"], 40)
+        )
+        inner = (
+            f'<span class="ct__top">{mark}<span class="ct__state">{cz[it["state"]]}</span></span>'
+            f'<span class="ct__name">{it["name"]}</span><span class="ct__by">{it["by"]}</span>'
+        )
+        if it.get("project"):
+            q = next(q for q in projects if q["key"] == it["project"])
+            inner = f'<a class="ct__in" href="{project_url(c, q)}">{inner}<span class="ct__go">{cz["see"]}{SVG["arrow"]}</span></a>'
+        else:
+            inner = f'<div class="ct__in">{inner}</div>'
+        return f'<li class="ct ct--{it["state"]} reveal">{inner}</li>'
+
+    cert_tiles = "".join(cert_tile(it) for it in cz["items"])
+
+    palmares = (
+        f'<div class="palm reveal"><h3 class="palm__t">{pm["title"]}</h3><ol class="palm__list">'
+        + "".join(palm_item(*it) for it in pm["items"]) + "</ol></div>"
+    ) if pm else ""
+
     cards = "".join(card(p, i) for i, p in enumerate(projects))
-    cat_counts = {k: (len(projects) if k == "all" else sum(1 for p in projects if k in p["cats"])) for k in pr["cats"]}
-    pfilters = ""
-    for k, label in pr["cats"].items():
-        if not cat_counts[k]:
-            continue
-        dot = "" if k == "all" else f'<i class="dot dot--{k}"></i>'
-        pfilters += f'<button type="button" class="chipbtn" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{dot}{label}<span>{cat_counts[k]}</span></button>'
-    more = "".join(f'<li class="reveal"><span class="more__name">{n}</span><span class="more__stack">{s}</span></li>' for n, s in pr["more"])
 
     # chiffres
     tiles = figures([(n.format(**facts_gh), k, d.format(**facts_gh), "") for n, k, d in stt["tiles"]])
@@ -766,23 +710,24 @@ def home(c, gh):
   </section>
 
   <section class="hero" id="home">
-    <canvas class="net" id="net" aria-hidden="true"></canvas>
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <p class="badge"><span class="badge__dot" aria-hidden="true"></span>{h["badge"]}</p>
-        <h1 class="hero__name">Ethan Blombou</h1>
+    <div class="wrap">
+      <p class="badge"><span class="badge__dot" aria-hidden="true"></span>{h["badge"]}</p>
+      <h1 class="pxname" id="pxname" data-text="Ethan Blombou"><span class="pxname__text">Ethan Blombou</span></h1>
+      {net_cap}
+      <div class="hero__row">
         <p class="hero__statement">{h["statement"]}</p>
-        <p class="hero__lead">{h["lead"]}</p>
-        <div class="hero__cta">
-          <a class="btn btn--accent" href="#projects">{h["cta_projects"]}{SVG["arrow"]}</a>
-          <a class="btn btn--ghost" href="{CV}" download title="{escape(ui["cv_note"])}">{ui["cv"]}{SVG["down"]}</a>
-          <span class="socials" role="group" aria-label="{escape(ui["socials"])}">
-            <a href="{GITHUB}" rel="noopener me" aria-label="GitHub">{SVG["github"]}</a>
-            <a href="{LINKEDIN}" rel="noopener me" aria-label="LinkedIn">{SVG["linkedin"]}</a>
-          </span>
+        <div class="hero__side">
+          <p class="hero__lead">{h["lead"]}</p>
+          <div class="hero__cta">
+            <a class="btn btn--accent" href="#projects">{h["cta_projects"]}{SVG["arrow"]}</a>
+            <button class="btn btn--ghost btn--play" type="button" data-mode-set="play">{SVG["play"]}{ui["play"]}</button>
+            <span class="socials" role="group" aria-label="{escape(ui["socials"])}">
+              <a href="{GITHUB}" rel="noopener me" aria-label="GitHub">{SVG["github"]}</a>
+              <a href="{LINKEDIN}" rel="noopener me" aria-label="LinkedIn">{SVG["linkedin"]}</a>
+            </span>
+          </div>
         </div>
       </div>
-      {portrait("hero", net_cap)}
     </div>
     <div class="wrap"><ul class="figs figs--hero" aria-label="{escape(ui["stats_label"])}">{keyfigs}</ul></div>
   </section>
@@ -790,15 +735,19 @@ def home(c, gh):
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
       {shead(a["eyebrow"], a["title"], "about-title")}
-      <div class="about">
-        <div class="about__main">
-          <div class="prose reveal">{paragraphs}</div>
-          <blockquote class="quote reveal"><p>{quote}</p></blockquote>
-        </div>
-        <aside class="about__side">
-          <div class="reveal">{photo("presentation", 1000, 918, a["photo"], "(min-width: 900px) 440px, 64vw", "shot shot--about")}</div>
-          <dl class="facts reveal" aria-label="{escape(a["facts_title"])}">{facts}</dl>
-        </aside>
+      <div class="about__lead">
+        <p class="about__big reveal">{a["paragraphs"][0]}</p>
+        <div class="about__more reveal">{"".join(f"<p>{t}</p>" for t in a["paragraphs"][1:])}</div>
+      </div>
+      <div class="bento">
+        <div class="tile tile--portrait reveal">{portrait("about")}</div>
+        {fact_tile(1)}
+        <div class="tile tile--quote reveal"><blockquote><p>{quote}</p></blockquote></div>
+        {fact_tile(2)}
+        {fact_tile(0)}
+        <div class="tile tile--photo reveal">{photo(a["photo"]["stem"], a["photo"]["w"], a["photo"]["h"], a["photo"], "(min-width: 900px) 560px, 92vw", "shot shot--about")}</div>
+        {fact_tile(3)}
+        {fact_tile(4, "tile--accent")}
       </div>
     </div>
   </section>
@@ -813,7 +762,6 @@ def home(c, gh):
   <section class="section" id="journey" aria-labelledby="journey-title">
     <div class="wrap">
       {shead(jn["eyebrow"], jn["title"], "journey-title", x["intro"])}
-      <div class="chips reveal" role="group" aria-label="{escape(jn["eyebrow"])}">{jtabs}</div>
       <ol class="steps">{steps}</ol>
     </div>
   </section>
@@ -821,11 +769,16 @@ def home(c, gh):
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       {shead(pr["eyebrow"], pr["title"], "projects-title", pr["intro"])}
-      <div class="chips reveal" role="group" aria-label="{escape(pr["eyebrow"])}">{pfilters}</div>
+      {palmares}
       <ul class="pcs">{cards}
       </ul>
-      <h3 class="subtitle reveal">{pr["more_title"]}</h3>
-      <ul class="more">{more}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="certs" aria-labelledby="certs-title">
+    <div class="wrap">
+      {shead(cz["eyebrow"], cz["title"], "certs-title")}
+      <ul class="cts">{cert_tiles}</ul>
     </div>
   </section>
 
@@ -890,8 +843,8 @@ def home(c, gh):
 </main>"""
     return shell(
         c, title=c["meta"]["title"], description=c["meta"]["description"], path=c["path"], alt_path=c["other_path"], body=body, home="",
-        extra_head=f'<link rel="preload" href="/assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>\n<script type="application/ld+json">{jsonld}</script>\n',
-        scripts=("main", "net", "play"),
+        extra_head=f'<script type="application/ld+json">{jsonld}</script>\n',
+        scripts=("main", "pixel", "play"),
     )
 
 
@@ -903,14 +856,6 @@ def project_page(c, gh, p, prev, nxt, alt_path):
     home_url = c["path"]
     repo = gh["public"].get(p.get("repo", ""))
     repo_url = f'{GITHUB}/{p["repo"]}' if repo else ""
-    readme_html, minutes = "", 1
-    if repo:
-        src = ROOT / "content" / "readmes" / f'{p["repo"]}.md'
-        if src.exists():
-            readme_html = md(src.read_text(encoding="utf-8"), f'{repo_url}/blob/{repo["branch"]}', p.get("readme_keep"))
-            minutes = max(1, round(len(re.sub(r"<[^>]+>", " ", readme_html).split()) / 220))
-    readme_lang = p.get("readme_lang", "fr")
-    other = ui["readme_en"] if readme_lang == "en" else ui["readme_fr"]
     hl = "".join(f"<li>{t}</li>" for t in p["highlights"])
     tags_html = "".join(f"<li>{escape(t)}</li>" for t in p["tags"])
     logos = "".join(logo(stem, name, "plogo") for stem, name in p["logos"])
@@ -937,11 +882,15 @@ def project_page(c, gh, p, prev, nxt, alt_path):
         gallery = '<div class="pp__gallery pp__gallery--3 reveal">' + "".join(
             photo(ph["stem"], ph["w"], ph["h"], ph, "(min-width: 900px) 200px, 26vw", "shot shot--step") for ph in org.get("photos", [])
         ) + "</div>"
-    readme = ""
-    if readme_html:
-        readme = (
-            f'<section class="pp__readme reveal"><h2>{ui["readme"]}</h2><p class="monoline">{ui["readme_note"].format(date=day_label(gh["synced"], months))}'
-            f'{" " + other if other else ""}</p><div class="md"{" lang=en" if readme_lang == "en" else " lang=fr"}>{readme_html}</div></section>'
+    story = "".join(f'<section class="pp__block reveal"><h2>{h}</h2><p>{t}</p></section>' for h, t in p.get("story", []))
+    story = f'<div class="pp__story">{story}</div>' if story else ""
+    shot = ""
+    if p.get("shot"):
+        sh = p["shot"]
+        files = variants(sh["src"], sh["w"])
+        shot = (
+            f'<figure class="shot pp__shot reveal"><img src="{sh["src"]}" srcset="{srcset(files)}" sizes="(min-width: 960px) 700px, 92vw" '
+            f'alt="{escape(sh["alt"])}" width="{sh["w"]}" height="{sh["h"]}" loading="lazy" decoding="async"><figcaption>{sh["caption"]}</figcaption></figure>'
         )
     langs = f'<div class="side__block"><p class="label">{ui["languages"]}</p>{lang_bar(repo["languages"], c["stats"]["other"], lang)}</div>' if repo and repo["languages"] else ""
     # dépôt public hors de mon compte (projet d'équipe) : le lien donné dans le contenu suffit pour le bouton
@@ -970,7 +919,7 @@ def project_page(c, gh, p, prev, nxt, alt_path):
   <div class="wrap">
     <a class="back" href="{home_url}#projects">{SVG["back"]}{ui["all_projects"]}</a>
     <div class="pp__cover" style="view-transition-name:cover-{p["key"]}">{project_cover(p, "pp__img", "(min-width: 1180px) 1080px, (min-width: 700px) 94vw, 66vw", True)}</div>
-    <p class="pp__meta"><i class="dot dot--{p["cats"][0]}"></i>{cat}<span>{ui["kinds"][p["kind"]]}</span>{live_tag(c, p)}<span>{ui["min_read"].format(n=minutes)}</span></p>
+    <p class="pp__meta"><i class="dot dot--{p["cats"][0]}"></i>{cat}<span>{ui["kinds"][p["kind"]]}</span>{live_tag(c, p)}</p>
     <h1 class="pp__title">{p["name"]}</h1>
     <p class="pp__tagline">{p["tagline"]}</p>
     <div class="pp__grid">
@@ -978,10 +927,11 @@ def project_page(c, gh, p, prev, nxt, alt_path):
         <p class="pp__sum">{p["desc"]}</p>
         <ul class="hl hl--big">{hl}</ul>
         {part}
+        {story}
         {video}
+        {shot}
         {gallery}
         {note}
-        {readme}
       </div>{side}
     </div>
     <nav class="pp__nav" aria-label="{escape(ui["all_projects"])}">{neighbour(prev, ui["prev_project"], "prev")}{neighbour(nxt, ui["next_project"], "next")}</nav>
@@ -996,7 +946,7 @@ def project_page(c, gh, p, prev, nxt, alt_path):
 def render_404(c):
     ui = c["ui"]
     return f"""<!doctype html>
-<html lang="{c["lang"]}" data-theme="dark">
+<html lang="{c["lang"]}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1008,11 +958,12 @@ def render_404(c):
 </head>
 <body class="nf">
 <main class="nf__in">
-  <p class="nf__code" aria-hidden="true">404</p>
+  <p class="nf__code pxname" id="pxname" data-text="404" aria-hidden="true"><span class="pxname__text">404</span></p>
   <h1 class="nf__title">{ui["nf_title"]}</h1>
   <p class="nf__text">{ui["nf_text"]}</p>
   <p><a class="btn btn--accent" href="/">{ui["nf_back"]}{SVG["arrow"]}</a></p>
 </main>
+<script src="/assets/js/pixel.js" defer></script>
 </body>
 </html>
 """

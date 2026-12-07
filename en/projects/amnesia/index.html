@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amnesia · Ethan Blombou</title>
 <meta name="description" content="Amnesia forecasts stockouts on the Walmart M5 sales data, 59.2 million rows in ClickHouse. Agents then propose transfers between stores, followed by supplier orders. The forecast comes from the Timestral model, quantities are computed by code, never by the language model, and nothing goes out without human approval. Built in one day by a team of five.">
 <meta name="author" content="Ethan Blombou">
-<meta name="theme-color" content="#0b0c14">
-<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://buildrunnerfr.github.io/en/projects/amnesia/">
 <link rel="alternate" hreflang="en" href="https://buildrunnerfr.github.io/en/projects/amnesia/">
 <link rel="alternate" hreflang="fr" href="https://buildrunnerfr.github.io/projets/amnesia/">
@@ -25,18 +25,16 @@
 <link rel="icon" href="/favicon-v4.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-v4-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v4.png">
-<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
-<script>(function(){var d=document.documentElement,h=location.hash.slice(1),m=null,t=null;d.classList.add('js');try{m=localStorage.getItem('mode');t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme','dark');if(h==='jeu'||h==='play')m='play';else if(h)m='classic';d.setAttribute('data-mode',m==='play'&&false?'play':'classic')})()</script>
+<script>(function(){var d=document.documentElement,h=location.hash.slice(1),m=null,t=null;d.classList.add('js');try{m=localStorage.getItem('mode');t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme','light');if(h==='jeu'||h==='play')m='play';else if(h)m='classic';d.setAttribute('data-mode',m==='play'&&false?'play':'classic')})()</script>
 </head>
 <body class="page--project">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <nav class="nav wrap" aria-label="Main navigation">
-    <a class="nav__brand" href="/en/#home"><span class="nav__seal" aria-hidden="true"></span>Ethan Blombou</a>
-    <ul class="nav__links" id="nav-links"><li><a href="/en/#about" data-nav="about">About</a></li><li><a href="/en/#skills" data-nav="skills">Skills</a></li><li><a href="/en/#journey" data-nav="journey">Journey</a></li><li><a href="/en/#projects" data-nav="projects">Projects</a></li><li><a href="/en/#stats" data-nav="stats">Numbers</a></li><li><a href="/en/#life" data-nav="life">Off duty</a></li><li><a href="/en/#contact" data-nav="contact">Contact</a></li></ul>
+    <a class="nav__brand" href="/en/#home"><svg class="pix nav__mark" viewBox="0 0 4 4" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="3" y="0" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="1" width="1" height="1" fill="var(--px-a, #5b4ff0)"/><rect x="2" y="1" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="0" y="2" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="2" width="1" height="1" fill="var(--px-a, #5b4ff0)"/><rect x="0" y="3" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="3" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/></svg>Ethan Blombou</a>
+    <ul class="nav__links" id="nav-links"><li><a href="/en/#about" data-nav="about"><span class="nav__n" aria-hidden="true">01</span>About</a></li><li><a href="/en/#skills" data-nav="skills"><span class="nav__n" aria-hidden="true">02</span>Skills</a></li><li><a href="/en/#journey" data-nav="journey"><span class="nav__n" aria-hidden="true">03</span>Journey</a></li><li><a href="/en/#projects" data-nav="projects"><span class="nav__n" aria-hidden="true">04</span>Projects</a></li><li><a href="/en/#stats" data-nav="stats"><span class="nav__n" aria-hidden="true">05</span>Numbers</a></li><li><a href="/en/#life" data-nav="life"><span class="nav__n" aria-hidden="true">06</span>Off duty</a></li><li><a href="/en/#contact" data-nav="contact"><span class="nav__n" aria-hidden="true">07</span>Contact</a></li></ul>
     <div class="nav__tools">
       
       <a class="tool tool--cv" href="/assets/cv-ethan-blombou.pdf" download>CV<svg class="i i--down" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v10M5.5 9l4.5 4.5L14.5 9M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -53,14 +51,15 @@
   <div class="wrap">
     <a class="back" href="/en/#projects"><svg class="i i--back" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H5M9.5 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
     <div class="pp__cover" style="view-transition-name:cover-amnesia"><img class="pp__img" src="/assets/amnesia-schema-en.svg" alt="Amnesia diagram: sales in ClickHouse, forecast by Timestral, proposals from Mistral Large 4 agents, then human approval" width="960" height="600" fetchpriority="high" decoding="async"></div>
-    <p class="pp__meta"><i class="dot dot--ia"></i>AI and agents<span>Team project</span><span>1 min read</span></p>
+    <p class="pp__meta"><i class="dot dot--ia"></i>AI and agents<span>Team project</span></p>
     <h1 class="pp__title">Amnesia</h1>
     <p class="pp__tagline">Agents that prevent stockouts</p>
     <div class="pp__grid">
       <div class="pp__main">
         <p class="pp__sum">Amnesia forecasts stockouts on the Walmart M5 sales data, 59.2 million rows in ClickHouse. Agents then propose transfers between stores, followed by supplier orders. The forecast comes from the Timestral model, quantities are computed by code, never by the language model, and nothing goes out without human approval. Built in one day by a team of five.</p>
-        <ul class="hl hl--big"><li>3rd place</li><li>28% lower forecast error than the naive method</li><li>Two human approvals before any action</li></ul>
+        <ul class="hl hl--big"><li>3rd place</li><li>$1,000 in Mistral AI credits and $1,400 in ClickHouse credits</li><li>28% lower forecast error than the naive method</li><li>Two human approvals before any action</li></ul>
         <div class="callout reveal"><p class="label">My part</p><p>The FastAPI server, which runs the pipeline, stops at the two human approvals and records traces and cost, plus the tool harness for the agents. I also framed the project for the team: work packages, tickets, merge reviews.</p></div>
+        <div class="pp__story"><section class="pp__block reveal"><h2>The problem</h2><p>An empty shelf is a lost sale. Yet the product missing in one store is often sitting in the stockroom of the store next door. You just have to know in time.</p></section><section class="pp__block reveal"><h2>What Amnesia does</h2><p>From the sales history of ten stores (public Walmart data), Amnesia forecasts what will run out, and where. AI assistants then suggest what to do: first move stock from one store to another, then order from the supplier if that is not enough.</p></section><section class="pp__block reveal"><h2>The safeguard</h2><p>The AI suggests, it does not decide. Quantities are computed by ordinary code, not by the language model, and a person approves twice before any action goes out.</p></section><section class="pp__block reveal"><h2>The result</h2><p>Built in one day, by five people. Our forecast is 28% less wrong than the simple method used as a reference. We finished 3rd, with $1,000 in Mistral AI credits and $1,400 in ClickHouse credits.</p></section></div>
         
         
         
@@ -82,6 +81,7 @@
 </main>
 
 <footer class="footer">
+  <div class="horizon" aria-hidden="true"></div>
   <div class="wrap footer__in">
     <p>© 2026 Ethan Blombou</p>
     <p>Logos and trademarks belong to their respective owners.</p>

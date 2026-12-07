@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NodeHop · Ethan Blombou</title>
 <meta name="description" content="NodeHop passe le travail en cours de mon portable à une machine toujours allumée, un Mac mini ou un serveur Linux, quand je ferme le capot. Il le reprend quand je le rouvre, avec la même conversation. Il fonctionne avec Claude Code, Codex et les entraînements de machine learning, qui repartent de leur dernier checkpoint. L&#x27;idée vient d&#x27;un hackathon où tout s&#x27;est arrêté quand j&#x27;ai fermé mon MacBook.">
 <meta name="author" content="Ethan Blombou">
-<meta name="theme-color" content="#0b0c14">
-<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://buildrunnerfr.github.io/projets/nodehop/">
 <link rel="alternate" hreflang="fr" href="https://buildrunnerfr.github.io/projets/nodehop/">
 <link rel="alternate" hreflang="en" href="https://buildrunnerfr.github.io/en/projects/nodehop/">
@@ -25,18 +25,16 @@
 <link rel="icon" href="/favicon-v4.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-v4-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v4.png">
-<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
-<script>(function(){var d=document.documentElement,h=location.hash.slice(1),m=null,t=null;d.classList.add('js');try{m=localStorage.getItem('mode');t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme','dark');if(h==='jeu'||h==='play')m='play';else if(h)m='classic';d.setAttribute('data-mode',m==='play'&&false?'play':'classic')})()</script>
+<script>(function(){var d=document.documentElement,h=location.hash.slice(1),m=null,t=null;d.classList.add('js');try{m=localStorage.getItem('mode');t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme','light');if(h==='jeu'||h==='play')m='play';else if(h)m='classic';d.setAttribute('data-mode',m==='play'&&false?'play':'classic')})()</script>
 </head>
 <body class="page--project">
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="top">
   <nav class="nav wrap" aria-label="Navigation principale">
-    <a class="nav__brand" href="/#home"><span class="nav__seal" aria-hidden="true"></span>Ethan Blombou</a>
-    <ul class="nav__links" id="nav-links"><li><a href="/#about" data-nav="about">À propos</a></li><li><a href="/#skills" data-nav="skills">Compétences</a></li><li><a href="/#journey" data-nav="journey">Parcours</a></li><li><a href="/#projects" data-nav="projects">Projets</a></li><li><a href="/#stats" data-nav="stats">Chiffres</a></li><li><a href="/#life" data-nav="life">À côté</a></li><li><a href="/#contact" data-nav="contact">Contact</a></li></ul>
+    <a class="nav__brand" href="/#home"><svg class="pix nav__mark" viewBox="0 0 4 4" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="3" y="0" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="1" width="1" height="1" fill="var(--px-a, #5b4ff0)"/><rect x="2" y="1" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="0" y="2" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="2" width="1" height="1" fill="var(--px-a, #5b4ff0)"/><rect x="0" y="3" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="3" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/></svg>Ethan Blombou</a>
+    <ul class="nav__links" id="nav-links"><li><a href="/#about" data-nav="about"><span class="nav__n" aria-hidden="true">01</span>À propos</a></li><li><a href="/#skills" data-nav="skills"><span class="nav__n" aria-hidden="true">02</span>Compétences</a></li><li><a href="/#journey" data-nav="journey"><span class="nav__n" aria-hidden="true">03</span>Parcours</a></li><li><a href="/#projects" data-nav="projects"><span class="nav__n" aria-hidden="true">04</span>Projets</a></li><li><a href="/#stats" data-nav="stats"><span class="nav__n" aria-hidden="true">05</span>Chiffres</a></li><li><a href="/#life" data-nav="life"><span class="nav__n" aria-hidden="true">06</span>À côté</a></li><li><a href="/#contact" data-nav="contact"><span class="nav__n" aria-hidden="true">07</span>Contact</a></li></ul>
     <div class="nav__tools">
       
       <a class="tool tool--cv" href="/assets/cv-ethan-blombou.pdf" download>CV<svg class="i i--down" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v10M5.5 9l4.5 4.5L14.5 9M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -53,7 +51,7 @@
   <div class="wrap">
     <a class="back" href="/#projects"><svg class="i i--back" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H5M9.5 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tous les projets</a>
     <div class="pp__cover" style="view-transition-name:cover-nodehop"><img class="pp__img" src="/assets/nodehop-handoff.svg" alt="Schéma de NodeHop : à la fermeture du capot, le portable arrête l&#x27;agent, copie le projet et la conversation vers la machine toujours allumée, qui reprend ; à l&#x27;ouverture, tout revient" width="960" height="600" fetchpriority="high" decoding="async"></div>
-    <p class="pp__meta"><i class="dot dot--ia"></i>IA et agents<span>Projet personnel</span><span class="live"><i></i>En cours</span><span>2 min de lecture</span></p>
+    <p class="pp__meta"><i class="dot dot--ia"></i>IA et agents<span>Projet personnel</span><span class="live"><i></i>En cours</span></p>
     <h1 class="pp__title">NodeHop</h1>
     <p class="pp__tagline">Le portable se ferme, les agents continuent</p>
     <div class="pp__grid">
@@ -61,18 +59,11 @@
         <p class="pp__sum">NodeHop passe le travail en cours de mon portable à une machine toujours allumée, un Mac mini ou un serveur Linux, quand je ferme le capot. Il le reprend quand je le rouvre, avec la même conversation. Il fonctionne avec Claude Code, Codex et les entraînements de machine learning, qui repartent de leur dernier checkpoint. L'idée vient d'un hackathon où tout s'est arrêté quand j'ai fermé mon MacBook.</p>
         <ul class="hl hl--big"><li>Relais mesuré en 4 secondes environ</li><li>Aucune dépendance : Python, ssh, rsync, tmux</li><li>Installation : pipx install nodehop</li></ul>
         
+        <div class="pp__story"><section class="pp__block reveal"><h2>Le problème</h2><p>Quand je ferme mon ordinateur portable, tout ce qui tournait dessus s'arrête : l'assistant IA qui écrivait du code, ou un long calcul lancé pour la nuit. Il faut ensuite tout relancer à la main, et on perd le fil.</p></section><section class="pp__block reveal"><h2>Ce que fait NodeHop</h2><p>À la fermeture du capot, NodeHop met le travail en pause, copie le projet et la conversation vers une autre machine qui reste allumée (un Mac mini ou un serveur), puis le relance là-bas, au même endroit. À la réouverture, le portable récupère tout.</p></section><section class="pp__block reveal"><h2>Et si le portable disparaît ?</h2><p>Le portable envoie un signal toutes les 30 secondes et une copie du travail toutes les 5 minutes. S'il reste silencieux 2 minutes, parce que la batterie est vide ou le réseau coupé, l'autre machine reprend à partir de la dernière copie.</p></section><section class="pp__block reveal"><h2>D'où vient l'idée</h2><p>D'un hackathon où tout s'est arrêté quand j'ai fermé mon MacBook. L'outil est libre et gratuit, et s'installe en une commande.</p></section></div>
         
         
         
-        <section class="pp__readme reveal"><h2>Le README du dépôt</h2><p class="monoline">Relevé sur GitHub le 7 déc. 2026. Les images et les schémas se voient sur le dépôt. Ce README est rédigé en anglais.</p><div class="md" lang=en><h3>Highlights</h3>
-<ul><li><strong>Your agents never stop</strong> — Claude Code and Codex sessions (conversation included) and long commands such as training jobs move between machines and resume.</li><li><strong>Set up by an agent, from one machine</strong> — it asks you a few questions and installs NodeHop on the other machine over SSH. No agent needed over there.</li><li><strong>The laptop needs no SSH server</strong> — it pushes work when it sleeps and pulls it back when it wakes; only the always-on machine accepts connections.</li><li><strong>Safe on slow networks</strong> — transfers are all-or-nothing; if the newest state cannot be sent before sleep, the server resumes from its last complete copy.</li><li><strong>Fallback</strong> — if the laptop dies without going to sleep, the server resumes the work in progress after 2 minutes.</li><li><strong>You decide conflicts</strong> — if two agents worked in parallel, a native window shows what each one did and lets you pick (the other version is kept).</li><li><strong>A Mac mini or a Linux server takes over</strong> — the always-on machine can be a Mac or a Linux box, with or without a screen.</li><li><strong>Paths may differ</strong> — different user names and folders on each machine.</li><li><strong>Zero dependencies</strong> — Python 3.9+ standard library, <code>ssh</code>, <code>rsync</code>, <code>tmux</code>.</li></ul>
-<h3>Training jobs</h3>
-<pre><code>nodehop on ~/code/my-model --command &quot;.venv/bin/python train.py&quot;
-nodehop start my-model</code></pre>
-<p>With <code>from nodehop import train</code> (standard library, PyTorch optional) a script saves a checkpoint and exits cleanly when NodeHop stops it, resumes from it on the other machine, and picks a micro-batch that fits that machine's memory — gradient accumulation keeps the effective batch, and so the training, identical. A 40,000-step run moved between a MacBook (128 × 4) and a Mac mini (64 × 8) with the same loss curve. See <a href="https://github.com/BuildRunnerFr/NodeHop/blob/main/examples/train_relay.py" rel="noopener">examples/train_relay.py</a>.</p>
-<h3>How it works</h3>
-<div class="md__table"><table><thead><tr><th>When</th><th>What NodeHop does</th></tr></thead><tbody><tr><td>Every 30 s</td><td>The laptop tells the server it is alive; every 5 min it also copies the active projects there.</td></tr><tr><td>Lid closes</td><td>Stop the agent (Claude Code quits in ~1 s; a training job saves a checkpoint), copy what changed, resume it on the server. Budget: ~22 s, because macOS sleeps soon after.</td></tr><tr><td>Lid opens</td><td>Ask the server to stop, copy everything back, resume here. Retries while the network comes back.</td></tr><tr><td>Laptop silent 2 min without sleeping</td><td>The server resumes, from the last copy, the work that was in progress.</td></tr><tr><td>Laptop back, both agents worked</td><td>The server's agent is paused and you choose which version to keep.</td></tr></tbody></table></div>
-<p>Agents run in NodeHop's own tmux server, so they keep running with no terminal open and can be stopped cleanly. A resumed Claude Code gets a short "carry on" message only if it was in the middle of something; an idle one is just reopened.</p></div></section>
+        
       </div>
       <aside class="pp__side">
         <a class="btn btn--dark btn--wide" href="https://github.com/BuildRunnerFr/NodeHop" rel="noopener"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Voir sur GitHub</a>
@@ -90,6 +81,7 @@ nodehop start my-model</code></pre>
 </main>
 
 <footer class="footer">
+  <div class="horizon" aria-hidden="true"></div>
   <div class="wrap footer__in">
     <p>© 2026 Ethan Blombou</p>
     <p>Les logos et marques cités appartiennent à leurs détenteurs respectifs.</p>
