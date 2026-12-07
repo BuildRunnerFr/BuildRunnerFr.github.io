@@ -811,10 +811,10 @@ body { line-height: 1.6; letter-spacing: -0.006em; }
 .palm__rank { font-weight: 600; letter-spacing: -0.05em; }
 .palm__i--top .palm__rank { color: var(--ink); }
 .palm__cup { margin-right: 0.45rem; vertical-align: 0.02em; }
-.pc__cover { display: grid; padding: 6.5% 9%; border-radius: var(--tile-r); background: var(--accent-soft) url("/assets/pixel-cloud.svg") 50% 50% / 190% auto; box-shadow: none; }
-.pc:nth-child(3n + 2) .pc__cover { background-position: 0% 100%; }
-.pc:nth-child(3n) .pc__cover { background-position: 100% 0%; }
-.pc:nth-child(4n) .pc__cover { background-position: 20% 20%; }
+.pc__cover { display: grid; padding: 6.5% 9%; border-radius: var(--tile-r); --bx: 50%; --by: 50%; background: var(--accent-soft) url("/assets/pixel-cloud.svg") var(--bx) var(--by) / 190% auto; box-shadow: none; }
+.pc:nth-child(3n + 2) .pc__cover { --bx: 0%; --by: 100%; }
+.pc:nth-child(3n) .pc__cover { --bx: 100%; --by: 0%; }
+.pc:nth-child(4n) .pc__cover { --bx: 20%; --by: 20%; }
 .pc__img { min-height: 0; border-radius: 8px; box-shadow: 0 0 0 1px rgba(20, 18, 46, 0.1), 0 20px 34px -20px rgba(20, 18, 46, 0.55); }
 
 .pc__name { font-weight: 600; letter-spacing: -0.035em; }
@@ -947,3 +947,26 @@ a.ct__in { transition: background-color 0.25s; }
 .award__prizes li { display: grid; gap: 0.15rem; }
 .award__prizes b { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.05; letter-spacing: -0.04em; }
 .award__prizes span { font-size: 0.86rem; color: var(--muted-on-dark); }
+
+/* ---------- Survols : la page répond au pointeur et au clavier, sans rien déplacer autour ----------
+   Projets : le fond tramé glisse, l'image se soulève, un rond violet invite à ouvrir.
+   Icônes en pixels : un petit saut saccadé, comme dans un vieux jeu. */
+.pc__cover { transition: background-position 1.4s var(--ease); }
+.pc__img, .pc__plate { transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease); }
+.pc__open { position: absolute; right: 0.8rem; bottom: 0.8rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--accent); color: #ffffff; border-radius: 50%; opacity: 0; transform: translate(-8px, 8px) scale(0.8); transition: opacity 0.25s, transform 0.45s var(--ease); pointer-events: none; }
+.pc__open svg { width: 1rem; height: 1rem; }
+.pc__link:focus-visible .pc__open { opacity: 1; transform: none; }
+.tile--photo { overflow: hidden; }
+.tile--photo .shot img { transition: transform 0.9s var(--ease); }
+.ct--progress .pix { transition: transform 0.6s steps(4, end); }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 34% { transform: translateY(-4px); } 67% { transform: translateY(-2px); } }
+@media (hover: hover) {
+  .pc__link:hover .pc__cover { background-position: calc(var(--bx) + 6%) calc(var(--by) - 8%); }
+  .pc__link:hover .pc__img { transform: translateY(-6px); }
+  .pc__link:hover .pc__cover--bleed .pc__img { transform: scale(1.04); }
+  .pc__link:hover .pc__plate { transform: translateY(-6px); }
+  .pc__link:hover .pc__open { opacity: 1; transform: none; }
+  .pc__link:hover .pc__award .pix, .tile:hover .tile__k .pix, a.ct__in:hover .pix, .palm__i a:hover .pix { animation: hop 0.45s steps(3, end) 1; }
+  .tile--photo:hover .shot img { transform: scale(1.035); }
+  .ct--progress:hover .pix { transform: rotate(180deg); }
+}

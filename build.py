@@ -529,7 +529,7 @@ def home(c, gh):
         return f"""
         <li class="pc{" pc--feat" if feat else ""} reveal" style="--i:{i % 3}">
           <a class="pc__link" href="{project_url(c, p)}">
-            <div class="pc__cover{bleed}" style="view-transition-name:cover-{p["key"]}">{cover}</div>
+            <div class="pc__cover{bleed}" style="view-transition-name:cover-{p["key"]}">{cover}<span class="pc__open" aria-hidden="true">{SVG["arrow"]}</span></div>
             <div class="pc__body">
               {award}<p class="pc__meta"><span>{ui["kinds"][p["kind"]]}</span>{live_tag(c, p)}<span class="pc__period">{p["period"]}</span></p>
               <h3 class="pc__name">{p["name"]}</h3>
