@@ -50,6 +50,7 @@ Dans `projects.list` des deux fichiers de contenu. Champs utiles :
 - `cover.focus` : le cadrage de la couverture, par exemple `"50% 42%"`. `cover.bleed` : la photo remplit toute la tuile.
 - `card` : une autre image pour la carte de l'accueil, quand celle de la page ne convient pas (mêmes champs que `cover`).
 - `tile` : `"rank"` montre le classement à la place d'une image (avec `rank.prizes`, les lots gagnés) ; `"logo"` montre le logo de l'organisateur.
+- `award` (avec `rank`) : le hackathon du projet. `tag` s'affiche sous l'image sur l'accueil, à la suite du classement ; `event` et `detail` remplissent le bloc « Hackathon » en haut de la page, avec les lots de `rank.prizes`.
 - `story` : le récit de la page du projet, une liste de `[titre, paragraphe]`.
 - `shot` : une capture montrée dans la page, avec sa légende ; `photo` : une petite photo souvenir.
 - `photos` : une rangée de photos sur la page du projet, même format que les photos d'une expérience (`stem`, `w`, `h`, `alt`, `caption`), fichiers dans `assets/photos/`.
