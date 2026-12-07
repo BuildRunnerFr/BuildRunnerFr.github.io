@@ -6,8 +6,8 @@ Site statique sans framework, publié par GitHub Pages depuis la branche `main`.
 
 ## Ce que contient le site
 
-- **L'accueil** (`index.html`, `en/index.html`) : à propos, compétences, parcours, projets, chiffres, à côté, contact.
-- **Une page par projet** (`projets/<nom>/`, `en/projects/<name>/`) : résumé, ma partie, technologies, langages du dépôt, et le README du dépôt quand il est public.
+- **L'accueil** (`index.html`, `en/index.html`) : à propos, compétences, parcours, projets, certifications, chiffres, à côté, contact.
+- **Une page par projet** (`projets/<nom>/`, `en/projects/<name>/`) : résumé, ma partie, puis le projet raconté en quelques blocs courts et sans jargon (clé `story`), les photos, les technologies et les langages du dépôt.
 - **Une version jeu** de l'accueil, discrète : une discussion à choix avec Ethan, puis une carte de son parcours. Elle se lance par « Jouer mon parcours », en bas de la section « À côté », ou par `/#jeu` ; le choix est gardé dans le navigateur. Code dans `assets/js/play.js`, répliques dans la clé `play` des contenus.
 
 ## Modifier le contenu
@@ -22,7 +22,7 @@ Aucune dépendance : Python 3 standard. Pour prévisualiser : `python3 -m http.s
 
 ## Mettre à jour les données GitHub
 
-Les chiffres, les dates et langages des dépôts (`content/github.json`) et les README affichés sur les pages de projet (`content/readmes/`) sont un relevé daté. Pour le refaire (il faut l'outil `gh`, connecté au compte) :
+Les chiffres, les dates et les langages des dépôts (`content/github.json`) sont un relevé daté. Pour le refaire (il faut l'outil `gh`, connecté au compte) :
 
 ```bash
 python3 tools/github_stats.py && python3 build.py
@@ -46,26 +46,31 @@ Dans `projects.list` des deux fichiers de contenu. Champs utiles :
 
 - `start` et `end` (AAAA-MM-JJ) : les dates montrées dans la chronologie. Sans elles, le site prend celles du dépôt GitHub (premier commit, dernier push), qui sous-estiment souvent le temps passé.
 - `site` : l'adresse du projet en ligne ; un bouton « Voir le site » apparaît sur sa page.
-- `url` sans `repo` : pour un dépôt public qui n'est pas sur mon compte (projet d'équipe). Le bouton « Voir sur GitHub » pointe vers `url` ; le README et les langages ne sont pas relevés, et les dates viennent de `start` et `end`.
-- `cover.focus` : le cadrage de la couverture, par exemple `"50% 42%"`.
+- `url` sans `repo` : pour un dépôt public qui n'est pas sur mon compte (projet d'équipe). Le bouton « Voir sur GitHub » pointe vers `url` ; les langages ne sont pas relevés, et les dates viennent de `start` et `end`.
+- `cover.focus` : le cadrage de la couverture, par exemple `"50% 42%"`. `cover.bleed` : la photo remplit toute la tuile.
+- `card` : une autre image pour la carte de l'accueil, quand celle de la page ne convient pas (mêmes champs que `cover`).
+- `tile` : `"rank"` montre le classement à la place d'une image (avec `rank.prizes`, les lots gagnés) ; `"logo"` montre le logo de l'organisateur.
+- `story` : le récit de la page du projet, une liste de `[titre, paragraphe]`.
+- `shot` : une capture montrée dans la page, avec sa légende ; `photo` : une petite photo souvenir.
 - `photos` : une rangée de photos sur la page du projet, même format que les photos d'une expérience (`stem`, `w`, `h`, `alt`, `caption`), fichiers dans `assets/photos/`.
 - `video` : une vidéo sur la page du projet, `{"src": "/assets/video/nom.mp4", "poster": "/assets/video/nom.jpg", "w": 1920, "h": 1080, "alt": "…", "caption": "…"}`.
 
-## Mangas, logos de certifications
+## Mangas, certifications
 
 - Étagère de mangas : la liste est dans `life.shelf.items`. Chaque livre prend sa couverture dans `assets/mangas/<slug>-160.webp` et `<slug>-320.webp` ; sans image, il affiche son titre et son auteur. Les couvertures sont celles des éditions officielles et appartiennent à leurs éditeurs ; elles sont montrées en petit, pour désigner les œuvres, sans but commercial.
-- Certifications : le logo de l'organisme s'affiche dès qu'un fichier `assets/logos/cisco-networking-academy.svg` (ou `.png`, `.webp`) existe.
+- Certifications et distinctions : la liste est dans `certs.items`. `state` vaut `earned` ou `progress` ; `badge` donne l'image dans `assets/badges/`, sinon `icon` choisit une icône en pixels ; `project` ajoute un lien vers la page du projet.
 
 ## Organisation
 
-- `build.py` : gabarits HTML, petit rendu Markdown pour les README, génération de toutes les pages
+- `build.py` : gabarits HTML et génération de toutes les pages
 - `content/` : textes français et anglais
 - `assets/css/style.css`, `assets/js/main.js` : styles et interactions (dont le clavier de piano de la section « À côté », synthétisé dans le navigateur, sans fichier son)
-- `assets/js/net.js` : le réseau animé de l'en-tête. Un maillage fixe, et le plus court chemin (Dijkstra, l'algorithme d'OSPF) entre le portrait et le curseur, recalculé en direct ; de temps en temps un lien tombe et la route se recalcule. Décoratif : sans lui la page est complète
+- `assets/js/pixel.js` : le nom du haut de page. Le texte est dessiné hors écran puis découpé en petites cases ; une lueur violette suit le curseur, et un plus court chemin (Dijkstra, l'algorithme d'OSPF) le rejoint en contournant les lettres. Sans JavaScript, le titre reste un texte normal
+- `assets/pixel-cloud.svg`, `assets/pixel-horizon.svg` : le fond tramé des couvertures et l'horizon du pied de page (mer, soleil, phare), dessinés par `python3 tools/pixel_art.py`
 - `assets/photos/` : photos en WebP, plusieurs largeurs par image (`nom-320.webp`, `nom-480.webp`…). Même principe pour les couvertures de projets : `triad-cockpit.webp` et ses réductions `triad-cockpit-800.webp`, `triad-cockpit-1200.webp`
 - `assets/logos/` : logos des organisations, non modifiés. Pour les logos en image, le site sert une copie réduite en WebP sans perte (`.webp`) ; le fichier d'origine reste à côté (`.png`)
 - `assets/logos/<nom>-dark.*` : la version du logo pour le thème sombre (texte noir passé en clair), fabriquée par `python3 tools/dark_logos.py` (il faut Pillow). Quand elle existe, le site la montre à la place de l'original en thème sombre ; les logos n'ont plus de plaque blanche. Pour un nouveau logo au texte sombre, ajouter sa règle dans ce script ou déposer à la main un fichier `<nom>-dark.svg`
 - `assets/icons/` : icônes des technologies, issues de Simple Icons
-- `assets/fonts/` : Space Grotesk (titres), Poppins (texte) et JetBrains Mono (mentions techniques), sous licence OFL
+- Polices : aucune n'est embarquée. Le site demande Geist si elle est installée chez le visiteur, sinon il prend la police du système
 
 Les logos et marques appartiennent à leurs détenteurs respectifs.

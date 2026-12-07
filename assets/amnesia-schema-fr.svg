@@ -2,38 +2,38 @@
 <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E56FA"/><stop offset="1" stop-color="#229CF3"/></linearGradient>
 <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#229CF3"/></marker></defs>
 <rect width="960" height="600" fill="#0d1117"/>
-<text x="480" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#F0F6FC">Timestral prévoit. Large 4 propose. L'humain signe.</text>
-<text x="480" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198A1">Prévoir les ruptures de stock et proposer quoi faire, sur les ventes Walmart M5</text>
-<rect x="32" y="222" width="200" height="176" rx="18" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
-<circle cx="56" cy="248" r="5" fill="#6E56FA"/>
-<text x="70" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">1</text>
-<text x="132.0" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Données</text>
-<text x="132.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="url(#grad)">ClickHouse</text>
-<text x="132.0" y="350" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">59,2 millions de lignes</text>
-<text x="132.0" y="369" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">10 magasins, 3 049 produits</text>
-<path d="M 237 310.0 H 255" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" marker-end="url(#head)"/>
-<rect x="264" y="222" width="200" height="176" rx="18" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
-<circle cx="288" cy="248" r="5" fill="#6E56FA"/>
-<text x="302" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">2</text>
-<text x="364.0" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Prévision</text>
-<text x="364.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="url(#grad)">Timestral</text>
-<text x="364.0" y="350" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">ce qui va manquer, et où</text>
-<text x="364.0" y="369" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">testée sur 28 jours cachés</text>
-<path d="M 469 310.0 H 487" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" marker-end="url(#head)"/>
-<rect x="496" y="222" width="200" height="176" rx="18" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
-<circle cx="520" cy="248" r="5" fill="#6E56FA"/>
-<text x="534" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">3</text>
-<text x="596.0" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Agents</text>
-<text x="596.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="url(#grad)">Mistral Large 4</text>
-<text x="596.0" y="350" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">transferts entre magasins,</text>
-<text x="596.0" y="369" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">puis commandes fournisseur</text>
-<path d="M 701 310.0 H 719" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" marker-end="url(#head)"/>
-<rect x="728" y="222" width="200" height="176" rx="18" fill="#2A2410" stroke="#9E7B1A" stroke-width="1.5"/>
-<circle cx="752" cy="248" r="5" fill="#FFD25A"/>
-<text x="766" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">4</text>
-<text x="828.0" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Humain</text>
-<text x="828.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#FFD25A">deux validations</text>
-<text x="828.0" y="350" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">approuve, modifie</text>
-<text x="828.0" y="369" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">ou refuse</text>
-<text x="480" y="470" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9198A1">28 % d'erreur de prévision en moins que la méthode naïve  ·  chaque exécution tracée dans Langfuse</text>
+<text x="480" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#F0F6FC">Timestral prévoit. Large 4 propose. L'humain signe.</text>
+<text x="480" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198A1">Prévoir les ruptures de stock et proposer quoi faire, sur les ventes Walmart M5</text>
+<rect x="32" y="248" width="200" height="176" rx="18" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<circle cx="56" cy="274" r="5" fill="#6E56FA"/>
+<text x="70" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">1</text>
+<text x="132.0" y="320" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Données</text>
+<text x="132.0" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="url(#grad)">ClickHouse</text>
+<text x="132.0" y="376" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">59,2 millions de lignes</text>
+<text x="132.0" y="395" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">10 magasins, 3 049 produits</text>
+<path d="M 237 336 H 255" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" marker-end="url(#head)"/>
+<rect x="264" y="248" width="200" height="176" rx="18" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<circle cx="288" cy="274" r="5" fill="#6E56FA"/>
+<text x="302" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">2</text>
+<text x="364.0" y="320" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Prévision</text>
+<text x="364.0" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="url(#grad)">Timestral</text>
+<text x="364.0" y="376" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">ce qui va manquer, et où</text>
+<text x="364.0" y="395" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">testée sur 28 jours cachés</text>
+<path d="M 469 336 H 487" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" marker-end="url(#head)"/>
+<rect x="496" y="248" width="200" height="176" rx="18" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<circle cx="520" cy="274" r="5" fill="#6E56FA"/>
+<text x="534" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">3</text>
+<text x="596.0" y="320" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Agents</text>
+<text x="596.0" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="url(#grad)">Mistral Large 4</text>
+<text x="596.0" y="376" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">transferts entre magasins,</text>
+<text x="596.0" y="395" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">puis commandes fournisseur</text>
+<path d="M 701 336 H 719" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" marker-end="url(#head)"/>
+<rect x="728" y="248" width="200" height="176" rx="18" fill="#2A2410" stroke="#9E7B1A" stroke-width="1.5"/>
+<circle cx="752" cy="274" r="5" fill="#FFD25A"/>
+<text x="766" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9198A1">4</text>
+<text x="828.0" y="320" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Humain</text>
+<text x="828.0" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#FFD25A">deux validations</text>
+<text x="828.0" y="376" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">approuve, modifie</text>
+<text x="828.0" y="395" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198A1">ou refuse</text>
+<text x="480" y="496" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9198A1">28 % d'erreur de prévision en moins que la méthode naïve  ·  chaque exécution tracée dans Langfuse</text>
 </svg>

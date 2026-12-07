@@ -21,11 +21,6 @@
     "copied": "Address copied",
     "logo_of": "Logo",
     "top": "Back to top",
-    "all": "All",
-    "filter": "Filter tools by field",
-    "certs": "Certifications",
-    "portfolio": "Portfolio",
-    "tools": "tools",
     "stats_label": "In numbers",
     "nf_title": "This page does not exist.",
     "nf_text": "The link may be old or mistyped.",
@@ -48,7 +43,6 @@
       "Dec"
     ],
     "play": "Play my journey",
-    "theme": "Switch theme, light or dark",
     "socials": "My profiles",
     "in_projects": [
       "{n} project",
@@ -66,14 +60,9 @@
     "languages": "Repository languages",
     "repo": "View on GitHub",
     "context": "Context",
-    "readme": "The repository README",
-    "readme_note": "Recorded from GitHub on {date}. Images and diagrams are on the repository.",
-    "readme_en": "",
-    "readme_fr": "This README is written in French.",
     "no_repo": "No public repository",
     "next_project": "Next project",
     "prev_project": "Previous project",
-    "min_read": "{n} min read",
     "today": "today",
     "private_repo": "private repo",
     "contact_cta": "A question about this project? Let's talk.",
@@ -96,7 +85,8 @@
       "hop": "hop|hops"
     },
     "site": "Visit the site",
-    "site_short": "clairfinances.com"
+    "site_short": "clairfinances.com",
+    "theme": "Switch theme, light or dark"
   },
   "nav": {
     "home": "Home",
@@ -109,12 +99,10 @@
     "contact": "Contact"
   },
   "hero": {
-    "badge": "Open to internships and collaborations",
+    "badge": "Open to collaborations",
     "statement": "I learn so I can build things that are <em>useful to me and to others</em>",
     "lead": "Engineering student at IMT Atlantique and apprentice at Société Générale. I started in telecom field work, moved through cybersecurity, and now work on agentic AI projects.",
     "cta_projects": "See my projects",
-    "cta_contact": "Get in touch",
-    "place": "Between Paris and Brest",
     "photo_alt": "Portrait of Ethan Blombou with a slight smile, arms crossed, wearing a black jumper"
   },
   "play": {
@@ -499,7 +487,6 @@
       "I do hackathons to discover things, people and technologies. I always want to learn more, and to create projects that are useful. The latest project, NodeHop, was born at a hackathon where everything stopped when I closed my laptop."
     ],
     "quote": "Enriching my skills to enrich the world.",
-    "facts_title": "At a glance",
     "facts": [
       [
         "Based",
@@ -546,6 +533,9 @@
       ]
     ],
     "photo": {
+      "stem": "presentation",
+      "w": 1000,
+      "h": 918,
       "alt": "Ethan Blombou, microphone in hand, pointing at a large screen while presenting his team's project",
       "caption": "Presenting TRIAD, Deloitte × Google Cloud hackathon"
     }
@@ -692,18 +682,6 @@
           }
         ]
       }
-    ],
-    "certs": [
-      {
-        "name": "Python Essentials 1",
-        "issuer": "Cisco Networking Academy",
-        "badge": "python-essentials-1"
-      },
-      {
-        "name": "Python Essentials 2",
-        "issuer": "Cisco Networking Academy",
-        "badge": "python-essentials-2"
-      }
     ]
   },
   "projects": {
@@ -747,18 +725,31 @@
         "status": "live",
         "repo": "NodeHop",
         "key": "nodehop",
-        "readme_lang": "en",
-        "readme_keep": [
-          "Highlights",
-          "How it works",
-          "Training jobs"
-        ],
         "cover": {
           "src": "/assets/nodehop-handoff.svg",
           "w": 960,
           "h": 600,
           "alt": "NodeHop diagram: when the lid closes, the laptop stops the agent and copies the project and the conversation to the always-on machine, which resumes; when the lid opens, everything comes back"
-        }
+        },
+        "spotlight": true,
+        "story": [
+          [
+            "The problem",
+            "When I close my laptop, everything running on it stops: the AI assistant that was writing code, or a long computation left for the night. Then it all has to be restarted by hand, and the thread is lost."
+          ],
+          [
+            "What NodeHop does",
+            "When the lid closes, NodeHop pauses the work, copies the project and the conversation to another machine that stays on (a Mac mini or a server), and resumes it there, at the same point. When the lid opens again, the laptop takes everything back."
+          ],
+          [
+            "What if the laptop disappears?",
+            "The laptop sends a signal every 30 seconds and a copy of the work every 5 minutes. If it stays silent for 2 minutes, because the battery died or the network dropped, the other machine resumes from the last copy."
+          ],
+          [
+            "Where the idea came from",
+            "From a hackathon where everything stopped when I closed my MacBook. The tool is free and open source, and installs with one command."
+          ]
+        ]
       },
       {
         "name": "Amnesia",
@@ -781,6 +772,7 @@
         "period": "5 Dec. 2026",
         "highlights": [
           "3rd place",
+          "$1,000 in Mistral AI credits and $1,400 in ClickHouse credits",
           "28% lower forecast error than the naive method",
           "Two human approvals before any action"
         ],
@@ -797,7 +789,41 @@
           "w": 960,
           "h": 600,
           "alt": "Amnesia diagram: sales in ClickHouse, forecast by Timestral, proposals from Mistral Large 4 agents, then human approval"
-        }
+        },
+        "rank": {
+          "n": "3",
+          "suffix": "rd",
+          "badge": "3rd place",
+          "prizes": [
+            [
+              "$1,000",
+              "in Mistral AI credits"
+            ],
+            [
+              "$1,400",
+              "in ClickHouse credits"
+            ]
+          ]
+        },
+        "tile": "rank",
+        "story": [
+          [
+            "The problem",
+            "An empty shelf is a lost sale. Yet the product missing in one store is often sitting in the stockroom of the store next door. You just have to know in time."
+          ],
+          [
+            "What Amnesia does",
+            "From the sales history of ten stores (public Walmart data), Amnesia forecasts what will run out, and where. AI assistants then suggest what to do: first move stock from one store to another, then order from the supplier if that is not enough."
+          ],
+          [
+            "The safeguard",
+            "The AI suggests, it does not decide. Quantities are computed by ordinary code, not by the language model, and a person approves twice before any action goes out."
+          ],
+          [
+            "The result",
+            "Built in one day, by five people. Our forecast is 28% less wrong than the simple method used as a reference. We finished 3rd, with $1,000 in Mistral AI credits and $1,400 in ClickHouse credits."
+          ]
+        ]
       },
       {
         "logos": [
@@ -838,11 +864,6 @@
           "Finds a hummed tune",
           "Built in a weekend, by four"
         ],
-        "readme_keep": [
-          "En deux mots",
-          "Comment ça marche",
-          "Le track 2"
-        ],
         "cover": {
           "src": "/assets/parle-a-deezer-voyage.webp",
           "w": 1600,
@@ -880,6 +901,29 @@
             "alt": "Ethan Blombou at his laptop, focused, hand on his chin",
             "caption": "During the build weekend"
           }
+        ],
+        "rank": {
+          "n": "4",
+          "suffix": "th",
+          "badge": "4th place"
+        },
+        "story": [
+          [
+            "The idea",
+            "In a music app, you go through menus and a search bar. We wanted people to simply talk to it."
+          ],
+          [
+            "What it does",
+            "A button at the bottom of the screen opens a voice assistant. It understands what you say, answers out loud and acts in the app: it finds a song you hum, builds a playlist for a trip from Paris to São Paulo, introduces the artist playing, or blends a group's tastes for a party."
+          ],
+          [
+            "The galaxy",
+            "Everything happens on a map where each cover is an artist. Two artists who sound alike are neighbours: a playlist becomes a path on the map."
+          ],
+          [
+            "The result",
+            "Built over a weekend, by four people, and ranked 4th at the Deezer × Unaite hackathon."
+          ]
         ]
       },
       {
@@ -923,10 +967,43 @@
         "repo": "triad",
         "featured": true,
         "cover": {
+          "src": "/assets/photos/presentation-1000.webp",
+          "w": 1000,
+          "h": 918,
+          "alt": "Ethan Blombou, microphone in hand, pointing at a large screen while presenting his team's project",
+          "bleed": true,
+          "focus": "50% 22%"
+        },
+        "key": "triad",
+        "rank": {
+          "n": "2",
+          "suffix": "nd",
+          "badge": "2nd place"
+        },
+        "story": [
+          [
+            "The problem",
+            "To check a company's cybersecurity, an auditor compares three things: what the IT manager says, what is written in the documents, and what is actually configured on the servers. By hand this takes days, and the most serious gaps sometimes go unnoticed."
+          ],
+          [
+            "What TRIAD does",
+            "Four AI assistants make that comparison, point by point. Each contradiction becomes a finding, with its evidence and the relevant article of the European NIS2 regulation."
+          ],
+          [
+            "The safeguards",
+            "TRIAD only reads: it changes nothing at the audited company. No finding goes out without a consultant's signature, and the file is sealed so that anyone can later check it has not been altered."
+          ],
+          [
+            "The result",
+            "2nd place at the Deloitte × Google Cloud hackathon."
+          ]
+        ],
+        "shot": {
           "src": "/assets/triad-cockpit.webp",
           "w": 1600,
           "h": 1000,
-          "alt": "TRIAD cockpit (interface in French): four out of four statements from the IT department are contradicted by the real configuration, with findings ranked by severity"
+          "alt": "TRIAD cockpit (interface in French): four out of four statements from the IT department are contradicted by the real configuration, with findings ranked by severity",
+          "caption": "The TRIAD cockpit: the contradictions found, ranked by severity"
         },
         "photo": {
           "stem": "ecoute",
@@ -939,7 +1016,14 @@
           "alt": "Ethan Blombou listening to a team discussion, holding a laptop",
           "caption": "Deloitte × Google Cloud hackathon"
         },
-        "key": "triad"
+        "card": {
+          "src": "/assets/photos/ecoute-1400.webp",
+          "w": 1400,
+          "h": 934,
+          "alt": "Ethan Blombou listening to a team discussion, holding a laptop",
+          "bleed": true,
+          "focus": "50% 8%"
+        }
       },
       {
         "name": "Attest",
@@ -979,10 +1063,28 @@
           "h": 1156,
           "alt": "Audit report generated by Attest, in demo mode, for a fictitious bank: the opinion before and after remediation, seven controls tested, six findings"
         },
-        "readme_lang": "en",
         "key": "attest",
         "start": "2026-10-30",
-        "end": "2026-11-12"
+        "end": "2026-11-12",
+        "tile": "logo",
+        "story": [
+          [
+            "The problem",
+            "A European regulation, DORA, requires banks to prove that their IT protections work. Today that proof is often screenshots pasted into spreadsheets, re-checked by hand months later."
+          ],
+          [
+            "What Attest does",
+            "Attest is an AI assistant that tests the systems itself, without changing anything. It keeps the evidence of each test, masks the personal data that appears in it, sends the fixes to the system owner, re-tests after the fix, then writes the report."
+          ],
+          [
+            "What it gives",
+            "On a demonstration audit, with a fictitious bank: 7 controls tested, 6 defects found, 5 fixed and re-checked, in 62 seconds and for $0.13."
+          ],
+          [
+            "The context",
+            "A solo project, built for Meta's global hackathon for developers."
+          ]
+        ]
       },
       {
         "name": "European AI Championship 2026",
@@ -1000,7 +1102,7 @@
         "url": "https://github.com/BuildRunnerFr/epi84-european-ai-championship-2026",
         "period": "21-22 Nov 2026",
         "highlights": [
-          "13th out of 50+ teams",
+          "9th out of 50+ teams",
           "Watermark: 0.762 on the public leaderboard",
           "Unlearning: 0.324 on the public leaderboard",
           "22 hours, one 4-GPU node"
@@ -1018,7 +1120,28 @@
           "h": 800,
           "alt": "Large room where teams work on their laptops around white tables"
         },
-        "key": "eaic"
+        "key": "eaic",
+        "rank": {
+          "n": "9",
+          "suffix": "th",
+          "badge": "9th of 50+",
+          "of": "out of 50+ teams"
+        },
+        "tile": "rank",
+        "story": [
+          [
+            "The setting",
+            "A European competition in Paris: 22 hours, more than 50 teams, and three challenges on the security of artificial intelligence. It was my first machine learning experience."
+          ],
+          [
+            "The three challenges",
+            "Find, in an image, the area that carries an invisible digital watermark. Recognise which AI model hides behind an anonymous service. And make a model “forget” images, as if it had never seen them."
+          ],
+          [
+            "The result",
+            "Our team, Epi84, finished 9th out of more than 50."
+          ]
+        ]
       },
       {
         "name": "Clair",
@@ -1051,15 +1174,24 @@
           "h": 863,
           "alt": "Clair dashboard (interface in French): bank connections, filters by month and category, and the balance curve with its forecast"
         },
-        "readme_keep": [
-          "Fonctionnement",
-          "Budgets et analytics SQL",
-          "Préparation Open Banking"
-        ],
         "key": "clair",
         "start": "2026-08-14",
         "end": "2026-09-14",
-        "site": "https://clairfinances.com"
+        "site": "https://clairfinances.com",
+        "story": [
+          [
+            "Why",
+            "I built it first to manage my own finances: to see at a glance where the money goes."
+          ],
+          [
+            "What it does",
+            "Clair connects to bank accounts read-only: it can read transactions, never move money. Spending is sorted into categories automatically, and a curve shows the balance with its forecast."
+          ],
+          [
+            "The assistant",
+            "You can also ask a question in plain language, for example “how much did I spend on restaurants this month?”, and get the answer."
+          ]
+        ]
       },
       {
         "name": "TurtleScope",
@@ -1105,10 +1237,24 @@
           "focus": "50% 55%"
         },
         "gallery": "seatru",
-        "key": "turtlescope"
+        "key": "turtlescope",
+        "tile": "logo",
+        "story": [
+          [
+            "The context",
+            "During my internship in Malaysia at SEATRU, the sea turtle research unit of Universiti Malaysia Terengganu, the team needed to know who was on the island where it works."
+          ],
+          [
+            "What it does",
+            "On arrival, visitors connect to the island's Wi-Fi and land on a registration page. The team sees who is present in real time, with statistics for its reports."
+          ],
+          [
+            "On site",
+            "It all runs on a Raspberry Pi, a computer the size of a credit card, installed on the island."
+          ]
+        ]
       }
     ],
-    "more_title": "Also",
     "more": [
       [
         "Automated video production pipeline",
@@ -1122,7 +1268,39 @@
         "Secure network infrastructure",
         "Active Directory, pfSense, Suricata, SIEM, attack simulations with Caldera"
       ]
-    ]
+    ],
+    "palmares": {
+      "title": "Five hackathons in five weeks",
+      "solo": "solo project, not ranked",
+      "items": [
+        [
+          "attest",
+          "Early Nov.",
+          "Meta"
+        ],
+        [
+          "triad",
+          "18 Nov.",
+          "Deloitte × Google Cloud"
+        ],
+        [
+          "eaic",
+          "21-22 Nov.",
+          "European AI Championship",
+          "Unlearning and watermarking"
+        ],
+        [
+          "deezer",
+          "28-29 Nov.",
+          "Deezer × Unaite"
+        ],
+        [
+          "amnesia",
+          "5 Dec.",
+          "Mistral × ClickHouse"
+        ]
+      ]
+    }
   },
   "skills": {
     "eyebrow": "Skills",
@@ -1205,10 +1383,6 @@
           [
             "Statistics and probability",
             ""
-          ],
-          [
-            "Signal processing",
-            ""
           ]
         ]
       },
@@ -1237,20 +1411,12 @@
             "javascript"
           ],
           [
-            "PHP",
-            "php"
-          ],
-          [
             "Bash",
             "gnubash"
           ],
           [
-            "HTML",
+            "HTML · CSS",
             "html5"
-          ],
-          [
-            "CSS",
-            "css"
           ],
           [
             "FastAPI",
@@ -1291,23 +1457,7 @@
             ""
           ],
           [
-            "MPLS",
-            ""
-          ],
-          [
             "VLAN",
-            ""
-          ],
-          [
-            "STP",
-            ""
-          ],
-          [
-            "ACL",
-            ""
-          ],
-          [
-            "QoS",
             ""
           ],
           [
@@ -1315,31 +1465,11 @@
             ""
           ],
           [
-            "DHCP",
-            ""
-          ],
-          [
             "VPN",
             ""
           ],
           [
-            "Wi-Fi",
-            ""
-          ],
-          [
-            "VoIP · SIP",
-            ""
-          ],
-          [
             "Optical fibre",
-            ""
-          ],
-          [
-            "ADSL · VDSL2",
-            ""
-          ],
-          [
-            "SNMP monitoring",
             ""
           ],
           [
@@ -1428,23 +1558,7 @@
           ]
         ]
       }
-    ],
-    "languages_title": "Spoken languages",
-    "languages": [
-      [
-        "French",
-        "native"
-      ],
-      [
-        "English",
-        "C1"
-      ],
-      [
-        "Spanish",
-        "B1"
-      ]
-    ],
-    "certs_title": "Certifications"
+    ]
   },
   "stats": {
     "eyebrow": "In numbers",
@@ -1678,11 +1792,57 @@
   "journey": {
     "eyebrow": "Journey",
     "title": "From telecom field work to cyber in a bank.",
-    "tabs": {
-      "all": "All",
+    "now": "Ongoing",
+    "kinds": {
       "xp": "Experience",
       "edu": "Education"
-    },
-    "now": "Ongoing"
+    }
+  },
+  "certs": {
+    "title": "What I've earned, and what I'm working on.",
+    "earned": "Earned",
+    "progress": "In preparation",
+    "see": "See the project",
+    "items": [
+      {
+        "icon": "trophy",
+        "name": "3rd place, Mistral AI × ClickHouse hackathon",
+        "by": "December 2026 · with Amnesia",
+        "state": "earned",
+        "project": "amnesia"
+      },
+      {
+        "icon": "trophy",
+        "name": "2nd place, Deloitte × Google Cloud hackathon",
+        "by": "November 2026 · with TRIAD",
+        "state": "earned",
+        "project": "triad"
+      },
+      {
+        "badge": "python-essentials-1",
+        "name": "Python Essentials 1",
+        "by": "Cisco Networking Academy",
+        "state": "earned"
+      },
+      {
+        "badge": "python-essentials-2",
+        "name": "Python Essentials 2",
+        "by": "Cisco Networking Academy",
+        "state": "earned"
+      },
+      {
+        "icon": "hourglass",
+        "name": "AWS Certified Data Engineer – Associate",
+        "by": "Amazon Web Services",
+        "state": "progress"
+      },
+      {
+        "icon": "hourglass",
+        "name": "Google Cloud Associate Data Practitioner",
+        "by": "Google Cloud",
+        "state": "progress"
+      }
+    ],
+    "eyebrow": "Certifications"
   }
 }
