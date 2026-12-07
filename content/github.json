@@ -1,11 +1,11 @@
 {
  "login": "BuildRunnerFr",
- "synced": "2026-11-30",
+ "synced": "2026-12-07",
  "account_opened": "2026-06-02",
- "repos": 13,
- "public_repos": 7,
- "contributions": 471,
- "active_days": 22,
+ "repos": 14,
+ "public_repos": 9,
+ "contributions": 681,
+ "active_days": 26,
  "best_day": {
   "date": "2026-11-28",
   "count": 143
@@ -14,31 +14,31 @@
  "languages": [
   [
    "Python",
-   35.7
+   41.0
   ],
   [
    "TypeScript",
-   27.4
+   25.2
   ],
   [
    "JavaScript",
-   15.5
+   14.2
   ],
   [
    "HTML",
-   7.7
+   7.2
   ],
   [
    "CSS",
-   5.4
+   4.9
   ],
   [
    "other",
-   8.3
+   7.5
   ]
  ],
  "language_repos": {
-  "Python": 7,
+  "Python": 8,
   "TypeScript": 5,
   "CSS": 7,
   "PLpgSQL": 2,
@@ -147,19 +147,19 @@
    "languages": [
     [
      "HTML",
-     67.6
+     69.4
     ],
     [
      "CSS",
-     12.5
+     11.9
     ],
     [
      "Python",
-     11.6
+     11.1
     ],
     [
      "JavaScript",
-     8.2
+     7.7
     ]
    ],
    "branch": "main"
@@ -190,6 +190,32 @@
     ]
    ],
    "branch": "main"
+  },
+  "harness-claude-2": {
+   "created": "2026-11-30",
+   "pushed": "2026-11-30",
+   "languages": [
+    [
+     "JavaScript",
+     82.6
+    ],
+    [
+     "Shell",
+     17.4
+    ]
+   ],
+   "branch": "main"
+  },
+  "NodeHop": {
+   "created": "2026-12-03",
+   "pushed": "2026-12-05",
+   "languages": [
+    [
+     "Python",
+     100.0
+    ]
+   ],
+   "branch": "main"
   }
  },
  "private": [
@@ -211,11 +237,7 @@
   ],
   [
    "2026-11-23",
-   "2026-11-24"
-  ],
-  [
-   "2026-11-30",
-   "2026-11-30"
+   "2026-12-02"
   ]
  ],
  "days": [
@@ -949,7 +971,35 @@
   ],
   [
    "2026-11-30",
-   7
+   18
+  ],
+  [
+   "2026-12-01",
+   0
+  ],
+  [
+   "2026-12-02",
+   0
+  ],
+  [
+   "2026-12-03",
+   2
+  ],
+  [
+   "2026-12-04",
+   82
+  ],
+  [
+   "2026-12-05",
+   107
+  ],
+  [
+   "2026-12-06",
+   8
+  ],
+  [
+   "2026-12-07",
+   0
   ]
  ]
 }

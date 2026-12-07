@@ -459,9 +459,9 @@
       {
         "icon": "laptop",
         "label": "Hackathons",
-        "tag": "2026 · Trois hackathons",
-        "title": "TRIAD, European AI Championship",
-        "what": "Deloitte × Google Cloud, Meta, puis trois défis de sécurité de l'IA en 22 heures.",
+        "tag": "2026 · Cinq hackathons",
+        "title": "TRIAD, Parle à Deezer, Amnesia",
+        "what": "Cinq hackathons en cinq semaines : 2e chez Deloitte × Google Cloud, 3e chez Mistral × ClickHouse, 4e chez Deezer.",
         "say": "Je fais ça pour découvrir des choses, des gens, des technologies.",
         "more": [
           [
@@ -496,7 +496,7 @@
     "paragraphs": [
       "J'aime le contact humain. J'aime rencontrer des gens, les comprendre, et vivre des expériences, à l'international ou pas.",
       "Je suis élève ingénieur à IMT Atlantique (informatique, réseaux et télécoms, 2025-2028), en apprentissage à la Société Générale, au Group CIO Office. Je viens des réseaux et de la cybersécurité, et je travaille aujourd'hui sur des projets d'IA.",
-      "Si je fais des hackathons, c'est pour découvrir des choses, des gens, des technologies. Je veux toujours apprendre plus, et créer des projets qui seront utiles."
+      "Si je fais des hackathons, c'est pour découvrir des choses, des gens, des technologies. Je veux toujours apprendre plus, et créer des projets qui seront utiles. Le dernier projet en date, NodeHop, est né d'un hackathon où tout s'est arrêté quand j'ai fermé mon portable."
     ],
     "quote": "Enrichir mes compétences pour enrichir le monde.",
     "facts_title": "En bref",
@@ -524,9 +524,9 @@
     ],
     "stats": [
       [
-        "3",
+        "5",
         "hackathons",
-        "Deloitte × Google Cloud, Meta, European AI Championship"
+        "en cinq semaines : 2e chez Deloitte, 3e chez Mistral × ClickHouse, 4e chez Deezer"
       ],
       [
         "100",
@@ -719,6 +719,87 @@
     },
     "list": [
       {
+        "name": "NodeHop",
+        "tagline": "Le portable se ferme, les agents continuent",
+        "context": "Outil open source · sur PyPI",
+        "logos": [],
+        "kind": "personal",
+        "desc": "NodeHop passe le travail en cours de mon portable à une machine toujours allumée, un Mac mini ou un serveur Linux, quand je ferme le capot. Il le reprend quand je le rouvre, avec la même conversation. Il fonctionne avec Claude Code, Codex et les entraînements de machine learning, qui repartent de leur dernier checkpoint. L'idée vient d'un hackathon où tout s'est arrêté quand j'ai fermé mon MacBook.",
+        "tags": [
+          "Python",
+          "SSH",
+          "rsync",
+          "tmux",
+          "Tailscale",
+          "Claude Code"
+        ],
+        "url": "https://github.com/BuildRunnerFr/NodeHop",
+        "period": "Depuis déc. 2026",
+        "highlights": [
+          "Relais mesuré en 4 secondes environ",
+          "Aucune dépendance : Python, ssh, rsync, tmux",
+          "Installation : pipx install nodehop"
+        ],
+        "slug": "nodehop",
+        "cats": [
+          "ia"
+        ],
+        "status": "live",
+        "repo": "NodeHop",
+        "key": "nodehop",
+        "readme_lang": "en",
+        "readme_keep": [
+          "Highlights",
+          "How it works",
+          "Training jobs"
+        ],
+        "cover": {
+          "src": "/assets/nodehop-handoff.svg",
+          "w": 960,
+          "h": 600,
+          "alt": "Schéma de NodeHop : à la fermeture du capot, le portable arrête l'agent, copie le projet et la conversation vers la machine toujours allumée, qui reprend ; à l'ouverture, tout revient"
+        }
+      },
+      {
+        "name": "Amnesia",
+        "tagline": "Des agents qui évitent les ruptures de stock",
+        "context": "Hackathon Mistral × ClickHouse · 3e",
+        "logos": [],
+        "kind": "team",
+        "desc": "Amnesia prévoit les ruptures de stock sur les ventes Walmart M5, soit 59,2 millions de lignes dans ClickHouse. Des agents proposent ensuite des transferts entre magasins, puis des commandes fournisseur. La prévision vient du modèle Timestral, les quantités sont calculées par le code, jamais par le modèle de langage, et rien ne part sans validation humaine. Construit en une journée, à cinq.",
+        "part": "Le serveur FastAPI, qui orchestre l'exécution, s'arrête aux deux validations humaines et enregistre les traces et le coût, ainsi que le harnais d'outils des agents. J'ai aussi cadré le projet pour l'équipe : découpage en lots, tickets, validation des fusions.",
+        "tags": [
+          "Python",
+          "FastAPI",
+          "ClickHouse",
+          "Mistral Large 4",
+          "Timestral",
+          "Langfuse",
+          "Next.js"
+        ],
+        "url": "https://github.com/Hackaton-Amnesia/Amnesia",
+        "period": "5 déc. 2026",
+        "highlights": [
+          "3e du hackathon",
+          "28 % d'erreur de prévision en moins que la méthode naïve",
+          "Deux validations humaines avant toute action"
+        ],
+        "slug": "amnesia",
+        "cats": [
+          "ia"
+        ],
+        "status": "done",
+        "key": "amnesia",
+        "start": "2026-12-05",
+        "end": "2026-12-05",
+        "cover": {
+          "src": "/assets/amnesia-schema-fr.svg",
+          "w": 960,
+          "h": 600,
+          "alt": "Schéma d'Amnesia : les ventes dans ClickHouse, la prévision par Timestral, les propositions des agents Mistral Large 4, puis la validation humaine"
+        }
+      },
+      {
         "logos": [
           [
             "deezer",
@@ -747,11 +828,12 @@
         "end": "2026-11-29",
         "name": "Parle à Deezer",
         "tagline": "Un agent vocal dans l'appli de musique",
-        "context": "Hackathon Deezer × Unaite",
+        "context": "Hackathon Deezer × Unaite · 4e",
         "period": "Nov. 2026",
         "desc": "Un agent vit dans l'appli Deezer, derrière un bouton. On lui parle ou on lui fredonne un air, et il agit : il retrouve un titre, trace un voyage musical de Paris à São Paulo, présente un artiste à voix haute, mélange les goûts d'un groupe. Les artistes sont placés sur une carte, la galaxie, où ceux qui se ressemblent à l'écoute sont voisins.",
         "part": "La voix de l'agent : écoute et parole avec Gradium, compréhension des demandes avec Gemini et un modèle de secours, et la fiche d'artiste « C'est qui ? », écrite à partir de sources vérifiées puis lue à voix haute. Sur le second sujet du hackathon, la complétion de playlists, j'ai fait tourner des modèles sur deux machines pour l'équipe.",
         "highlights": [
+          "4e du hackathon",
           "Agent vocal qui pilote l'appli",
           "Un air fredonné retrouvé",
           "Construit en un week-end, à quatre"
@@ -803,7 +885,7 @@
       {
         "name": "TRIAD",
         "tagline": "Audit cyber NIS2 contradictoire",
-        "context": "Hackathon Deloitte × Google Cloud",
+        "context": "Hackathon Deloitte × Google Cloud · 2e",
         "logos": [
           [
             "deloitte",
@@ -827,6 +909,7 @@
         "url": "https://github.com/BuildRunnerFr/triad",
         "period": "Nov. 2026",
         "highlights": [
+          "2e du hackathon",
           "Quatre agents IA",
           "Constats rattachés aux articles NIS2",
           "Sondes en lecture seule"
@@ -917,6 +1000,7 @@
         "url": "https://github.com/BuildRunnerFr/epi84-european-ai-championship-2026",
         "period": "21-22 nov. 2026",
         "highlights": [
+          "13e sur plus de 50 équipes",
           "Tatouage : 0,762 au classement public",
           "Unlearning : 0,324 au classement public",
           "22 heures, un nœud de 4 GPU"
@@ -1071,6 +1155,14 @@
           [
             "PyTorch",
             "pytorch"
+          ],
+          [
+            "Mistral",
+            ""
+          ],
+          [
+            "Langfuse",
+            ""
           ]
         ]
       },
@@ -1101,6 +1193,10 @@
           [
             "PostgreSQL",
             "postgresql"
+          ],
+          [
+            "ClickHouse",
+            ""
           ],
           [
             "MongoDB",
@@ -1377,7 +1473,7 @@
     ],
     "activity": "Activité depuis l'ouverture du compte, en {opened}",
     "activity_label": "{contributions} contributions sur {active} jours actifs depuis {opened}",
-    "activity_note": "Chaque case est un jour. Les pics de novembre correspondent à mes trois hackathons.",
+    "activity_note": "Chaque case est un jour. Les pics de novembre et de début décembre correspondent à mes cinq hackathons et à NodeHop.",
     "languages": "Langages dans mes dépôts",
     "languages_note": "Moyenne par dépôt, dépôts privés compris.",
     "other": "autres",

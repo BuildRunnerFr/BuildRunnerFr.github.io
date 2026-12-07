@@ -944,7 +944,9 @@ def project_page(c, gh, p, prev, nxt, alt_path):
             f'{" " + other if other else ""}</p><div class="md"{" lang=en" if readme_lang == "en" else " lang=fr"}>{readme_html}</div></section>'
         )
     langs = f'<div class="side__block"><p class="label">{ui["languages"]}</p>{lang_bar(repo["languages"], c["stats"]["other"], lang)}</div>' if repo and repo["languages"] else ""
-    repo_btn = f'<a class="btn btn--dark btn--wide" href="{repo_url}" rel="noopener">{SVG["github"]}{ui["repo"]}</a>' if repo else f'<p class="pp__norepo">{ui["no_repo"]}</p>'
+    # dépôt public hors de mon compte (projet d'équipe) : le lien donné dans le contenu suffit pour le bouton
+    repo_link = repo_url or (p.get("url") or "")
+    repo_btn = f'<a class="btn btn--dark btn--wide" href="{repo_link}" rel="noopener">{SVG["github"]}{ui["repo"]}</a>' if repo_link else f'<p class="pp__norepo">{ui["no_repo"]}</p>'
     if p.get("site"):
         repo_btn = f'<a class="btn btn--accent btn--wide" href="{p["site"]}" rel="noopener">{ui["site"]}{SVG["arrow"]}</a>' + repo_btn
     logos_block = f'<div class="side__logos">{logos}</div>' if logos else ""
