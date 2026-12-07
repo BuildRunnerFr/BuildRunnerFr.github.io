@@ -485,7 +485,9 @@ def home(c, gh):
 
     def edu_entry(it):
         logos = tile(it["logo"], it["org"])
-        return step("edu", it["dates"], it["org"], it["what"], f'<div class="step__logos">{logos}</div>' if logos else "", shots_of(it))
+        bullets = "".join(f"<li>{b}</li>" for b in it.get("bullets", []))
+        extra = (f'<ul class="step__list">{bullets}</ul>' if bullets else "") + shots_of(it)
+        return step("edu", it["dates"], it["org"], it["what"], f'<div class="step__logos">{logos}</div>' if logos else "", extra)
 
     def tile(stem, name):
         img = logo(stem, name)
