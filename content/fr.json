@@ -199,7 +199,7 @@
         ]
       },
       "abroad": {
-        "say": "Un semestre Erasmus+ à Sofia, puis un stage en Malaisie, à la SEATRU : une appli pour la protection des tortues marines. Mon superviseur, Engku Fadzli Hasan, était très, très gentil.",
+        "say": "Un semestre Erasmus+ à Sofia, puis un stage en Malaisie, à la SEATRU : une appli pour la protection des tortues marines. Mon superviseur, Engku Fadzli Hasan, était très gentil.",
         "opts": [
           [
             "Explorer le parcours sur la carte",
@@ -382,7 +382,7 @@
         "label": "IUT de Vélizy",
         "tag": "2022 – 2025 · Vélizy",
         "title": "IUT de Vélizy",
-        "what": "BUT Réseaux et Télécoms, parcours cybersécurité.",
+        "what": "BUT Réseaux et Télécoms, spécialité cybersécurité : trois ans, major de promotion.",
         "say": "C'est parti."
       },
       {
@@ -390,7 +390,7 @@
         "label": "Sofia",
         "tag": "2024 · Sofia, Bulgarie",
         "title": "Un semestre Erasmus+",
-        "what": "À l'Université technique de Sofia.",
+        "what": "À l'Université technique de Sofia : Java, traitement du signal et cybersécurité.",
         "say": "J'aime vivre des expériences, à l'international ou pas."
       },
       {
@@ -398,8 +398,8 @@
         "label": "Free",
         "tag": "2024 – 2025 · Free",
         "title": "Conducteur de travaux télécom",
-        "what": "Un an d'alternance sur le terrain : coordination de sous-traitants, relation client.",
-        "say": "Des équipes très sympas.",
+        "what": "Un an d'alternance : coordination de techniciens internes et de sous-traitants, relation client, gestion du stock, lien avec le bureau d'études.",
+        "say": "Le terrain et les bureaux : deux visions confrontées.",
         "photos": "free",
         "more": [
           [
@@ -413,7 +413,7 @@
         "label": "IMT Atlantique",
         "tag": "2025 – 2028 · Brest",
         "title": "IMT Atlantique",
-        "what": "Diplôme d'ingénieur : informatique, réseaux et télécoms.",
+        "what": "Diplôme d'ingénieur généraliste, en apprentissage, spécialisation data science.",
         "say": "Entre Paris et Brest."
       },
       {
@@ -436,7 +436,7 @@
         "tag": "Mai – août 2026 · Malaisie",
         "title": "SEATRU, les tortues marines",
         "what": "Stage de développeur : une appli qui remplace les fiches papier de terrain, et TurtleScope pour les visiteurs de l'île.",
-        "say": "Mon superviseur, Engku Fadzli Hasan : quelqu'un de très, très gentil.",
+        "say": "Mon superviseur, Engku Fadzli Hasan : quelqu'un de très gentil.",
         "photos": "seatru",
         "more": [
           [
@@ -484,7 +484,7 @@
     "title": "Curieux des gens autant que des technologies.",
     "paragraphs": [
       "J'aime le contact humain. J'aime rencontrer des gens, les comprendre, et vivre des expériences, à l'international ou pas.",
-      "Je suis élève ingénieur à IMT Atlantique (informatique, réseaux et télécoms, 2025-2028), en apprentissage à la Société Générale, au Group CIO Office. Je viens des réseaux et de la cybersécurité, et je travaille aujourd'hui sur des projets d'IA.",
+      "Je suis élève ingénieur à IMT Atlantique (diplôme d'ingénieur généraliste, spécialisation data science, 2025-2028), en apprentissage à la Société Générale, au Group CIO Office. Je viens des réseaux et de la cybersécurité, et je travaille aujourd'hui sur des projets d'IA.",
       "Si je fais des hackathons, c'est pour découvrir des choses, des gens, des technologies. Je veux toujours apprendre plus, et créer des projets qui seront utiles. Le dernier projet en date, NodeHop, est né d'un hackathon où tout s'est arrêté quand j'ai fermé mon portable."
     ],
     "quote": "Enrichir mes compétences pour enrichir le monde.",
@@ -571,7 +571,7 @@
         ],
         "note": {
           "label": "Rencontre",
-          "text": "Mon superviseur, Engku Fadzli Hasan, quelqu'un de très, très gentil."
+          "text": "Mon superviseur, Engku Fadzli Hasan, quelqu'un de très gentil."
         },
         "photos": [
           {
@@ -615,11 +615,12 @@
         "role": "Apprenti conducteur de travaux télécom",
         "dates": "2024-2025",
         "bullets": [
-          "Terrain, coordination de sous-traitants, relation client."
+          "Coordination d'une équipe de techniciens internes et de sous-traitants.",
+          "Relation client, gestion du stock, lien avec le bureau d'études."
         ],
         "note": {
-          "label": "Rencontres",
-          "text": "Des équipes très sympas."
+          "label": "Le métier",
+          "text": "Au cœur du métier des télécoms, sur le terrain et dans les bureaux : deux visions confrontées."
         },
         "photos": [
           {
@@ -652,20 +653,27 @@
       {
         "logo": "imt-atlantique",
         "org": "IMT Atlantique",
-        "what": "Diplôme d'ingénieur : informatique, réseaux et télécoms",
+        "what": "Diplôme d'ingénieur généraliste, en apprentissage, spécialisation data science",
         "dates": "2025-2028"
       },
       {
         "logo": "iut-velizy",
         "org": "IUT de Vélizy",
         "what": "BUT Réseaux et Télécoms, parcours cybersécurité",
-        "dates": "2022-2025"
+        "dates": "2022-2025",
+        "bullets": [
+          "Trois ans, spécialité cybersécurité.",
+          "Major de promotion."
+        ]
       },
       {
         "logo": "tu-sofia",
         "org": "Université technique de Sofia",
         "what": "Semestre Erasmus+",
         "dates": "2024",
+        "bullets": [
+          "Cours suivis : Java, traitement du signal et cybersécurité."
+        ],
         "photos": [
           {
             "stem": "bulgarie-neige",

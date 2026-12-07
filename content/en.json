@@ -199,7 +199,7 @@
         ]
       },
       "abroad": {
-        "say": "An Erasmus+ semester in Sofia, then an internship in Malaysia at SEATRU: an app for sea turtle conservation. My supervisor, Engku Fadzli Hasan, was very, very kind.",
+        "say": "An Erasmus+ semester in Sofia, then an internship in Malaysia at SEATRU: an app for sea turtle conservation. My supervisor, Engku Fadzli Hasan, was very kind.",
         "opts": [
           [
             "Explore the journey on the map",
@@ -382,7 +382,7 @@
         "label": "IUT de Vélizy",
         "tag": "2022 – 2025 · Vélizy",
         "title": "IUT de Vélizy",
-        "what": "BUT (bachelor's) in Networks and Telecoms, cybersecurity track.",
+        "what": "BUT (bachelor's) in Networks and Telecoms, specialising in cybersecurity: three years, ranked first in my year.",
         "say": "Here we go."
       },
       {
@@ -390,7 +390,7 @@
         "label": "Sofia",
         "tag": "2024 · Sofia, Bulgaria",
         "title": "An Erasmus+ semester",
-        "what": "At the Technical University of Sofia.",
+        "what": "At the Technical University of Sofia: Java, signal processing and cybersecurity.",
         "say": "I like living new experiences, abroad or not."
       },
       {
@@ -398,8 +398,8 @@
         "label": "Free",
         "tag": "2024 – 2025 · Free",
         "title": "Telecom works supervisor",
-        "what": "A year as an apprentice in the field: subcontractor coordination, client relations.",
-        "say": "Really friendly teams.",
+        "what": "A year as an apprentice: coordination of in-house technicians and subcontractors, client relations, stock management, liaison with the design office.",
+        "say": "The field and the office: two viewpoints set against each other.",
         "photos": "free",
         "more": [
           [
@@ -413,7 +413,7 @@
         "label": "IMT Atlantique",
         "tag": "2025 – 2028 · Brest",
         "title": "IMT Atlantique",
-        "what": "Engineering degree: computer science, networks and telecoms.",
+        "what": "General engineering degree through an apprenticeship, specialising in data science.",
         "say": "Between Paris and Brest."
       },
       {
@@ -436,7 +436,7 @@
         "tag": "May – August 2026 · Malaysia",
         "title": "SEATRU, the sea turtles",
         "what": "Software development internship: an app replacing paper field forms, and TurtleScope for visitors to the island.",
-        "say": "My supervisor, Engku Fadzli Hasan: a very, very kind person.",
+        "say": "My supervisor, Engku Fadzli Hasan: a very kind person.",
         "photos": "seatru",
         "more": [
           [
@@ -484,7 +484,7 @@
     "title": "As curious about people as about technology.",
     "paragraphs": [
       "I like human contact. I like meeting people, understanding them, and living new experiences, abroad or not.",
-      "I am an engineering student at IMT Atlantique (computer science, networks and telecoms, 2025-2028), working as an apprentice at Société Générale in the Group CIO Office. I come from networks and cybersecurity, and today I work on AI projects.",
+      "I am an engineering student at IMT Atlantique (general engineering degree, specialising in data science, 2025-2028), working as an apprentice at Société Générale in the Group CIO Office. I come from networks and cybersecurity, and today I work on AI projects.",
       "I do hackathons to discover things, people and technologies. I always want to learn more, and to create projects that are useful. The latest project, NodeHop, was born at a hackathon where everything stopped when I closed my laptop."
     ],
     "quote": "Enriching my skills to enrich the world.",
@@ -571,7 +571,7 @@
         ],
         "note": {
           "label": "Who I met",
-          "text": "My supervisor, Engku Fadzli Hasan, a very, very kind person."
+          "text": "My supervisor, Engku Fadzli Hasan, a very kind person."
         },
         "photos": [
           {
@@ -615,11 +615,12 @@
         "role": "Apprentice telecom works supervisor",
         "dates": "2024-2025",
         "bullets": [
-          "Field work, subcontractor coordination, client relations."
+          "Coordination of a team of in-house technicians and subcontractors.",
+          "Client relations, stock management, liaison with the design office."
         ],
         "note": {
-          "label": "Who I met",
-          "text": "Really friendly teams."
+          "label": "The job",
+          "text": "At the heart of the telecom trade, in the field and in the office: two viewpoints set against each other."
         },
         "photos": [
           {
@@ -652,20 +653,27 @@
       {
         "logo": "imt-atlantique",
         "org": "IMT Atlantique",
-        "what": "Engineering degree (diplôme d'ingénieur): computer science, networks and telecoms",
+        "what": "General engineering degree (diplôme d'ingénieur) through an apprenticeship, specialising in data science",
         "dates": "2025-2028"
       },
       {
         "logo": "iut-velizy",
         "org": "IUT de Vélizy",
         "what": "BUT (bachelor's) in Networks and Telecoms, cybersecurity track",
-        "dates": "2022-2025"
+        "dates": "2022-2025",
+        "bullets": [
+          "Three years, specialising in cybersecurity.",
+          "Ranked first in my year."
+        ]
       },
       {
         "logo": "tu-sofia",
         "org": "Technical University of Sofia",
         "what": "Erasmus+ semester",
         "dates": "2024",
+        "bullets": [
+          "Courses taken: Java, signal processing and cybersecurity."
+        ],
         "photos": [
           {
             "stem": "bulgarie-neige",
