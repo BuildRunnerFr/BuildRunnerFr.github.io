@@ -20,7 +20,7 @@ python3 build.py
 
 Aucune dépendance : Python 3 standard. Pour prévisualiser : `python3 -m http.server 4173`.
 
-Relancer aussi `python3 build.py` après avoir modifié un script (`assets/js/`), la feuille de style ou l'image d'aperçu de partage (`assets/og.jpg`) : les pages appellent ces fichiers avec un numéro tiré de leur contenu (`main.js?v=…`), pour que le navigateur d'un visiteur déjà venu, ou le site où le lien est partagé, recharge la nouvelle version tout de suite.
+Relancer aussi `python3 build.py` après avoir modifié un script (`assets/js/`), la feuille de style ou l'image d'aperçu de partage (`assets/og.png`) : les pages appellent ces fichiers avec un numéro tiré de leur contenu (`main.js?v=…`), pour que le navigateur d'un visiteur déjà venu, ou le site où le lien est partagé, recharge la nouvelle version tout de suite.
 
 ## Mettre à jour les données GitHub
 
@@ -69,6 +69,7 @@ Dans `projects.list` des deux fichiers de contenu. Champs utiles :
 - `content/` : textes français et anglais
 - `assets/css/style.css`, `assets/js/main.js` : styles et interactions (dont le clavier de piano de la section « À côté », synthétisé dans le navigateur, sans fichier son)
 - `assets/js/pixel.js` : le nom du haut de page. Le texte est dessiné hors écran puis découpé en petites cases ; une lueur violette suit le curseur, et un plus court chemin (Dijkstra, l'algorithme d'OSPF) le rejoint en contournant les lettres. Sans JavaScript, le titre reste un texte normal
+- `assets/og.png` : l'image montrée quand on partage un lien du site (LinkedIn, messageries), 1200 × 630. Elle est dessinée par la page `tools/og.html`, dans le style du haut de l'accueil (nom en pixels, lueur, route). Pour la refaire après avoir modifié cette page, sur un Mac : `swift tools/og_image.swift && python3 build.py`
 - `assets/pixel-cloud.svg`, `assets/pixel-horizon.svg` : le fond tramé des couvertures et l'horizon du pied de page (mer, soleil, phare), dessinés par `python3 tools/pixel_art.py`
 - `assets/photos/` : photos en WebP, plusieurs largeurs par image (`nom-320.webp`, `nom-480.webp`…). Même principe pour les couvertures de projets : `triad-cockpit.webp` et ses réductions `triad-cockpit-800.webp`, `triad-cockpit-1200.webp`
 - `assets/logos/` : logos des organisations, non modifiés. Pour les logos en image, le site sert une copie réduite en WebP sans perte (`.webp`) ; le fichier d'origine reste à côté (`.png`)
