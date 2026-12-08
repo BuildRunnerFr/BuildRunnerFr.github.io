@@ -23,6 +23,7 @@ CV = "/assets/cv-ethan-blombou.pdf"
 SECTIONS = ["about", "skills", "journey", "projects", "stats", "life", "contact"]
 THEME = "#ffffff"             # couleur de la barre du navigateur sur téléphone (fond du thème clair)
 THEME_CHOICE = False          # False : thème clair pour tout le monde, sans bouton ; True : le visiteur choisit
+PLAY = False                  # False : pas de version jeu (« Jouer mon parcours ») ; True : elle revient, avec ses boutons
 
 
 def asset(path):
@@ -285,9 +286,9 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
     alt_lang = "en" if lang == "fr" else "fr"
     nav_links = "".join(f'<li><a href="{home}#{s}" data-nav="{s}"><span class="nav__n" aria-hidden="true">{i:02d}</span>{c["nav"][s]}</a></li>' for i, s in enumerate(SECTIONS, 1))
     play_btn = ""
-    if page == "home":
+    if PLAY and page == "home":
         play_btn = f'<button class="tool tool--play" type="button" data-mode-switch>{c["play"]["to_classic"]}</button>'
-    can_play = "true" if page == "home" else "false"
+    can_play = "true" if PLAY and page == "home" else "false"
     theme_js = "t==='dark'?'dark':'light'" if THEME_CHOICE else "'light'"
     theme_btn = f'<button class="tool tool--theme" type="button" data-theme-toggle aria-label="{escape(ui["theme"])}">{SVG["moon"]}{SVG["sun"]}</button>' if THEME_CHOICE else ""
     script_tags = "".join(f'<script src="{asset(f"/assets/js/{s}.js")}" defer></script>' for s in scripts)
@@ -666,10 +667,7 @@ def home(c, gh):
     )
     gantt_label = stt["gantt_label"].format(start=day_label(g_first, months), end=day_label(g_last, months))
 
-    body = f"""<main id="main">
-  <span id="top-of-page"></span>
-
-  <section class="play" id="play" aria-label="{escape(pl["label"])}">
+    play_section = f"""  <section class="play" id="play" aria-label="{escape(pl["label"])}">
     <div class="wrap">
       <div class="scene scene--talk" data-scene="talk">
         <div class="talk">
@@ -723,7 +721,17 @@ def home(c, gh):
     <script type="application/json" id="play-data">{play_data}</script>
   </section>
 
-  <section class="hero" id="home">
+""" if PLAY else ""
+    hero_play = f'<button class="btn btn--ghost btn--play" type="button" data-mode-set="play">{SVG["play"]}{ui["play"]}</button>' if PLAY else ""
+    play_line = (
+        f'<p class="playline reveal"><span><b>{lf["play"]["name"]}.</b> {lf["play"]["text"]}</span>'
+        f'<button class="btn btn--ghost btn--small" type="button" data-mode-set="play">{SVG["play"]}{ui["play"]}</button></p>'
+    ) if PLAY else ""
+
+    body = f"""<main id="main">
+  <span id="top-of-page"></span>
+
+{play_section}  <section class="hero" id="home">
     <div class="wrap">
       <p class="badge"><span class="badge__dot" aria-hidden="true"></span>{h["badge"]}</p>
       <h1 class="pxname" id="pxname" data-text="Ethan Blombou"><span class="pxname__text">Ethan Blombou</span></h1>
@@ -734,7 +742,7 @@ def home(c, gh):
           <p class="hero__lead">{h["lead"]}</p>
           <div class="hero__cta">
             <a class="btn btn--accent" href="#projects">{h["cta_projects"]}{SVG["arrow"]}</a>
-            <button class="btn btn--ghost btn--play" type="button" data-mode-set="play">{SVG["play"]}{ui["play"]}</button>
+            {hero_play}
             <span class="socials" role="group" aria-label="{escape(ui["socials"])}">
               <a href="{GITHUB}" rel="noopener me" aria-label="GitHub">{SVG["github"]}</a>
               <a href="{LINKEDIN}" rel="noopener me" aria-label="LinkedIn">{SVG["linkedin"]}</a>
@@ -832,7 +840,7 @@ def home(c, gh):
         <div class="shelf__row marquee" data-marquee data-speed="26"><ul class="books" aria-label="{escape(sh["label"])}">{books}</ul></div>
       </article>
       <ul class="hobbies">{hobbies}</ul>
-      <p class="playline reveal"><span><b>{lf["play"]["name"]}.</b> {lf["play"]["text"]}</span><button class="btn btn--ghost btn--small" type="button" data-mode-set="play">{SVG["play"]}{ui["play"]}</button></p>
+      {play_line}
     </div>
   </section>
 
@@ -858,7 +866,7 @@ def home(c, gh):
     return shell(
         c, title=c["meta"]["title"], description=c["meta"]["description"], path=c["path"], alt_path=c["other_path"], body=body, home="",
         extra_head=f'<script type="application/ld+json">{jsonld}</script>\n',
-        scripts=("main", "pixel", "play"),
+        scripts=("main", "pixel", "play") if PLAY else ("main", "pixel"),
     )
 
 

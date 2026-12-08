@@ -8,7 +8,7 @@ Site statique sans framework, publié par Cloudflare Pages à chaque fusion dans
 
 - **L'accueil** (`index.html`, `en/index.html`) : à propos, compétences, parcours, projets, certifications, chiffres, à côté, contact.
 - **Une page par projet** (`projets/<nom>/`, `en/projects/<name>/`) : résumé, ma partie, puis le projet raconté en quelques blocs courts et sans jargon (clé `story`), les photos, les technologies et les langages du dépôt.
-- **Une version jeu** de l'accueil, discrète : une discussion à choix avec Ethan, puis une carte de son parcours. Elle se lance par « Jouer mon parcours », en bas de la section « À côté », ou par `/#jeu` ; le choix est gardé dans le navigateur. Code dans `assets/js/play.js`, répliques dans la clé `play` des contenus.
+- **Une version jeu** de l'accueil, retirée du site pour l'instant (`PLAY = False` dans `build.py`) : une discussion à choix avec Ethan, puis une carte de son parcours. Passer `PLAY` à `True` et relancer `python3 build.py` la remet, avec ses boutons « Jouer mon parcours » (haut de page et bas de la section « À côté ») et l'adresse `/#jeu`. Code dans `assets/js/play.js`, répliques dans la clé `play` des contenus.
 
 ## Modifier le contenu
 
