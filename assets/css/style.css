@@ -357,7 +357,8 @@ html:not(.js) .netcap { display: none; }
 /* palmarès : les hackathons dans l'ordre, sur une ligne de temps */
 .palm { margin-bottom: clamp(2.6rem, 5vw, 4rem); }
 .palm__t { margin-bottom: 1.6rem; font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
-.palm__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+/* une colonne par hackathon, sur une seule ligne quel que soit leur nombre */
+.palm__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--line-2); }
 .palm__i { position: relative; }
 .palm__i::before { content: ""; position: absolute; top: -5px; left: 0; background: var(--paper); }
 .palm__i--top::before { background: var(--accent); }
@@ -373,7 +374,7 @@ html:not(.js) .netcap { display: none; }
 .palm__proj .i { position: absolute; right: 0; bottom: 0.28em; }
 .palm__i a:hover .palm__proj { color: var(--accent); }
 @media (max-width: 859px) {
-  .palm__list { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .palm__list { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); border-top: 0; }
   .palm__i::before { top: 1.25rem; }
   .palm__i a { column-gap: 0.9rem; align-items: baseline; padding: 0.9rem 0 0.9rem 1.3rem; }
   .palm__date { grid-column: 2; }
