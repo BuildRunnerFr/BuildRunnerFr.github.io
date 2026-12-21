@@ -448,9 +448,9 @@
       {
         "icon": "laptop",
         "label": "Hackathons",
-        "tag": "2026 · Cinq hackathons",
-        "title": "TRIAD, Parle à Deezer, Amnesia",
-        "what": "Cinq hackathons en cinq semaines : 2e chez Deloitte × Google Cloud, 3e chez Mistral × ClickHouse, 4e chez Deezer.",
+        "tag": "2026 · Sept hackathons",
+        "title": "TRIAD, Parle à Deezer, Amnesia, Cervo",
+        "what": "Sept hackathons en sept semaines : 2e chez Deloitte × Google Cloud, 3e chez Mistral × ClickHouse, 4e chez Deezer.",
         "say": "Je fais ça pour découvrir des choses, des gens, des technologies.",
         "more": [
           [
@@ -512,9 +512,9 @@
     ],
     "stats": [
       [
-        "5",
+        "7",
         "hackathons",
-        "en cinq semaines : 2e chez Deloitte, 3e chez Mistral × ClickHouse, 4e chez Deezer"
+        "en sept semaines : 2e chez Deloitte, 3e chez Mistral × ClickHouse, 4e chez Deezer"
       ],
       [
         "100",
@@ -759,6 +759,125 @@
             "D'un hackathon où tout s'est arrêté quand j'ai fermé mon MacBook. L'outil est libre et gratuit, et s'installe en une commande."
           ]
         ]
+      },
+      {
+        "name": "Cervo",
+        "tagline": "Une mémoire commune et des agents pour une PME du froid",
+        "context": "Hackathon Kaoly · équipe Merry, à deux",
+        "logos": [],
+        "kind": "team",
+        "desc": "Brévane, une PME de froid commercial imaginée pour le hackathon à partir de vrais audits, a deux agences, Paris et Lyon, qui n'ont jamais fusionné leurs outils. Cervo garde ces outils et ajoute dessous une mémoire commune, puis des agents : ce qu'un technicien dicte dans son camion devient une facture ou une demande de garantie le jour même. Chaque euro est calculé par le code et validé par une personne, d'un geste. Construit en une journée, à deux.",
+        "part": "La mémoire commune de Paris et Lyon : des connecteurs lisent les exports des deux agences, puis relient clients, machines, techniciens et bons d'intervention, chaque lien avec sa preuve (une règle, une correspondance statistique avec Splink, ou une décision humaine). Et l'agent vocal du service client, avec ElevenLabs, qui répond depuis cette mémoire sans jamais réserver ni chiffrer. Pour aller vite, j'ai fait travailler en parallèle sur mon Mac un orchestrateur, deux sessions de développement et un relecteur, chacun dans sa branche.",
+        "tags": [
+          "Python",
+          "Splink",
+          "dlt",
+          "ElevenLabs",
+          "Claude",
+          "OR-Tools",
+          "Vercel"
+        ],
+        "url": "https://github.com/NgrimaldiN/Kaoly-Hackathon-Brevane",
+        "site": "https://brevane-2-0.vercel.app/brevane",
+        "period": "19 déc. 2026",
+        "highlights": [
+          "132 300 € de marge par an retrouvés dans les données",
+          "Chaque montant calculé par le code, validé par un humain"
+        ],
+        "slug": "cervo",
+        "cats": [
+          "ia",
+          "web"
+        ],
+        "status": "done",
+        "key": "cervo",
+        "start": "2026-12-19",
+        "end": "2026-12-19",
+        "cover": {
+          "src": "/assets/cervo-console.webp",
+          "w": 1600,
+          "h": 1000,
+          "focus": "50% 0%",
+          "alt": "La console de Cervo : « Aujourd'hui chez Brévane », 5 226 actions préparées par les agents pendant la nuit, à valider par les équipes de Paris et Lyon"
+        },
+        "story": [
+          [
+            "Le problème",
+            "Brévane répare les frigos des restaurants et des boulangeries, à Paris et à Lyon. L'agence de Lyon a été rachetée en 2023 et n'a jamais été intégrée : deux fichiers clients, deux logiciels de facturation, et à Lyon des bons d'intervention sur papier, saisis des jours plus tard. L'entreprise est en procédure de sauvegarde : pas d'embauche possible, pas d'investissement de plus de 10 000 €."
+          ],
+          [
+            "Ce qu'on a trouvé",
+            "En croisant les données, on retrouve 114 000 € par an de travaux faits mais jamais facturés, surtout à Lyon, et 70 % des pièces sous garantie fabricant jamais réclamées. On retrouve aussi des clients saisis deux fois, un dans chaque agence."
+          ],
+          [
+            "Ce que fait Cervo",
+            "Brévane garde ses outils. Cervo relie tout dans une mémoire commune, puis des agents préparent le travail du bureau : les factures oubliées, les demandes de garantie, les relances, le planning de la semaine avec les pièces vérifiées. Le technicien dicte son bon en vingt secondes, et la facture se calcule toute seule."
+          ],
+          [
+            "Le garde-fou",
+            "L'IA ne donne jamais un montant. Chaque euro est calculé par un programme classique à partir des tarifs et des contrats de Brévane, affiché avec le fichier et la ligne d'où il vient, et une personne valide d'un geste avant que quoi que ce soit parte."
+          ]
+        ],
+        "palm_note": "à deux, avec Nicolas"
+      },
+      {
+        "name": "SlideBank",
+        "tagline": "Une banque en ligne à défendre contre les autres équipes",
+        "context": "Paris AI Hackathon, édition cybersécurité",
+        "logos": [],
+        "kind": "solo",
+        "desc": "Hackathon attaque/défense : chaque équipe monte une banque en ligne avec un chatbot IA, puis attaque les banques des autres et défend la sienne. J'ai construit SlideBank seul, en une journée : Node.js sans dépendance, rendu côté serveur, aucun JavaScript envoyé au navigateur, et un chatbot Mistral qui ne peut choisir qu'entre cinq actions, exécutées par le serveur.",
+        "tags": [
+          "Node.js",
+          "SQLite",
+          "Mistral",
+          "Caddy",
+          "AWS EC2",
+          "OWASP"
+        ],
+        "period": "12 déc. 2026",
+        "highlights": [
+          "461 contrôles avant le jeu, 0 échec",
+          "Aucune attaque technique réussie pendant la défense"
+        ],
+        "slug": "slidebank",
+        "cats": [
+          "cyber",
+          "ia"
+        ],
+        "status": "done",
+        "key": "slidebank",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "cover": {
+          "src": "/assets/slidebank-schema-fr.svg",
+          "w": 960,
+          "h": 600,
+          "alt": "Schéma de SlideBank : la banque en ligne, son chatbot Mistral limité à cinq actions, 461 contrôles avant le jeu, puis la défense en direct"
+        },
+        "story": [
+          [
+            "Le jeu",
+            "Chaque équipe reçoit le même cahier des charges : une banque en ligne, avec des comptes clients et un chatbot IA qui fait les virements. L'après-midi se joue en deux mi-temps : on attaque les banques des autres équipes, puis on défend la sienne. Le score, c'est l'argent qui reste sur les comptes des clients."
+          ],
+          [
+            "Ma banque",
+            "Une banque volontairement simple : tout est calculé côté serveur, le navigateur ne reçoit aucun script, et les droits de chaque utilisateur sont vérifiés à chaque action. Avant le jeu, je l'ai passée à 461 contrôles automatiques (web, chatbot, manipulation de requêtes) : aucun échec, après seize failles trouvées et corrigées en route."
+          ],
+          [
+            "Le chatbot",
+            "Le modèle Mistral ne fait que comprendre la demande. Il choisit parmi cinq actions, c'est le serveur qui les exécute, et c'est le code, pas le modèle, qui lit le « oui » de confirmation. Si le modèle tombe, des règles simples prennent le relais."
+          ],
+          [
+            "La défense",
+            "Pendant l'heure et demie de défense, environ 1 760 requêtes et quelque 75 tentatives d'injection sur le chatbot : aucune attaque technique n'a percé. Seuls 5,38 € sur 55 000 € sont sortis, par des connexions avec de vrais mots de passe clients qui avaient fuité hors de l'application. J'ai déployé des correctifs en direct, puis gelé les virements le temps de comprendre."
+          ],
+          [
+            "Ce que j'en retiens",
+            "Le maillon faible n'était pas le code mais les identifiants. Une application bien protégée ne suffit pas si les mots de passe circulent ailleurs."
+          ]
+        ],
+        "palm_note": "attaque/défense, en solo"
       },
       {
         "name": "Amnesia",
@@ -1297,7 +1416,7 @@
       ]
     ],
     "palmares": {
-      "title": "Cinq hackathons en cinq semaines",
+      "title": "Sept hackathons en sept semaines",
       "solo": "projet solo, sans classement",
       "items": [
         [
@@ -1325,6 +1444,16 @@
           "amnesia",
           "5 déc.",
           "Mistral AI × ClickHouse"
+        ],
+        [
+          "slidebank",
+          "12 déc.",
+          "Paris AI · cybersécurité"
+        ],
+        [
+          "cervo",
+          "19 déc.",
+          "Kaoly"
         ]
       ]
     }
@@ -1614,7 +1743,7 @@
     ],
     "activity": "Activité depuis l'ouverture du compte, en {opened}",
     "activity_label": "{contributions} contributions sur {active} jours actifs depuis {opened}",
-    "activity_note": "Chaque case est un jour. Les pics de novembre et de début décembre correspondent à mes cinq hackathons et à NodeHop.",
+    "activity_note": "Chaque case est un jour. Les pics de novembre et de décembre correspondent à mes sept hackathons et à NodeHop.",
     "languages": "Langages dans mes dépôts",
     "languages_note": "Moyenne par dépôt, dépôts privés compris.",
     "other": "autres",

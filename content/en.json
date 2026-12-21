@@ -448,9 +448,9 @@
       {
         "icon": "laptop",
         "label": "Hackathons",
-        "tag": "2026 · Five hackathons",
-        "title": "TRIAD, Parle à Deezer, Amnesia",
-        "what": "Five hackathons in five weeks: 2nd at Deloitte × Google Cloud, 3rd at Mistral × ClickHouse, 4th at Deezer.",
+        "tag": "2026 · Seven hackathons",
+        "title": "TRIAD, Parle à Deezer, Amnesia, Cervo",
+        "what": "Seven hackathons in seven weeks: 2nd at Deloitte × Google Cloud, 3rd at Mistral × ClickHouse, 4th at Deezer.",
         "say": "I do it to discover things, people and technologies.",
         "more": [
           [
@@ -512,9 +512,9 @@
     ],
     "stats": [
       [
-        "5",
+        "7",
         "hackathons",
-        "in five weeks: 2nd at Deloitte, 3rd at Mistral × ClickHouse, 4th at Deezer"
+        "in seven weeks: 2nd at Deloitte, 3rd at Mistral × ClickHouse, 4th at Deezer"
       ],
       [
         "100",
@@ -759,6 +759,125 @@
             "From a hackathon where everything stopped when I closed my MacBook. The tool is free and open source, and installs with one command."
           ]
         ]
+      },
+      {
+        "name": "Cervo",
+        "tagline": "A shared memory and agents for a refrigeration SME",
+        "context": "Kaoly hackathon · team Merry, two of us",
+        "logos": [],
+        "kind": "team",
+        "desc": "Brévane, a commercial refrigeration SME made up for the hackathon from real audits, has two branches, Paris and Lyon, that never merged their tools. Cervo keeps those tools and adds a shared memory underneath, then agents on top: what a technician dictates in his van becomes an invoice or a warranty claim the same day. Every euro is computed by code and approved by a person in one tap. Built in one day, by two people.",
+        "part": "The shared memory of Paris and Lyon: connectors read both branches' exports, then link customers, machines, technicians and job sheets, each link with its proof (a rule, a statistical match with Splink, or a human decision). And the customer service voice agent, built with ElevenLabs, which answers from that memory and never books or prices anything. To move fast, I ran an orchestrator, two development sessions and a reviewer in parallel on my Mac, each on its own branch.",
+        "tags": [
+          "Python",
+          "Splink",
+          "dlt",
+          "ElevenLabs",
+          "Claude",
+          "OR-Tools",
+          "Vercel"
+        ],
+        "url": "https://github.com/NgrimaldiN/Kaoly-Hackathon-Brevane",
+        "site": "https://brevane-2-0.vercel.app/brevane",
+        "period": "19 Dec. 2026",
+        "highlights": [
+          "€132,300 a year of margin found in the data",
+          "Every amount computed by code, approved by a human"
+        ],
+        "slug": "cervo",
+        "cats": [
+          "ia",
+          "web"
+        ],
+        "status": "done",
+        "key": "cervo",
+        "start": "2026-12-19",
+        "end": "2026-12-19",
+        "cover": {
+          "src": "/assets/cervo-console.webp",
+          "w": 1600,
+          "h": 1000,
+          "focus": "50% 0%",
+          "alt": "The Cervo console: “Today at Brévane”, 5,226 actions prepared overnight by the agents, waiting for the Paris and Lyon teams to approve them"
+        },
+        "story": [
+          [
+            "The problem",
+            "Brévane repairs fridges for restaurants and bakeries, in Paris and Lyon. The Lyon branch was bought in 2023 and never integrated: two customer files, two invoicing tools, and in Lyon paper job sheets typed in days later. The company is under a court safeguard procedure: no hiring, no investment above €10,000."
+          ],
+          [
+            "What we found",
+            "Crossing the data shows €114,000 a year of work done but never invoiced, mostly in Lyon, and 70% of the parts under manufacturer warranty never claimed. It also shows customers entered twice, once in each branch."
+          ],
+          [
+            "What Cervo does",
+            "Brévane keeps its tools. Cervo links everything in one shared memory, then agents prepare the office's work: forgotten invoices, warranty claims, payment reminders, the week's schedule with the parts checked. The technician dictates his job sheet in twenty seconds, and the invoice computes itself."
+          ],
+          [
+            "The safeguard",
+            "The AI never gives an amount. Every euro is computed by ordinary code from Brévane's own prices and contracts, shown with the file and line it comes from, and a person approves in one tap before anything goes out."
+          ]
+        ],
+        "palm_note": "two of us, with Nicolas"
+      },
+      {
+        "name": "SlideBank",
+        "tagline": "An online bank to defend against the other teams",
+        "context": "Paris AI Hackathon, cybersecurity edition",
+        "logos": [],
+        "kind": "solo",
+        "desc": "An attack/defence hackathon: each team builds an online bank with an AI chatbot, then attacks the other teams' banks and defends its own. I built SlideBank alone, in one day: dependency-free Node.js, server-side rendering, no JavaScript sent to the browser, and a Mistral chatbot that can only pick one of five actions, run by the server.",
+        "tags": [
+          "Node.js",
+          "SQLite",
+          "Mistral",
+          "Caddy",
+          "AWS EC2",
+          "OWASP"
+        ],
+        "period": "12 Dec. 2026",
+        "highlights": [
+          "461 checks before the game, 0 failures",
+          "No technical attack succeeded during the defence"
+        ],
+        "slug": "slidebank",
+        "cats": [
+          "cyber",
+          "ia"
+        ],
+        "status": "done",
+        "key": "slidebank",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "cover": {
+          "src": "/assets/slidebank-schema-en.svg",
+          "w": 960,
+          "h": 600,
+          "alt": "SlideBank diagram: the online bank, its Mistral chatbot limited to five actions, 461 checks before the game, then live defence"
+        },
+        "story": [
+          [
+            "The game",
+            "Every team gets the same spec: an online bank, with customer accounts and an AI chatbot that makes transfers. The afternoon is played in two halves: you attack the other teams' banks, then you defend your own. The score is the money left in the customers' accounts."
+          ],
+          [
+            "My bank",
+            "A deliberately simple bank: everything is computed on the server, the browser gets no script, and each user's rights are checked on every action. Before the game I ran it through 461 automated checks (web, chatbot, request tampering): no failures, after sixteen flaws found and fixed along the way."
+          ],
+          [
+            "The chatbot",
+            "The Mistral model only understands the request. It picks one of five actions, the server runs them, and it is the code, not the model, that reads the “yes” confirmation. If the model goes down, simple rules take over."
+          ],
+          [
+            "The defence",
+            "During the hour and a half of defence: about 1,760 requests and some 75 injection attempts on the chatbot, and no technical attack got through. Only €5.38 out of €55,000 left the bank, through logins with real customer passwords that had leaked outside the application. I shipped fixes live, then froze transfers while I worked out what was happening."
+          ],
+          [
+            "What I take away",
+            "The weak link was not the code but the credentials. A well-protected application is not enough if the passwords travel elsewhere."
+          ]
+        ],
+        "palm_note": "attack/defence, solo"
       },
       {
         "name": "Amnesia",
@@ -1297,7 +1416,7 @@
       ]
     ],
     "palmares": {
-      "title": "Five hackathons in five weeks",
+      "title": "Seven hackathons in seven weeks",
       "solo": "solo project, not ranked",
       "items": [
         [
@@ -1325,6 +1444,16 @@
           "amnesia",
           "5 Dec.",
           "Mistral AI × ClickHouse"
+        ],
+        [
+          "slidebank",
+          "12 Dec.",
+          "Paris AI · cybersecurity"
+        ],
+        [
+          "cervo",
+          "19 Dec.",
+          "Kaoly"
         ]
       ]
     }
@@ -1614,7 +1743,7 @@
     ],
     "activity": "Activity since the account opened, in {opened}",
     "activity_label": "{contributions} contributions over {active} active days since {opened}",
-    "activity_note": "Each square is a day. The November and early December peaks are my five hackathons and NodeHop.",
+    "activity_note": "Each square is a day. The November and December peaks are my seven hackathons and NodeHop.",
     "languages": "Languages across my repositories",
     "languages_note": "Averaged per repository, private ones included.",
     "other": "other",

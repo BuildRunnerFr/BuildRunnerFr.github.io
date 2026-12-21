@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlideBank · Ethan Blombou</title>
+<meta name="description" content="An attack/defence hackathon: each team builds an online bank with an AI chatbot, then attacks the other teams&#x27; banks and defends its own. I built SlideBank alone, in one day: dependency-free Node.js, server-side rendering, no JavaScript sent to the browser, and a Mistral chatbot that can only pick one of five actions, run by the server.">
+<meta name="author" content="Ethan Blombou">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ethanblombou.com/en/projects/slidebank/">
+<link rel="alternate" hreflang="en" href="https://ethanblombou.com/en/projects/slidebank/">
+<link rel="alternate" hreflang="fr" href="https://ethanblombou.com/projets/slidebank/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ethan Blombou">
+<meta property="og:title" content="SlideBank · Ethan Blombou">
+<meta property="og:description" content="An attack/defence hackathon: each team builds an online bank with an AI chatbot, then attacks the other teams&#x27; banks and defends its own. I built SlideBank alone, in one day: dependency-free Node.js, server-side rendering, no JavaScript sent to the browser, and a Mistral chatbot that can only pick one of five actions, run by the server.">
+<meta property="og:url" content="https://ethanblombou.com/en/projects/slidebank/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ethanblombou.com/assets/og.png?v=5886a9baaa">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ethan Blombou">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-v4.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-v4-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon-v4.png">
+<link rel="stylesheet" href="/assets/css/style.css?v=44ee72c218">
+<script>(function(){var d=document.documentElement,h=location.hash.slice(1),m=null,t=null;d.classList.add('js');try{m=localStorage.getItem('mode');t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme','light');if(h==='jeu'||h==='play')m='play';else if(h)m='classic';d.setAttribute('data-mode',m==='play'&&false?'play':'classic')})()</script>
+</head>
+<body class="page--project">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a class="nav__brand" href="/en/#home"><svg class="pix nav__mark" viewBox="0 0 4 4" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="3" y="0" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="1" width="1" height="1" fill="var(--px-a, #5b4ff0)"/><rect x="2" y="1" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="0" y="2" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="2" width="1" height="1" fill="var(--px-a, #5b4ff0)"/><rect x="0" y="3" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/><rect x="1" y="3" width="1" height="1" fill="var(--px-ink, #0b0d0e)"/></svg>Ethan Blombou</a>
+    <ul class="nav__links" id="nav-links"><li><a href="/en/#about" data-nav="about"><span class="nav__n" aria-hidden="true">01</span>About</a></li><li><a href="/en/#skills" data-nav="skills"><span class="nav__n" aria-hidden="true">02</span>Skills</a></li><li><a href="/en/#journey" data-nav="journey"><span class="nav__n" aria-hidden="true">03</span>Journey</a></li><li><a href="/en/#projects" data-nav="projects"><span class="nav__n" aria-hidden="true">04</span>Projects</a></li><li><a href="/en/#stats" data-nav="stats"><span class="nav__n" aria-hidden="true">05</span>Numbers</a></li><li><a href="/en/#life" data-nav="life"><span class="nav__n" aria-hidden="true">06</span>Off duty</a></li><li><a href="/en/#contact" data-nav="contact"><span class="nav__n" aria-hidden="true">07</span>Contact</a></li></ul>
+    <div class="nav__tools">
+      
+      <a class="tool tool--cv" href="/assets/cv-ethan-blombou.pdf" download>CV<svg class="i i--down" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v10M5.5 9l4.5 4.5L14.5 9M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="tool tool--lang" href="/projets/slidebank/" lang="fr" hreflang="fr" data-lang-link><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a>
+      
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav__toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+    </div>
+  </nav>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+</header>
+
+<main id="main" class="pp">
+  <span id="top-of-page"></span>
+  <div class="wrap">
+    <a class="back" href="/en/#projects"><svg class="i i--back" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H5M9.5 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
+    <div class="pp__cover" style="view-transition-name:cover-slidebank"><img class="pp__img" src="/assets/slidebank-schema-en.svg" alt="SlideBank diagram: the online bank, its Mistral chatbot limited to five actions, 461 checks before the game, then live defence" width="960" height="600" fetchpriority="high" decoding="async"></div>
+    <p class="pp__meta"><i class="dot dot--cyber"></i>Cybersecurity<span>Solo project</span></p>
+    <h1 class="pp__title">SlideBank</h1>
+    <p class="pp__tagline">An online bank to defend against the other teams</p>
+    <div class="pp__grid">
+      <div class="pp__main">
+        
+        <p class="pp__sum">An attack/defence hackathon: each team builds an online bank with an AI chatbot, then attacks the other teams' banks and defends its own. I built SlideBank alone, in one day: dependency-free Node.js, server-side rendering, no JavaScript sent to the browser, and a Mistral chatbot that can only pick one of five actions, run by the server.</p>
+        <ul class="hl hl--big"><li>461 checks before the game, 0 failures</li><li>No technical attack succeeded during the defence</li></ul>
+        
+        <div class="pp__story"><section class="pp__block reveal"><h2>The game</h2><p>Every team gets the same spec: an online bank, with customer accounts and an AI chatbot that makes transfers. The afternoon is played in two halves: you attack the other teams' banks, then you defend your own. The score is the money left in the customers' accounts.</p></section><section class="pp__block reveal"><h2>My bank</h2><p>A deliberately simple bank: everything is computed on the server, the browser gets no script, and each user's rights are checked on every action. Before the game I ran it through 461 automated checks (web, chatbot, request tampering): no failures, after sixteen flaws found and fixed along the way.</p></section><section class="pp__block reveal"><h2>The chatbot</h2><p>The Mistral model only understands the request. It picks one of five actions, the server runs them, and it is the code, not the model, that reads the “yes” confirmation. If the model goes down, simple rules take over.</p></section><section class="pp__block reveal"><h2>The defence</h2><p>During the hour and a half of defence: about 1,760 requests and some 75 injection attempts on the chatbot, and no technical attack got through. Only €5.38 out of €55,000 left the bank, through logins with real customer passwords that had leaked outside the application. I shipped fixes live, then froze transfers while I worked out what was happening.</p></section><section class="pp__block reveal"><h2>What I take away</h2><p>The weak link was not the code but the credentials. A well-protected application is not enough if the passwords travel elsewhere.</p></section></div>
+        
+        
+        
+        
+      </div>
+      <aside class="pp__side">
+        <p class="pp__norepo">No public repository</p>
+        <div class="side">
+          <div class="side__row"><span class="label">Period</span><span>12 Dec. 2026</span></div>
+          <div class="side__block"><p class="label">Context</p><p>Paris AI Hackathon, cybersecurity edition</p></div>
+          <div class="side__block"><p class="label">Technologies</p><ul class="tags"><li>Node.js</li><li>SQLite</li><li>Mistral</li><li>Caddy</li><li>AWS EC2</li><li>OWASP</li></ul></div>
+          
+        </div>
+      </aside>
+    </div>
+    <nav class="pp__nav" aria-label="All projects"><a class="pp__neigh pp__neigh--prev" href="/en/projects/cervo/"><span class="label">Previous project</span><strong>Cervo</strong></a><a class="pp__neigh pp__neigh--next" href="/en/projects/amnesia/"><span class="label">Next project</span><strong>Amnesia</strong></a></nav>
+    <p class="pp__cta"><a class="btn btn--accent" href="/en/#contact">A question about this project? Let's talk.<svg class="i i--arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="wrap footer__in">
+    <p>© 2026 Ethan Blombou</p>
+    <p>Logos and trademarks belong to their respective owners.</p>
+    <p><a href="#top-of-page">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=8ad3e2e993" defer></script>
+</body>
+</html>

@@ -565,7 +565,8 @@ def home(c, gh):
         else:
             top = False
             rank_html = '<span class="palm__rank palm__rank--none" aria-hidden="true">–</span>'
-            sub = f'<span class="palm__of">{pm["solo"]}</span>'
+            # sans classement : la note du projet (« projet à deux »…), sinon la mention du projet solo
+            sub = f'<span class="palm__of">{p.get("palm_note") or pm["solo"]}</span>'
         return (
             f'<li class="palm__i{" palm__i--top" if top else ""}"><a href="{project_url(c, p)}">'
             f'<span class="palm__date">{when}</span>{rank_html}{sub}'
