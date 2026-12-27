@@ -1315,10 +1315,11 @@
         "status": "done",
         "repo": "clair",
         "cover": {
-          "src": "/assets/clair-dashboard.webp",
-          "w": 1142,
-          "h": 863,
-          "alt": "Clair dashboard (interface in French): bank connections, filters by month and category, and the balance curve with its forecast"
+          "src": "/assets/clair-accueil-en.webp",
+          "w": 1600,
+          "h": 1000,
+          "focus": "50% 0%",
+          "alt": "Clair home page, with a dashboard of sample figures: spending this month, budget left, balance curve and spending by category"
         },
         "key": "clair",
         "start": "2026-08-14",
