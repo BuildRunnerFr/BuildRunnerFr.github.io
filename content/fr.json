@@ -150,9 +150,9 @@
         "role": "Apprenti cybersécurité, Group CIO Office",
         "dates": "Depuis sept. 2025",
         "bullets": [
-          "Contrôles automatisés en Python sur la chaîne de livraison des logiciels.",
-          "Reporting hebdomadaire automatisé, envoyé à une centaine de tech leads à l'international.",
-          "Cadre de contrôle pour une entité qui regroupe de grandes banques européennes : il mutualise les audits de leurs fournisseurs communs.",
+          "Contrôles automatisés en Python sur la chaîne de livraison des logiciels : <strong>3 sources</strong> croisées, les écarts signalés.",
+          "Reporting automatisé, envoyé chaque semaine à environ <strong>100 tech leads</strong> dans le monde.",
+          "Cadre de contrôle pour mutualiser les audits des fournisseurs communs à de grandes banques européennes : <strong>un seul audit au lieu de 5 à 8</strong>, et des <strong>millions d'euros</strong> à économiser sur plusieurs années.",
           "En cours : un agent IA qui répond en langage naturel à partir de plusieurs référentiels."
         ]
       },
@@ -164,7 +164,7 @@
         "role": "Stagiaire développeur",
         "dates": "Mai à août 2026 · Malaisie",
         "bullets": [
-          "Une application web qui remplace les fiches papier de terrain, pour la protection des tortues marines.",
+          "Une application web qui remplace les fiches papier de terrain, pour la protection des tortues marines : <strong>1 à 2 heures</strong> gagnées par jour et par employé.",
           "TurtleScope : les visiteurs de l'île s'enregistrent en se connectant au Wi-Fi, et l'équipe voit en direct qui est présent."
         ],
         "note": {

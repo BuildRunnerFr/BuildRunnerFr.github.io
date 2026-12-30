@@ -150,9 +150,9 @@
         "role": "Cybersecurity apprentice, Group CIO Office",
         "dates": "Since Sep 2025",
         "bullets": [
-          "Automated controls in Python on the software delivery chain.",
-          "Automated weekly reporting, sent to around a hundred tech leads worldwide.",
-          "Control framework for a body that brings together major European banks: it pools the audits of their shared suppliers.",
+          "Automated controls in Python on the software delivery chain: <strong>3 sources</strong> cross-checked, gaps flagged.",
+          "Automated reporting, sent every week to around <strong>100 tech leads</strong> worldwide.",
+          "Control framework to pool the audits of suppliers shared by major European banks: <strong>one audit instead of 5 to 8</strong>, and <strong>millions of euros</strong> to save over several years.",
           "In progress: an AI agent that answers in natural language from several reference bases."
         ]
       },
@@ -164,7 +164,7 @@
         "role": "Software development intern",
         "dates": "May to Aug 2026 · Malaysia",
         "bullets": [
-          "A web app that replaces paper field sheets, for sea turtle conservation.",
+          "A web app that replaces paper field sheets, for sea turtle conservation: it saves each employee <strong>1 to 2 hours</strong> a day.",
           "TurtleScope: visitors register when they join the island's Wi-Fi, and the team sees live who is there."
         ],
         "note": {
