@@ -37,7 +37,7 @@ ICONS = '<link rel="icon" href="/favicon-v4.svg" type="image/svg+xml">\n<link re
 
 # ---------- petits outils ----------
 
-UNITS = r"€|\$|%|euros?|dollars?|secondes?|minutes?|heures?|jours?|semaines?|mois|millions?|lignes?|tests?|équipes?|dépôts?|contributions?"
+UNITS = r"€|\$|%|euros?|dollars?|secondes?|minutes?|heures?|jours?|semaines?|mois|millions?|lignes?|tests?|équipes?|dépôts?|contributions?|sources?|tech"
 
 
 def nbsp_fr(text):

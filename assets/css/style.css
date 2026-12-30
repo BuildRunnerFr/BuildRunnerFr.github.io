@@ -65,6 +65,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .points { display: grid; gap: 0.5rem; font-size: 0.96rem; line-height: 1.55; color: var(--text); }
 .points li { position: relative; padding-left: 1.2rem; }
+.points strong { font-weight: 600; color: var(--ink); }
 .points li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 6px; height: 6px; background: var(--accent); }
 
 .live { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: 500; color: var(--accent-deep); }
