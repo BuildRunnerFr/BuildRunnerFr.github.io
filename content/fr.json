@@ -87,8 +87,8 @@
       "items": [
         {
           "icon": "hammer",
-          "what": "Je construis {nodehop} et {tac}",
-          "text": "Outil open source et robot Instagram."
+          "what": "Je construis {nodehop}",
+          "text": "Outil open source, né d'un hackathon."
         },
         {
           "icon": "shield",
@@ -293,7 +293,6 @@
   "projects": {
     "eyebrow": "Projets",
     "title": "Ce que je construis, surtout en hackathon.",
-    "intro": "Pour les projets d'équipe, ma contribution est indiquée à part.",
     "cats": {
       "all": "Tout",
       "ia": "IA et agents",
@@ -913,63 +912,6 @@
           "detail": "Plus de 50 équipes · Paris · 21 et 22 novembre 2026",
           "tag": "European AI Championship",
           "place": "9e place"
-        }
-      },
-      {
-        "key": "tac",
-        "slug": "tac",
-        "logos": [],
-        "kind": "personal",
-        "cats": [
-          "web",
-          "ia"
-        ],
-        "status": "live",
-        "name": "Tac",
-        "tagline": "Un mot en commentaire, et le lien arrive en message privé",
-        "context": "Application web, en service",
-        "period": "Depuis déc. 2026",
-        "tag": "Projet personnel",
-        "tags": [
-          "TypeScript",
-          "React",
-          "Cloudflare Workers",
-          "D1",
-          "API Instagram"
-        ],
-        "desc": "Mon robot Instagram. Quelqu'un écrit un mot sous une de mes vidéos : Tac lui envoie le lien en message privé, puis lui répond sous son commentaire. Il travaille tout seul depuis le 28 décembre 2026.",
-        "highlights": [],
-        "cover": {
-          "src": "/assets/pixel-tac.svg",
-          "w": 840,
-          "h": 525,
-          "art": true,
-          "alt": "Dessin en pixels : un commentaire sort d'un téléphone qui montre une vidéo, un petit robot sourit au milieu, et une enveloppe vole vers un second téléphone où un message privé vient d'arriver"
-        },
-        "story": [
-          [
-            "Le problème",
-            "« Écris ce mot en commentaire et je t'envoie le lien » : à la main, ça devient vite intenable. Le service que j'utilisais signait mes messages à son nom, et une société de plus avait accès à mon compte."
-          ],
-          [
-            "Ce que fait Tac",
-            "Chaque minute, il lit les nouveaux commentaires. S'il reconnaît le mot, il envoie le lien, répond sous le commentaire et range la personne dans mes contacts. Il met aussi de côté les messages qui méritent une vraie réponse de ma part."
-          ],
-          [
-            "Les garde-fous",
-            "Quelqu'un qui recommente ne reçoit pas le lien deux fois, et Tac se tait dès qu'on lui écrit « stop » ou que je reprends la conversation. Essai sur un faux Instagram : 300 commentaires en une heure, 300 liens envoyés, aucun doublon."
-          ],
-          [
-            "Avec Claude",
-            "Je peux demander à Claude de lire les commentaires et de préparer une réponse. Je vois le message reçu et le texte exact : rien ne part sans mon accord."
-          ]
-        ],
-        "shot": {
-          "src": "/assets/tac-accueil.webp",
-          "w": 1440,
-          "h": 900,
-          "alt": "Accueil de Tac : le temps gagné, la meilleure heure pour publier, le lien préféré, puis la liste des automatisations avec leur taux de clic",
-          "caption": "L'accueil de Tac, avec un compte et des chiffres inventés"
         }
       },
       {

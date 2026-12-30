@@ -5,7 +5,7 @@
 
 - assets/pixel-cloud.svg   : le fond tramé derrière les couvertures des projets
 - assets/pixel-horizon.svg : la mer, le soleil et le phare au-dessus du contact
-- assets/pixel-nodehop.svg, pixel-slidebank.svg, pixel-amnesia.svg, pixel-tac.svg : les scènes des projets, posées sur le fond tramé
+- assets/pixel-nodehop.svg, pixel-slidebank.svg, pixel-amnesia.svg : les scènes des projets, posées sur le fond tramé
 
 Tout est calculé ici (aucune image extérieure) : chaque décor est une grille de cases,
 et les cases voisines de même couleur sont regroupées pour garder des fichiers légers.
@@ -377,66 +377,8 @@ def amnesia():
     return s.svg("@media (prefers-reduced-motion:reduce){.go{display:none}}")
 
 
-def stamp(rows, colors, x0, y0):
-    """Un petit dessin de cases, placé autour du point qui se déplace."""
-    d = {}
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch in colors:
-                d.setdefault(colors[ch], []).append(f"M{(x + x0) * 10} {(y + y0) * 10}h10v10h-10z")
-    return "".join(f'<path fill="{color}" d="{"".join(parts)}"/>' for color, parts in d.items())
-
-
-def tac():
-    """Un commentaire sous une vidéo, le robot au milieu, et la lettre qui arrive en message privé."""
-    s = Scene()
-    dots, line = arc(17, 67, 10, 7)
-    for x, y in dots:
-        s.grid[y][x] = ACCENT
-    # à gauche, la vidéo et ses commentaires
-    s.box(8, 13, 19, 29, NIGHT)
-    s.rect(10, 15, 15, 13, ACCENT)
-    s.draw(15, 18, ["w....", "www..", "wwww.", "wwwww", "wwww.", "www..", "w...."], {"w": PAPER})
-    for y, color, w in ((30, MID, 8), (34, SUN, 5), (38, MID, 7)):
-        s.rect(10, y, 2, 2, color)
-        s.rect(13, y, w, 1, LIGHT)
-    # le commentaire qui compte sort de l'écran
-    s.box(18, 30, 15, 8, PAPER)
-    s.rect(20, 32, 10, 1, ACCENT)
-    s.rect(20, 34, 6, 1, LIGHT)
-    s.draw(19, 37, ["#oo#", "#o#.", "##.."], {"#": INK, "o": PAPER})
-    # le robot
-    s.rect(42, 19, 1, 5, INK)
-    s.box(41, 17, 3, 3, SUN, round_=False)
-    s.box(36, 23, 13, 11, ACCENT)
-    s.rect(35, 27, 1, 3, INK)
-    s.rect(49, 27, 1, 3, INK)
-    s.rect(38, 25, 9, 7, NIGHT)
-    s.draw(38, 25, [".........", "..o...o..", "..o...o..", ".........", "..o...o..", "...ooo...", "........."], {"o": SUN})
-    s.box(38, 33, 9, 7, LIGHT, round_=False)
-    s.rect(40, 35, 5, 1, ACCENT)
-    s.rect(40, 37, 3, 1, MID)
-    s.rect(39, 40, 2, 2, INK)
-    s.rect(44, 40, 2, 2, INK)
-    # à droite, le message privé et son lien
-    s.box(57, 13, 19, 29, PAPER)
-    s.rect(58, 14, 17, 5, SOFT)
-    s.rect(60, 15, 3, 3, ACCENT)
-    s.rect(64, 16, 7, 1, MID)
-    s.rect(58, 19, 17, 1, LIGHT)
-    s.rect(59, 22, 9, 4, SOFT)
-    s.rect(61, 24, 5, 1, MID)
-    s.rect(61, 28, 13, 8, ACCENT)
-    s.draw(62, 29, [".www...www.", "w...w.w...w", "w..wwwww..w", "w...w.w...w", ".www...www."], {"w": PAPER})
-    s.rect(64, 39, 5, 1, LIGHT)
-    s.box(72, 11, 6, 6, SUN)
-    floor(s, 42, 3, 81)
-    s.extra.append(traveller(line, 5, stamp(["#########", "##ooooo##", "#o#ooo#o#", "#oo###oo#", "#ooooooo#", "#########"], {"#": INK, "o": SUN}, -4, -2)))
-    return s.svg("@media (prefers-reduced-motion:reduce){.go{display:none}}")
-
-
 if __name__ == "__main__":
-    dessins = (("pixel-cloud.svg", cloud()), ("pixel-horizon.svg", horizon()), ("pixel-nodehop.svg", nodehop()), ("pixel-slidebank.svg", slidebank()), ("pixel-amnesia.svg", amnesia()), ("pixel-tac.svg", tac()))
+    dessins = (("pixel-cloud.svg", cloud()), ("pixel-horizon.svg", horizon()), ("pixel-nodehop.svg", nodehop()), ("pixel-slidebank.svg", slidebank()), ("pixel-amnesia.svg", amnesia()))
     for name, text in dessins:
         path = ROOT / "assets" / name
         path.write_text(text, encoding="utf-8")

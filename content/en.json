@@ -87,8 +87,8 @@
       "items": [
         {
           "icon": "hammer",
-          "what": "I'm building {nodehop} and {tac}",
-          "text": "Open-source tool and Instagram bot."
+          "what": "I'm building {nodehop}",
+          "text": "Open-source tool, born at a hackathon."
         },
         {
           "icon": "shield",
@@ -293,7 +293,6 @@
   "projects": {
     "eyebrow": "Projects",
     "title": "What I build, mostly at hackathons.",
-    "intro": "For team projects, my own contribution is stated separately.",
     "cats": {
       "all": "All",
       "ia": "AI and agents",
@@ -913,63 +912,6 @@
           "detail": "More than 50 teams · Paris · 21 and 22 November 2026",
           "tag": "European AI Championship",
           "place": "9th place"
-        }
-      },
-      {
-        "key": "tac",
-        "slug": "tac",
-        "logos": [],
-        "kind": "personal",
-        "cats": [
-          "web",
-          "ia"
-        ],
-        "status": "live",
-        "name": "Tac",
-        "tagline": "Comment a word, get the link by private message",
-        "context": "Web application, in use",
-        "period": "Since Dec 2026",
-        "tag": "Personal project",
-        "tags": [
-          "TypeScript",
-          "React",
-          "Cloudflare Workers",
-          "D1",
-          "Instagram API"
-        ],
-        "desc": "My Instagram bot. Someone writes a word under one of my videos: Tac sends them the link by private message, then replies under their comment. It has been working on its own since 28 December 2026.",
-        "highlights": [],
-        "cover": {
-          "src": "/assets/pixel-tac.svg",
-          "w": 840,
-          "h": 525,
-          "art": true,
-          "alt": "Pixel drawing: a comment pops out of a phone showing a video, a small robot smiles in the middle, and an envelope flies to a second phone where a private message has just arrived"
-        },
-        "story": [
-          [
-            "The problem",
-            "“Comment this word and I'll send you the link”: by hand, it quickly gets out of control. The service I used signed my messages with its own name, and one more company had access to my account."
-          ],
-          [
-            "What Tac does",
-            "Every minute, it reads the new comments. If it recognises the word, it sends the link, replies under the comment and adds the person to my contacts. It also sets aside the messages that deserve a real answer from me."
-          ],
-          [
-            "The safeguards",
-            "Someone who comments again doesn't get the link twice, and Tac goes quiet as soon as they write “stop” or I take over the conversation. Tried on a fake Instagram: 300 comments in one hour, 300 links sent, no duplicates."
-          ],
-          [
-            "With Claude",
-            "I can ask Claude to read the comments and draft a reply. I see the message received and the exact text: nothing goes out without my approval."
-          ]
-        ],
-        "shot": {
-          "src": "/assets/tac-accueil.webp",
-          "w": 1440,
-          "h": 900,
-          "alt": "Tac's home screen: time saved, best time to post, favourite link, then the list of automations with their click rates",
-          "caption": "Tac's home screen, with a made-up account and figures (in French)"
         }
       },
       {
