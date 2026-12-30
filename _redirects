@@ -1,3 +1,11 @@
-/assets/clair-dashboard.webp /assets/clair-accueil-fr.webp 302
-/assets/clair-dashboard-640.webp /assets/clair-accueil-fr-800.webp 302
-/assets/clair-dashboard-800.webp /assets/clair-accueil-fr-800.webp 302
+/assets/clair-dashboard.webp /assets/clair-tableau-fr.webp 302
+/assets/clair-dashboard-640.webp /assets/clair-tableau-fr-800.webp 302
+/assets/clair-dashboard-800.webp /assets/clair-tableau-fr-800.webp 302
+/assets/clair-accueil-fr.webp /assets/clair-tableau-fr.webp 302
+/assets/clair-accueil-fr-800.webp /assets/clair-tableau-fr-800.webp 302
+/assets/clair-accueil-en.webp /assets/clair-tableau-en.webp 302
+/assets/clair-accueil-en-800.webp /assets/clair-tableau-en-800.webp 302
+/projets /#projects 301
+/projets/ /#projects 301
+/en/projects /en/#projects 301
+/en/projects/ /en/#projects 301
