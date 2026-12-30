@@ -5,23 +5,16 @@
   "og_locale": "fr_FR",
   "meta": {
     "title": "Ethan Blombou · IA agentique, data et cybersécurité",
-    "description": "Élève ingénieur à IMT Atlantique et apprenti cybersécurité à la Société Générale. Je viens de la cyber et je vais vers l'IA agentique et la data science : projets, hackathons, parcours et contact."
+    "description": "Élève ingénieur à IMT Atlantique, apprenti cybersécurité à la Société Générale. Je construis des agents IA, surtout en hackathon. Projets, parcours, contact."
   },
   "ui": {
     "skip": "Aller au contenu",
     "menu": "Menu",
     "nav_label": "Navigation principale",
-    "lang_label": "Langue",
-    "team": "Projet d'équipe",
-    "solo": "Projet solo",
-    "personal": "Projet personnel",
     "my_part": "Ma partie",
-    "code": "Voir le code",
     "copy": "Copier",
     "copied": "Adresse copiée",
-    "logo_of": "Logo",
     "top": "Haut de page",
-    "stats_label": "En chiffres",
     "nf_title": "Cette page n'existe pas.",
     "nf_text": "Le lien est peut-être ancien ou mal recopié.",
     "nf_back": "Retour à l'accueil",
@@ -42,29 +35,16 @@
       "nov.",
       "déc."
     ],
-    "play": "Jouer mon parcours",
     "socials": "Mes profils",
-    "in_projects": [
-      "{n} projet",
-      "{n} projets"
-    ],
-    "in_repos": [
-      "{n} dépôt",
-      "{n} dépôts"
-    ],
     "see_project": "Voir le projet",
     "all_projects": "Tous les projets",
-    "back": "Retour à l'accueil",
     "period": "Période",
     "stack": "Technologies",
     "languages": "Langages du dépôt",
     "repo": "Voir sur GitHub",
     "context": "Contexte",
-    "no_repo": "Pas de dépôt public",
     "next_project": "Projet suivant",
     "prev_project": "Projet précédent",
-    "today": "auj.",
-    "private_repo": "dépôt privé",
     "contact_cta": "Une question sur ce projet ? Écrivons-nous.",
     "kinds": {
       "team": "Projet d'équipe",
@@ -78,16 +58,13 @@
       "live": "En cours"
     },
     "net": {
-      "idle": "le plus court chemin, recalculé en direct",
-      "you": "plus court chemin jusqu'à vous · {hops} · coût {cost}",
-      "auto": "plus court chemin · {hops} · coût {cost}",
-      "down": "lien coupé · route recalculée",
-      "hop": "saut|sauts"
+      "idle": "le plus court chemin, en direct",
+      "you": "le plus court chemin jusqu'à vous"
     },
     "site": "Voir le site",
-    "site_short": "clairfinances.com",
-    "theme": "Changer de thème, clair ou sombre",
-    "hackathon": "Hackathon"
+    "hackathon": "Hackathon",
+    "how": "Comment ça marche",
+    "write": "M'écrire"
   },
   "nav": {
     "home": "Accueil",
@@ -95,7 +72,7 @@
     "skills": "Compétences",
     "journey": "Parcours",
     "projects": "Projets",
-    "stats": "Chiffres",
+    "stats": "GitHub",
     "life": "À côté",
     "contact": "Contact"
   },
@@ -104,380 +81,32 @@
     "statement": "J'apprends pour construire des choses <em>utiles à moi et aux autres</em>",
     "lead": "Élève ingénieur à IMT Atlantique et apprenti à la Société Générale. Parti du terrain télécom, passé par la cybersécurité, je travaille aujourd'hui sur des projets d'IA agentique.",
     "cta_projects": "Voir mes projets",
-    "photo_alt": "Portrait d'Ethan Blombou, souriant légèrement, bras croisés, en pull noir"
-  },
-  "play": {
-    "label": "Rencontrer Ethan, version jeu",
-    "to_classic": "Version classique",
-    "to_play": "Version jeu",
-    "hero_play": "Jouer mon parcours",
-    "skip": "Pas le temps de jouer ?",
-    "say_label": "Afficher toute la phrase",
-    "topics_label": "Sujets abordés",
-    "topics": {
-      "path": "Parcours",
-      "proj": "Projets",
-      "me": "Hors travail",
-      "hire": "Recrutement"
-    },
-    "map": {
-      "title": "Mon parcours",
-      "label": "Carte du parcours d'Ethan, en huit étapes",
-      "back": "Revenir à la discussion",
-      "prev": "Étape précédente",
-      "next": "Suivant",
-      "end": "Fin du parcours",
-      "step": "Étape {n} sur {total}",
-      "stop": "Étape {n} : {label}",
-      "bag": "Sac",
-      "hint": "Flèches du clavier, boutons, ou touchez une étape."
-    },
-    "menu": [
-      [
-        "Le parcours",
-        "path"
-      ],
-      [
-        "Les projets",
-        "proj"
-      ],
-      [
-        "En dehors du travail",
-        "me"
-      ],
-      [
-        "Je recrute, droit au but",
-        "hire"
+    "photo_alt": "Portrait d'Ethan Blombou, souriant légèrement, bras croisés, en pull noir",
+    "now": {
+      "title": "En ce moment",
+      "items": [
+        {
+          "icon": "hammer",
+          "what": "Je construis {nodehop} et {tac}",
+          "text": "Outil open source et robot Instagram."
+        },
+        {
+          "icon": "shield",
+          "what": "J'automatise des contrôles",
+          "text": "En cybersécurité, à la Société Générale."
+        },
+        {
+          "icon": "cap",
+          "what": "J'étudie la data science",
+          "text": "À IMT Atlantique, jusqu'en 2028."
+        },
+        {
+          "icon": "hourglass",
+          "what": "Je prépare deux certifications",
+          "text": "AWS en IA, Google Cloud en data."
+        }
       ]
-    ],
-    "nodes": {
-      "start": {
-        "say": "Bienvenue. On commence par quoi ?",
-        "opts": "@menu"
-      },
-      "again": {
-        "say": "On parle de quoi, maintenant ?",
-        "opts": "@menu"
-      },
-      "path": {
-        "topic": "path",
-        "say": "J'ai commencé sur le terrain : un an comme conducteur de travaux télécom chez Free. Ensuite, le Group CIO Office de la Société Générale. Un vrai grand écart.",
-        "opts": [
-          [
-            "Explorer le parcours sur la carte",
-            "@map"
-          ],
-          [
-            "Et au début, ça allait ?",
-            "path2"
-          ],
-          [
-            "Et l'étranger ?",
-            "abroad"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "path2": {
-        "say": "Au début, je n'y comprenais pas grand-chose. C'est comme ça qu'on se construit, junior ou pas. Et c'est ce qui fait la beauté d'un parcours.",
-        "opts": [
-          [
-            "Explorer le parcours sur la carte",
-            "@map"
-          ],
-          [
-            "Et l'étranger ?",
-            "abroad"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "abroad": {
-        "say": "Un semestre Erasmus+ à Sofia, puis un stage en Malaisie, à la SEATRU : une appli pour la protection des tortues marines. Mon superviseur, Engku Fadzli Hasan, était très gentil.",
-        "opts": [
-          [
-            "Explorer le parcours sur la carte",
-            "@map"
-          ],
-          [
-            "Les projets",
-            "proj"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "proj": {
-        "topic": "proj",
-        "say": "Je construis surtout en hackathon. Par exemple TRIAD : quatre agents IA qui confrontent ce qu'une DSI dit, ce qu'elle a écrit et ce qui est vraiment configuré dans son cloud.",
-        "opts": [
-          [
-            "Pourquoi des hackathons ?",
-            "why"
-          ],
-          [
-            "Voir tous les projets",
-            "@classic#projects"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "why": {
-        "say": "Pour découvrir des choses, des gens, des technologies. Je veux toujours apprendre plus, et créer des projets qui seront utiles.",
-        "opts": [
-          [
-            "Voir tous les projets",
-            "@classic#projects"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "me": {
-        "topic": "me",
-        "say": "J'aime les gens, la musique, le piano, les mangas, les échecs et le foot. Ma plus grande qualité : la générosité.",
-        "opts": [
-          [
-            "Quels mangas ?",
-            "manga"
-          ],
-          [
-            "Quel morceau, au piano ?",
-            "piano"
-          ],
-          [
-            "Quel niveau aux échecs ?",
-            "chess"
-          ],
-          [
-            "Une phrase qui résume ?",
-            "motto"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "manga": {
-        "say": "Vinland Saga, Hunter × Hunter, Parasyte et Tokyo Ghoul.",
-        "opts": [
-          [
-            "Quel morceau, au piano ?",
-            "piano"
-          ],
-          [
-            "Quel niveau aux échecs ?",
-            "chess"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "piano": {
-        "say": "Nuvole Bianche, de Ludovico Einaudi.",
-        "opts": [
-          [
-            "Quels mangas ?",
-            "manga"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "chess": {
-        "say": "Environ 1250 Elo. C'est le seul score que je n'optimise pas. Pas encore.",
-        "opts": [
-          [
-            "Quels mangas ?",
-            "manga"
-          ],
-          [
-            "Une phrase qui résume ?",
-            "motto"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "motto": {
-        "say": "Enrichir mes compétences pour enrichir le monde.",
-        "opts": [
-          [
-            "Quels mangas ?",
-            "manga"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "hire": {
-        "topic": "hire",
-        "say": "Alors, droit au but : élève ingénieur à IMT Atlantique jusqu'en 2028, apprenti cybersécurité à la Société Générale, et ouvert aux stages et aux collaborations.",
-        "opts": [
-          [
-            "Télécharger le CV",
-            "@cv"
-          ],
-          [
-            "Prendre contact",
-            "contact"
-          ],
-          [
-            "Voir la version classique",
-            "@classic"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      },
-      "contact": {
-        "say": "Un stage, un projet, un hackathon ? Écrivons-nous.",
-        "opts": [
-          [
-            "M'écrire",
-            "@mail"
-          ],
-          [
-            "LinkedIn",
-            "@linkedin"
-          ],
-          [
-            "GitHub",
-            "@github"
-          ],
-          [
-            "Autre sujet",
-            "again"
-          ]
-        ]
-      }
-    },
-    "stops": [
-      {
-        "icon": "school",
-        "label": "IUT de Vélizy",
-        "tag": "2022 – 2025 · Vélizy",
-        "title": "IUT de Vélizy",
-        "what": "BUT Réseaux et Télécoms, spécialité cybersécurité : trois ans, major de promotion.",
-        "say": "C'est parti."
-      },
-      {
-        "icon": "plane",
-        "label": "Sofia",
-        "tag": "2024 · Sofia, Bulgarie",
-        "title": "Un semestre Erasmus+",
-        "what": "À l'Université technique de Sofia : Java, traitement du signal et cybersécurité.",
-        "say": "J'aime vivre des expériences, à l'international ou pas."
-      },
-      {
-        "icon": "antenna",
-        "label": "Free",
-        "tag": "2024 – 2025 · Free",
-        "title": "Conducteur de travaux télécom",
-        "what": "Un an d'alternance : coordination de techniciens internes et de sous-traitants, relation client, gestion du stock, lien avec le bureau d'études.",
-        "say": "Le terrain et les bureaux : deux visions confrontées.",
-        "photos": "free",
-        "more": [
-          [
-            "Voir le détail",
-            "@classic#journey"
-          ]
-        ]
-      },
-      {
-        "icon": "light",
-        "label": "IMT Atlantique",
-        "tag": "2025 – 2028 · Brest",
-        "title": "IMT Atlantique",
-        "what": "Diplôme d'ingénieur généraliste, en apprentissage, spécialisation data science.",
-        "say": "Entre Paris et Brest."
-      },
-      {
-        "icon": "bank",
-        "label": "Société Générale",
-        "tag": "Depuis sept. 2025 · Paris",
-        "title": "Société Générale, Group CIO Office",
-        "what": "Apprenti cybersécurité : un pipeline Python qui automatise un contrôle, un reporting vers une centaine de tech leads.",
-        "say": "Au début, je n'y comprenais pas grand-chose. C'est comme ça qu'on se construit.",
-        "more": [
-          [
-            "Voir le détail",
-            "@classic#journey"
-          ]
-        ]
-      },
-      {
-        "icon": "turtle",
-        "label": "Malaisie",
-        "tag": "Mai – août 2026 · Malaisie",
-        "title": "SEATRU, les tortues marines",
-        "what": "Stage de développeur : une appli qui remplace les fiches papier de terrain, et TurtleScope pour les visiteurs de l'île.",
-        "say": "Mon superviseur, Engku Fadzli Hasan : quelqu'un de très gentil.",
-        "photos": "seatru",
-        "more": [
-          [
-            "Voir le détail",
-            "@classic#journey"
-          ]
-        ]
-      },
-      {
-        "icon": "laptop",
-        "label": "Hackathons",
-        "tag": "2026 · Sept hackathons",
-        "title": "TRIAD, Parle à Deezer, Amnesia, Cervo",
-        "what": "Sept hackathons en sept semaines : 2e chez Deloitte × Google Cloud, 3e chez Mistral × ClickHouse, 4e chez Deezer.",
-        "say": "Je fais ça pour découvrir des choses, des gens, des technologies.",
-        "more": [
-          [
-            "Voir les projets",
-            "@classic#projects"
-          ]
-        ]
-      },
-      {
-        "icon": "mail",
-        "label": "Et maintenant ?",
-        "tag": "À suivre…",
-        "title": "Et maintenant ?",
-        "what": "Ouvert aux stages et aux collaborations.",
-        "say": "Un stage, un projet, un hackathon ? Écrivons-nous.",
-        "more": [
-          [
-            "M'écrire",
-            "@mail"
-          ],
-          [
-            "Télécharger le CV",
-            "@cv"
-          ]
-        ]
-      }
-    ]
+    }
   },
   "about": {
     "eyebrow": "À propos",
@@ -485,7 +114,7 @@
     "paragraphs": [
       "J'aime le contact humain. J'aime rencontrer des gens, les comprendre, et vivre des expériences, à l'international ou pas.",
       "Je suis élève ingénieur à IMT Atlantique (diplôme d'ingénieur généraliste, spécialisation data science, 2025-2028), en apprentissage à la Société Générale, au Group CIO Office. Je viens des réseaux et de la cybersécurité, et je travaille aujourd'hui sur des projets d'IA.",
-      "Si je fais des hackathons, c'est pour découvrir des choses, des gens, des technologies. Je veux toujours apprendre plus, et créer des projets qui seront utiles. Le dernier projet en date, NodeHop, est né d'un hackathon où tout s'est arrêté quand j'ai fermé mon portable."
+      "Si je fais des hackathons, c'est pour découvrir des choses, des gens, des technologies. Je veux toujours apprendre plus, et créer des projets qui seront utiles. NodeHop, mon outil open source, est né d'un hackathon où tout s'est arrêté quand j'ai fermé mon portable."
     ],
     "quote": "Enrichir mes compétences pour enrichir le monde.",
     "facts": [
@@ -494,43 +123,12 @@
         "Entre Paris et Brest"
       ],
       [
-        "École",
-        "IMT Atlantique, 2025-2028"
-      ],
-      [
-        "Alternance",
-        "Société Générale, Group CIO Office"
-      ],
-      [
         "Langues",
         "Français natif, anglais C1, espagnol B1"
       ],
       [
         "Ma plus grande qualité",
         "La générosité"
-      ]
-    ],
-    "stats": [
-      [
-        "7",
-        "hackathons",
-        "en sept semaines : 2e chez Deloitte, 3e chez Mistral × ClickHouse, 4e chez Deezer"
-      ],
-      [
-        "100",
-        "tech leads",
-        "destinataires de mon reporting hebdomadaire, à l'international",
-        "≈"
-      ],
-      [
-        "2",
-        "séjours à l'étranger",
-        "un semestre Erasmus+ à Sofia, un stage en Malaisie"
-      ],
-      [
-        "3",
-        "langues",
-        "français natif, anglais C1, espagnol B1"
       ]
     ],
     "photo": {
@@ -552,10 +150,10 @@
         "role": "Apprenti cybersécurité, Group CIO Office",
         "dates": "Depuis sept. 2025",
         "bullets": [
-          "Séparation des tâches dans la CI/CD : un pipeline Python interroge l'API REST du GitHub interne et croise trois sources avec pandas. Terminé.",
-          "Reporting hebdomadaire automatisé vers une centaine de tech leads à l'international.",
-          "Framework de contrôle pour une entité qui regroupe de grandes banques européennes, afin de mutualiser les audits des fournisseurs communs : terminé, utilisé, et prévu pour les prochains audits pilotes.",
-          "En cours : un agent IA qui répond en langage naturel en croisant des référentiels."
+          "Contrôles automatisés en Python sur la chaîne de livraison des logiciels.",
+          "Reporting hebdomadaire automatisé, envoyé à une centaine de tech leads à l'international.",
+          "Cadre de contrôle pour une entité qui regroupe de grandes banques européennes : il mutualise les audits de leurs fournisseurs communs.",
+          "En cours : un agent IA qui répond en langage naturel à partir de plusieurs référentiels."
         ]
       },
       {
@@ -566,8 +164,8 @@
         "role": "Stagiaire développeur",
         "dates": "Mai à août 2026 · Malaisie",
         "bullets": [
-          "Progressive Web App qui remplace les fiches papier de terrain pour la protection des tortues marines.",
-          "TurtleScope : un portail Wi-Fi captif, sur un Raspberry Pi installé sur l'île, où les visiteurs s'enregistrent à leur arrivée. L'équipe voit en direct qui est présent, avec des statistiques pour ses rapports."
+          "Une application web qui remplace les fiches papier de terrain, pour la protection des tortues marines.",
+          "TurtleScope : les visiteurs de l'île s'enregistrent en se connectant au Wi-Fi, et l'équipe voit en direct qui est présent."
         ],
         "note": {
           "label": "Rencontre",
@@ -648,7 +246,6 @@
         ]
       }
     ],
-    "edu_title": "Formation",
     "edu": [
       {
         "logo": "imt-atlantique",
@@ -707,11 +304,11 @@
     "list": [
       {
         "name": "NodeHop",
-        "tagline": "Le portable se ferme, les agents continuent",
+        "tagline": "Je ferme mon ordinateur, l'IA continue le travail",
         "context": "Outil open source · sur PyPI",
         "logos": [],
         "kind": "personal",
-        "desc": "NodeHop passe le travail en cours de mon portable à une machine toujours allumée, un Mac mini ou un serveur Linux, quand je ferme le capot. Il le reprend quand je le rouvre, avec la même conversation. Il fonctionne avec Claude Code, Codex et les entraînements de machine learning, qui repartent de leur dernier checkpoint. L'idée vient d'un hackathon où tout s'est arrêté quand j'ai fermé mon MacBook.",
+        "desc": "Quand je ferme le capot, NodeHop passe le travail en cours à une machine toujours allumée, un Mac mini ou un serveur Linux. Il le reprend quand je le rouvre, avec la même conversation. Il fonctionne avec Claude Code et les entraînements de machine learning ; Codex est encore expérimental.",
         "tags": [
           "Python",
           "SSH",
@@ -723,9 +320,9 @@
         "url": "https://github.com/BuildRunnerFr/NodeHop",
         "period": "Depuis déc. 2026",
         "highlights": [
-          "Relais mesuré en 4 secondes environ",
-          "Aucune dépendance : Python, ssh, rsync, tmux",
-          "Installation : pipx install nodehop"
+          "Le travail change de machine en 4 secondes environ",
+          "Il revient quand je rouvre l'ordinateur",
+          "Gratuit, s'installe en une commande"
         ],
         "slug": "nodehop",
         "cats": [
@@ -735,10 +332,11 @@
         "repo": "NodeHop",
         "key": "nodehop",
         "cover": {
-          "src": "/assets/nodehop-handoff.svg",
-          "w": 960,
-          "h": 600,
-          "alt": "Schéma de NodeHop : à la fermeture du capot, le portable arrête l'agent, copie le projet et la conversation vers la machine toujours allumée, qui reprend ; à l'ouverture, tout revient"
+          "src": "/assets/pixel-nodehop.svg",
+          "w": 840,
+          "h": 525,
+          "art": true,
+          "alt": "Dessin en pixels : un ordinateur portable endormi à gauche, une machine allumée à droite, et une route en pointillé qui passe le travail de l'un à l'autre"
         },
         "spotlight": true,
         "story": [
@@ -748,7 +346,7 @@
           ],
           [
             "Ce que fait NodeHop",
-            "À la fermeture du capot, NodeHop met le travail en pause, copie le projet et la conversation vers une autre machine qui reste allumée (un Mac mini ou un serveur), puis le relance là-bas, au même endroit. À la réouverture, le portable récupère tout."
+            "À la fermeture du capot, NodeHop met le travail en pause, copie le projet et la conversation vers une autre machine qui reste allumée (un Mac mini ou un serveur), puis le relance là-bas, au même endroit. Le relais prend environ 4 secondes. À la réouverture, le portable récupère tout. Un entraînement de machine learning repart de son dernier point de sauvegarde."
           ],
           [
             "Et si le portable disparaît ?",
@@ -756,137 +354,20 @@
           ],
           [
             "D'où vient l'idée",
-            "D'un hackathon où tout s'est arrêté quand j'ai fermé mon MacBook. L'outil est libre et gratuit, et s'installe en une commande."
-          ]
-        ]
-      },
-      {
-        "name": "Cervo",
-        "tagline": "Une mémoire commune et des agents pour une PME du froid",
-        "context": "Hackathon Kaoly · équipe Merry, à deux",
-        "logos": [],
-        "kind": "team",
-        "desc": "Brévane, une PME de froid commercial imaginée pour le hackathon à partir de vrais audits, a deux agences, Paris et Lyon, qui n'ont jamais fusionné leurs outils. Cervo garde ces outils et ajoute dessous une mémoire commune, puis des agents : ce qu'un technicien dicte dans son camion devient une facture ou une demande de garantie le jour même. Chaque euro est calculé par le code et validé par une personne, d'un geste. Construit en une journée, à deux.",
-        "part": "La mémoire commune de Paris et Lyon : des connecteurs lisent les exports des deux agences, puis relient clients, machines, techniciens et bons d'intervention, chaque lien avec sa preuve (une règle, une correspondance statistique avec Splink, ou une décision humaine). Et l'agent vocal du service client, avec ElevenLabs, qui répond depuis cette mémoire sans jamais réserver ni chiffrer. Pour aller vite, j'ai fait travailler en parallèle sur mon Mac un orchestrateur, deux sessions de développement et un relecteur, chacun dans sa branche.",
-        "tags": [
-          "Python",
-          "Splink",
-          "dlt",
-          "ElevenLabs",
-          "Claude",
-          "OR-Tools",
-          "Vercel"
-        ],
-        "url": "https://github.com/NgrimaldiN/Kaoly-Hackathon-Brevane",
-        "site": "https://brevane-2-0.vercel.app/brevane",
-        "period": "19 déc. 2026",
-        "highlights": [
-          "132 300 € de marge par an retrouvés dans les données",
-          "Chaque montant calculé par le code, validé par un humain"
-        ],
-        "slug": "cervo",
-        "cats": [
-          "ia",
-          "web"
-        ],
-        "status": "done",
-        "key": "cervo",
-        "start": "2026-12-19",
-        "end": "2026-12-19",
-        "cover": {
-          "src": "/assets/cervo-console.webp",
-          "w": 1600,
-          "h": 1000,
-          "focus": "50% 0%",
-          "alt": "La console de Cervo : « Aujourd'hui chez Brévane », 5 226 actions préparées par les agents pendant la nuit, à valider par les équipes de Paris et Lyon"
-        },
-        "story": [
-          [
-            "Le problème",
-            "Brévane répare les frigos des restaurants et des boulangeries, à Paris et à Lyon. L'agence de Lyon a été rachetée en 2023 et n'a jamais été intégrée : deux fichiers clients, deux logiciels de facturation, et à Lyon des bons d'intervention sur papier, saisis des jours plus tard. L'entreprise est en procédure de sauvegarde : pas d'embauche possible, pas d'investissement de plus de 10 000 €."
-          ],
-          [
-            "Ce qu'on a trouvé",
-            "En croisant les données, on retrouve 114 000 € par an de travaux faits mais jamais facturés, surtout à Lyon, et 70 % des pièces sous garantie fabricant jamais réclamées. On retrouve aussi des clients saisis deux fois, un dans chaque agence."
-          ],
-          [
-            "Ce que fait Cervo",
-            "Brévane garde ses outils. Cervo relie tout dans une mémoire commune, puis des agents préparent le travail du bureau : les factures oubliées, les demandes de garantie, les relances, le planning de la semaine avec les pièces vérifiées. Le technicien dicte son bon en vingt secondes, et la facture se calcule toute seule."
-          ],
-          [
-            "Le garde-fou",
-            "L'IA ne donne jamais un montant. Chaque euro est calculé par un programme classique à partir des tarifs et des contrats de Brévane, affiché avec le fichier et la ligne d'où il vient, et une personne valide d'un geste avant que quoi que ce soit parte."
+            "D'un hackathon où tout s'est arrêté quand j'ai fermé mon MacBook. L'outil est libre et gratuit, et s'installe en une commande : <code>pipx install nodehop</code>."
           ]
         ],
-        "palm_note": "à deux, avec Nicolas"
-      },
-      {
-        "name": "SlideBank",
-        "tagline": "Une banque en ligne à défendre contre les autres équipes",
-        "context": "Paris AI Hackathon, édition cybersécurité",
-        "logos": [],
-        "kind": "solo",
-        "desc": "Hackathon attaque/défense : chaque équipe monte une banque en ligne avec un chatbot IA, puis attaque les banques des autres et défend la sienne. J'ai construit SlideBank seul, en une journée : Node.js sans dépendance, rendu côté serveur, aucun JavaScript envoyé au navigateur, et un chatbot Mistral qui ne peut choisir qu'entre cinq actions, exécutées par le serveur.",
-        "tags": [
-          "Node.js",
-          "SQLite",
-          "Mistral",
-          "Caddy",
-          "AWS EC2",
-          "OWASP"
-        ],
-        "period": "12 déc. 2026",
-        "highlights": [
-          "461 contrôles avant le jeu, 0 échec",
-          "Aucune attaque technique réussie pendant la défense"
-        ],
-        "slug": "slidebank",
-        "cats": [
-          "cyber",
-          "ia"
-        ],
-        "status": "done",
-        "key": "slidebank",
-        "start": "2026-12-12",
-        "end": "2026-12-12",
-        "cover": {
-          "src": "/assets/slidebank-schema-fr.svg",
-          "w": 960,
-          "h": 600,
-          "alt": "Schéma de SlideBank : la banque en ligne, son chatbot Mistral limité à cinq actions, 461 contrôles avant le jeu, puis la défense en direct"
-        },
-        "story": [
-          [
-            "Le jeu",
-            "Chaque équipe reçoit le même cahier des charges : une banque en ligne, avec des comptes clients et un chatbot IA qui fait les virements. L'après-midi se joue en deux mi-temps : on attaque les banques des autres équipes, puis on défend la sienne. Le score, c'est l'argent qui reste sur les comptes des clients."
-          ],
-          [
-            "Ma banque",
-            "Une banque volontairement simple : tout est calculé côté serveur, le navigateur ne reçoit aucun script, et les droits de chaque utilisateur sont vérifiés à chaque action. Avant le jeu, je l'ai passée à 461 contrôles automatiques (web, chatbot, manipulation de requêtes) : aucun échec, après seize failles trouvées et corrigées en route."
-          ],
-          [
-            "Le chatbot",
-            "Le modèle Mistral ne fait que comprendre la demande. Il choisit parmi cinq actions, c'est le serveur qui les exécute, et c'est le code, pas le modèle, qui lit le « oui » de confirmation. Si le modèle tombe, des règles simples prennent le relais."
-          ],
-          [
-            "La défense",
-            "Pendant l'heure et demie de défense, environ 1 760 requêtes et quelque 75 tentatives d'injection sur le chatbot : aucune attaque technique n'a percé. Seuls 5,38 € sur 55 000 € sont sortis, par des connexions avec de vrais mots de passe clients qui avaient fuité hors de l'application. J'ai déployé des correctifs en direct, puis gelé les virements le temps de comprendre."
-          ],
-          [
-            "Ce que j'en retiens",
-            "Le maillon faible n'était pas le code mais les identifiants. Une application bien protégée ne suffit pas si les mots de passe circulent ailleurs."
-          ]
-        ],
-        "palm_note": "attaque/défense, en solo"
+        "site": "https://pypi.org/project/nodehop/",
+        "site_label": "Voir sur PyPI"
       },
       {
         "name": "Amnesia",
-        "tagline": "Des agents qui évitent les ruptures de stock",
+        "tagline": "Voir venir les ruptures de stock",
         "context": "Hackathon Mistral AI × ClickHouse · 3e",
         "logos": [],
         "kind": "team",
-        "desc": "Amnesia prévoit les ruptures de stock sur les ventes Walmart M5, soit 59,2 millions de lignes dans ClickHouse. Des agents proposent ensuite des transferts entre magasins, puis des commandes fournisseur. La prévision vient du modèle Timestral, les quantités sont calculées par le code, jamais par le modèle de langage, et rien ne part sans validation humaine. Construit en une journée, à cinq.",
-        "part": "Le serveur FastAPI, qui orchestre l'exécution, s'arrête aux deux validations humaines et enregistre les traces et le coût, ainsi que le harnais d'outils des agents. J'ai aussi cadré le projet pour l'équipe : découpage en lots, tickets, validation des fusions.",
+        "desc": "Amnesia prévoit les ventes de dix magasins et repère ce qui va manquer, et où. Des agents IA proposent alors quoi déplacer d'un magasin à l'autre, puis quoi commander. Rien ne part sans validation humaine.",
+        "part": "J'ai développé le serveur (FastAPI) qui fait avancer les agents, attend les deux validations humaines et note chaque étape et son coût, ainsi que le cadre dans lequel les agents utilisent leurs outils. J'ai aussi organisé le travail de l'équipe : découpage en lots, tickets, relecture avant chaque fusion.",
         "tags": [
           "Python",
           "FastAPI",
@@ -899,7 +380,7 @@
         "url": "https://github.com/Hackaton-Amnesia/Amnesia",
         "period": "5 déc. 2026",
         "highlights": [
-          "28 % d'erreur de prévision en moins que la méthode naïve",
+          "27 % d'erreur en moins qu'une prévision simple",
           "Deux validations humaines avant toute action"
         ],
         "slug": "amnesia",
@@ -911,10 +392,11 @@
         "start": "2026-12-05",
         "end": "2026-12-05",
         "cover": {
-          "src": "/assets/amnesia-schema-fr.svg",
-          "w": 960,
-          "h": 600,
-          "alt": "Schéma d'Amnesia : les ventes dans ClickHouse, la prévision par Timestral, les propositions des agents Mistral Large 4, puis la validation humaine"
+          "src": "/assets/pixel-amnesia.svg",
+          "w": 840,
+          "h": 525,
+          "art": true,
+          "alt": "Dessin en pixels : deux rayons de magasin, l'un plein, l'autre avec un trou, et un carton qui passe de l'un à l'autre"
         },
         "rank": {
           "n": "3",
@@ -923,12 +405,12 @@
           "prizes": [
             [
               "1 000 $",
-              "de crédits Mistral AI",
+              "Mistral AI",
               "Crédits Mistral AI"
             ],
             [
               "1 400 $",
-              "de crédits ClickHouse",
+              "ClickHouse",
               "Crédits ClickHouse"
             ]
           ]
@@ -940,22 +422,135 @@
             "Un rayon vide, c'est une vente perdue. Pourtant, le produit qui manque dans un magasin dort souvent dans la réserve du magasin voisin. Encore faut-il le savoir à temps."
           ],
           [
-            "Ce que fait Amnesia",
-            "À partir de l'historique des ventes de dix magasins (des données publiques de Walmart), Amnesia prévoit ce qui va manquer, et où. Des assistants IA proposent ensuite quoi faire : d'abord déplacer du stock d'un magasin à l'autre, puis commander au fournisseur si cela ne suffit pas."
-          ],
-          [
             "Le garde-fou",
-            "L'IA propose, elle ne décide pas. Les quantités sont calculées par un programme classique, pas par le modèle de langage, et une personne valide deux fois avant qu'une action parte."
+            "L'IA propose, elle ne décide pas. La prévision vient d'un modèle spécialisé, les quantités sont calculées par un programme classique, pas par le modèle de langage, et une personne valide deux fois avant qu'une action parte."
           ],
           [
             "Le résultat",
-            "Construit en une journée, à cinq. Notre prévision se trompe 28 % de moins que la méthode simple qui sert de référence. Nous avons terminé 3e, avec 1 000 $ de crédits Mistral AI et 1 400 $ de crédits ClickHouse."
+            "Construit en une journée, à cinq. Mesurée sur 45 séries de ventes au Texas, notre prévision se trompe 27 % de moins que la méthode simple qui sert de référence. Nous avons terminé 3e, avec 1 000 $ de crédits Mistral AI et 1 400 $ de crédits ClickHouse."
           ]
         ],
         "award": {
           "event": "Finale du hackathon Ahead of Time · <b>Mistral AI</b> × ClickHouse",
           "detail": "50 équipes · Paris · 5 décembre 2026",
           "tag": "<b>Mistral AI</b> × ClickHouse"
+        },
+        "flow": [
+          [
+            "Données",
+            "ClickHouse",
+            "59,2 millions de lignes de ventes publiques de Walmart, dix magasins. Le stock, lui, est simulé."
+          ],
+          [
+            "Prévision",
+            "Timestral",
+            "Ce qui va manquer, et où. Testée sur 28 jours cachés."
+          ],
+          [
+            "Agents",
+            "Mistral Large 4",
+            "Des transferts entre magasins, puis des commandes au fournisseur."
+          ],
+          [
+            "Humain",
+            "Deux validations",
+            "Une personne approuve, modifie ou refuse."
+          ]
+        ]
+      },
+      {
+        "name": "TRIAD",
+        "tagline": "Comparer ce qu'une entreprise dit de sa sécurité à la réalité",
+        "context": "Hackathon Deloitte × Google Cloud · 2e",
+        "logos": [
+          [
+            "deloitte",
+            "Deloitte"
+          ],
+          [
+            "google-cloud",
+            "Google Cloud"
+          ]
+        ],
+        "kind": "team",
+        "desc": "Quatre agents IA confrontent ce que le service informatique dit, ce qu'il a écrit et ce qui est réellement configuré dans son cloud. Chaque contradiction devient un constat, avec sa preuve et l'article concerné de NIS2, la directive européenne sur la cybersécurité.",
+        "part": "Développement et déploiement sur Google Cloud : quatre agents avec Google ADK, dont trois appellent Gemini sur Vertex AI, sondes en lecture seule, backend FastAPI sur Cloud Run, infrastructure décrite avec Terraform.",
+        "tags": [
+          "Google ADK",
+          "Gemini · Vertex AI",
+          "FastAPI",
+          "Cloud Run",
+          "Terraform"
+        ],
+        "url": "https://github.com/BuildRunnerFr/triad",
+        "period": "Nov. 2026",
+        "highlights": [],
+        "slug": "triad",
+        "cats": [
+          "ia",
+          "cyber"
+        ],
+        "status": "done",
+        "repo": "triad",
+        "featured": true,
+        "cover": {
+          "src": "/assets/photos/presentation-1000.webp",
+          "w": 1000,
+          "h": 918,
+          "alt": "Ethan Blombou, micro en main, montre un grand écran du bras pendant la présentation du projet de son équipe",
+          "bleed": true,
+          "focus": "50% 22%"
+        },
+        "key": "triad",
+        "rank": {
+          "n": "2",
+          "suffix": "e",
+          "badge": "2e place"
+        },
+        "story": [
+          [
+            "Le problème",
+            "Pour vérifier la cybersécurité d'une entreprise, un auditeur compare trois choses : ce que le responsable informatique dit, ce qui est écrit dans les documents, et ce qui est réellement réglé sur les serveurs. À la main, cela prend des jours, et les écarts les plus graves passent parfois inaperçus."
+          ],
+          [
+            "Ce que fait TRIAD",
+            "Quatre assistants IA font cette comparaison, point par point. Chaque contradiction devient un constat, avec sa preuve et l'article concerné de la directive européenne NIS2."
+          ],
+          [
+            "Les garde-fous",
+            "TRIAD ne fait que lire : il ne modifie rien chez l'entreprise auditée. Aucun constat ne sort sans la signature d'un consultant, et le dossier est scellé, pour que l'on puisse vérifier plus tard qu'il n'a pas été modifié."
+          ]
+        ],
+        "shot": {
+          "src": "/assets/triad-cockpit.webp",
+          "w": 1600,
+          "h": 1000,
+          "alt": "Cockpit de TRIAD : quatre affirmations de la DSI sur quatre sont contredites par la configuration réelle, avec la liste des ruptures classées par gravité",
+          "caption": "Le cockpit de TRIAD, sur un hôpital fictif : les contradictions trouvées, classées par gravité"
+        },
+        "photo": {
+          "stem": "ecoute",
+          "sizes": [
+            800,
+            1400
+          ],
+          "w": 1400,
+          "h": 934,
+          "alt": "Ethan Blombou écoute une discussion d'équipe, un ordinateur portable contre lui",
+          "caption": "Hackathon Deloitte × Google Cloud"
+        },
+        "card": {
+          "src": "/assets/photos/ecoute-1400.webp",
+          "w": 1400,
+          "h": 934,
+          "alt": "Ethan Blombou écoute une discussion d'équipe, un ordinateur portable contre lui",
+          "bleed": true,
+          "focus": "50% 8%"
+        },
+        "award": {
+          "event": "Hackathon Deloitte × Google Cloud",
+          "detail": "18 novembre 2026",
+          "tag": "Deloitte × Google Cloud"
         }
       },
       {
@@ -986,16 +581,12 @@
         "start": "2026-11-28",
         "end": "2026-11-29",
         "name": "Parle à Deezer",
-        "tagline": "Un agent vocal dans l'appli de musique",
+        "tagline": "Un agent vocal pour la musique",
         "context": "Hackathon Deezer × Unaite · 4e",
         "period": "Nov. 2026",
-        "desc": "Un agent vit dans l'appli Deezer, derrière un bouton. On lui parle ou on lui fredonne un air, et il agit : il retrouve un titre, trace un voyage musical de Paris à São Paulo, présente un artiste à voix haute, mélange les goûts d'un groupe. Les artistes sont placés sur une carte, la galaxie, où ceux qui se ressemblent à l'écoute sont voisins.",
+        "desc": "Un agent vit dans notre réplique de l'appli Deezer, derrière un bouton. On lui parle ou on lui fredonne un air, et il agit : il retrouve un titre, trace un voyage musical, présente un artiste à voix haute, mélange les goûts d'un groupe.",
         "part": "La voix de l'agent : écoute et parole avec Gradium, compréhension des demandes avec Gemini et un modèle de secours, et la fiche d'artiste « C'est qui ? », écrite à partir de sources vérifiées puis lue à voix haute. Sur le second sujet du hackathon, la complétion de playlists, j'ai fait tourner des modèles sur deux machines pour l'équipe.",
-        "highlights": [
-          "Agent vocal qui pilote l'appli",
-          "Un air fredonné retrouvé",
-          "Construit en un week-end, à quatre"
-        ],
+        "highlights": [],
         "cover": {
           "src": "/assets/parle-a-deezer-voyage.webp",
           "w": 1600,
@@ -1064,111 +655,151 @@
         }
       },
       {
-        "name": "TRIAD",
-        "tagline": "Audit cyber NIS2 contradictoire",
-        "context": "Hackathon Deloitte × Google Cloud · 2e",
-        "logos": [
-          [
-            "deloitte",
-            "Deloitte"
-          ],
-          [
-            "google-cloud",
-            "Google Cloud"
-          ]
-        ],
+        "name": "Cervo",
+        "tagline": "Retrouver ce qu'un réparateur de frigos oublie de facturer",
+        "context": "Hackathon Kaoly · équipe Merry, à deux",
+        "logos": [],
         "kind": "team",
-        "desc": "Quatre agents IA confrontent ce que la DSI dit, ce qu'elle a écrit et ce qui est réellement configuré dans son cloud. Chaque contradiction devient un constat sourcé, rattaché à l'article NIS2 concerné.",
-        "part": "Développement et déploiement sur Google Cloud : quatre agents IA avec Google ADK et Gemini sur Vertex AI, sondes en lecture seule, backend FastAPI sur Cloud Run, infrastructure décrite avec Terraform.",
+        "desc": "Brévane, une PME de froid commercial imaginée pour le hackathon à partir de vrais audits, a deux agences qui n'ont jamais fusionné leurs outils. Cervo ajoute dessous une mémoire commune, puis des agents : ce qu'un technicien dicte dans son camion devient une facture le jour même. Construit en une journée, à deux.",
+        "part": "La mémoire commune de Paris et Lyon : elle relie clients, machines, techniciens et bons d'intervention, chaque lien avec sa preuve (une règle, une correspondance statistique avec Splink, ou une décision humaine). Et l'agent vocal du service client, avec ElevenLabs, qui répond depuis cette mémoire sans jamais réserver ni chiffrer. Pour aller vite, j'ai fait travailler en parallèle sur mon Mac un orchestrateur, deux sessions de développement et un relecteur, chacun dans sa branche.",
         "tags": [
-          "Google ADK",
-          "Gemini · Vertex AI",
-          "FastAPI",
-          "Cloud Run",
-          "Terraform"
+          "Python",
+          "Splink",
+          "dlt",
+          "ElevenLabs",
+          "Claude",
+          "OR-Tools",
+          "Vercel"
         ],
-        "url": "https://github.com/BuildRunnerFr/triad",
-        "period": "Nov. 2026",
+        "site": "https://brevane-2-0.vercel.app/brevane",
+        "period": "19 déc. 2026",
         "highlights": [
-          "Quatre agents IA",
-          "Constats rattachés aux articles NIS2",
-          "Sondes en lecture seule"
+          "132 300 € par an retrouvés dans les données",
+          "Chaque montant calculé par le code, validé par un humain"
         ],
-        "slug": "triad",
+        "slug": "cervo",
         "cats": [
           "ia",
-          "cyber"
+          "web"
         ],
         "status": "done",
-        "repo": "triad",
-        "featured": true,
+        "key": "cervo",
+        "start": "2026-12-19",
+        "end": "2026-12-19",
         "cover": {
-          "src": "/assets/photos/presentation-1000.webp",
-          "w": 1000,
-          "h": 918,
-          "alt": "Ethan Blombou, micro en main, montre un grand écran du bras pendant la présentation du projet de son équipe",
-          "bleed": true,
-          "focus": "50% 22%"
-        },
-        "key": "triad",
-        "rank": {
-          "n": "2",
-          "suffix": "e",
-          "badge": "2e place"
+          "src": "/assets/cervo-memoire.webp",
+          "w": 1400,
+          "h": 846,
+          "focus": "50% 0%",
+          "alt": "La mémoire commune de Cervo : à gauche, des fiches éparpillées dans quatre outils ; à droite, les mêmes, reliées en une seule fiche client avec ses machines et ses dépannages"
         },
         "story": [
           [
             "Le problème",
-            "Pour vérifier la cybersécurité d'une entreprise, un auditeur compare trois choses : ce que le responsable informatique dit, ce qui est écrit dans les documents, et ce qui est réellement réglé sur les serveurs. À la main, cela prend des jours, et les écarts les plus graves passent parfois inaperçus."
+            "Brévane répare les frigos des restaurants et des boulangeries, à Paris et à Lyon. L'agence de Lyon a été rachetée en 2023 et n'a jamais été intégrée : deux fichiers clients, deux logiciels de facturation, et à Lyon des bons d'intervention sur papier, saisis des jours plus tard. L'entreprise est en procédure de sauvegarde : pas d'embauche possible, pas d'investissement de plus de 10 000 €."
           ],
           [
-            "Ce que fait TRIAD",
-            "Quatre assistants IA font cette comparaison, point par point. Chaque contradiction devient un constat, avec sa preuve et l'article du règlement européen NIS2 concerné."
+            "Ce qu'on a trouvé",
+            "En croisant les données, on retrouve 132 300 € par an : 114 000 € de travaux faits mais jamais facturés, surtout à Lyon, et 18 300 € de garanties fabricant jamais réclamées. On retrouve aussi des clients saisis deux fois, un dans chaque agence."
           ],
           [
-            "Les garde-fous",
-            "TRIAD ne fait que lire : il ne modifie rien chez l'entreprise auditée. Aucun constat ne sort sans la signature d'un consultant, et le dossier est scellé, pour que l'on puisse vérifier plus tard qu'il n'a pas été modifié."
+            "Ce que fait Cervo",
+            "Brévane garde ses outils. Cervo relie tout dans une mémoire commune, puis des agents préparent le travail du bureau : les factures oubliées, les demandes de garantie, les relances, le planning de la semaine avec les pièces vérifiées. Le technicien dicte son bon en vingt secondes, et la facture se calcule toute seule."
           ],
           [
-            "Le résultat",
-            "2e place au hackathon Deloitte × Google Cloud."
+            "Le garde-fou",
+            "L'IA ne donne jamais un montant. Chaque euro est calculé par un programme classique à partir des tarifs et des contrats de Brévane, affiché avec le fichier et la ligne d'où il vient, et une personne valide d'un geste avant que quoi que ce soit parte."
           ]
         ],
-        "shot": {
-          "src": "/assets/triad-cockpit.webp",
-          "w": 1600,
-          "h": 1000,
-          "alt": "Cockpit de TRIAD : quatre affirmations de la DSI sur quatre sont contredites par la configuration réelle, avec la liste des ruptures classées par gravité",
-          "caption": "Le cockpit de TRIAD : les contradictions trouvées, classées par gravité"
+        "palm": "Duo",
+        "tag": "Hackathon Kaoly, en duo"
+      },
+      {
+        "name": "SlideBank",
+        "tagline": "Une banque en ligne à défendre contre les autres équipes",
+        "context": "Paris AI Hackathon, édition cybersécurité",
+        "logos": [],
+        "kind": "solo",
+        "desc": "Un hackathon où chaque équipe monte une banque en ligne avec un chatbot IA, attaque celles des autres et défend la sienne. J'ai construit SlideBank seul, en une journée : tout se passe côté serveur, et le chatbot ne peut choisir qu'entre cinq actions.",
+        "tags": [
+          "Node.js",
+          "SQLite",
+          "Mistral",
+          "Caddy",
+          "AWS EC2",
+          "OWASP"
+        ],
+        "period": "12 déc. 2026",
+        "highlights": [
+          "461 contrôles avant le jeu, 0 échec",
+          "Aucune attaque technique réussie pendant la défense"
+        ],
+        "slug": "slidebank",
+        "cats": [
+          "cyber",
+          "ia"
+        ],
+        "status": "done",
+        "key": "slidebank",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "cover": {
+          "src": "/assets/pixel-slidebank.svg",
+          "w": 840,
+          "h": 525,
+          "art": true,
+          "alt": "Dessin en pixels : une banque au centre d'un cercle en pointillé qui arrête les attaques venues de tous les côtés"
         },
-        "photo": {
-          "stem": "ecoute",
-          "sizes": [
-            800,
-            1400
+        "story": [
+          [
+            "Le jeu",
+            "Chaque équipe reçoit le même cahier des charges : une banque en ligne, avec des comptes clients et un chatbot IA qui fait les virements. L'après-midi se joue en deux mi-temps : on attaque les banques des autres équipes, puis on défend la sienne. Le score, c'est l'argent qui reste sur les comptes des clients."
           ],
-          "w": 1400,
-          "h": 934,
-          "alt": "Ethan Blombou écoute une discussion d'équipe, un ordinateur portable contre lui",
-          "caption": "Hackathon Deloitte × Google Cloud"
-        },
-        "card": {
-          "src": "/assets/photos/ecoute-1400.webp",
-          "w": 1400,
-          "h": 934,
-          "alt": "Ethan Blombou écoute une discussion d'équipe, un ordinateur portable contre lui",
-          "bleed": true,
-          "focus": "50% 8%"
-        },
-        "award": {
-          "event": "Hackathon Deloitte × Google Cloud",
-          "detail": "18 novembre 2026",
-          "tag": "Deloitte × Google Cloud"
-        }
+          [
+            "Ma banque",
+            "Une banque volontairement simple, en Node.js sans dépendance : tout est calculé côté serveur, le navigateur ne reçoit aucun script, et les droits de chaque utilisateur sont vérifiés à chaque action. Avant le jeu, je l'ai passée à 461 contrôles automatiques (web, chatbot, manipulation de requêtes) : aucun échec, après seize failles trouvées et corrigées en route."
+          ],
+          [
+            "Le chatbot",
+            "Le modèle Mistral ne fait que comprendre la demande. Il choisit parmi cinq actions, c'est le serveur qui les exécute, et c'est le code, pas le modèle, qui lit le « oui » de confirmation. Si le modèle tombe, des règles simples prennent le relais."
+          ],
+          [
+            "La défense",
+            "Pendant l'heure et demie de défense, environ 1 760 requêtes et quelque 75 tentatives d'injection sur le chatbot : aucune attaque technique n'a percé. Les seuls 5,38 € sortis, sur 55 000 € fictifs, l'ont été pendant des tests du jury. J'ai déployé des correctifs en direct, puis gelé les virements le temps de comprendre."
+          ],
+          [
+            "Ce que j'en retiens",
+            "Une IA qui touche à de l'argent doit proposer, jamais décider. Et mieux vaut attaquer soi-même son produit avant que les autres le fassent."
+          ]
+        ],
+        "flow": [
+          [
+            "Banque",
+            "Node.js + SQLite",
+            "Rendue côté serveur, aucun JavaScript envoyé au navigateur."
+          ],
+          [
+            "Chatbot",
+            "Mistral",
+            "Cinq actions possibles, exécutées par le serveur."
+          ],
+          [
+            "Contrôles",
+            "461 tests, 0 échec",
+            "Sept batteries, dont OWASP web et LLM."
+          ],
+          [
+            "Défense",
+            "En direct",
+            "Des correctifs, puis le gel des virements."
+          ]
+        ],
+        "palm": "Solo",
+        "tag": "Hackathon Paris AI cyber, en solo"
       },
       {
         "name": "Attest",
-        "tagline": "Auditeur de conformité DORA",
+        "tagline": "Une IA qui vérifie les protections informatiques d'une banque",
         "context": "Hackathon Meta · nov. 2026",
         "logos": [
           [
@@ -1177,7 +808,7 @@
           ]
         ],
         "kind": "solo",
-        "desc": "Un agent IA qui audite les systèmes d'une banque au regard de DORA : il les teste en lecture seule, scelle et masque les preuves, soumet les corrections à validation, reteste, puis rédige le rapport.",
+        "desc": "Un agent IA contrôle les systèmes d'une banque pour DORA, le règlement européen : il les teste sans rien modifier, scelle et masque les preuves, soumet les corrections à validation, reteste, puis rédige le rapport.",
         "tags": [
           "Python",
           "Muse Spark",
@@ -1186,11 +817,7 @@
         ],
         "url": "https://github.com/BuildRunnerFr/attest",
         "period": "Nov. 2026",
-        "highlights": [
-          "Tests en lecture seule",
-          "Preuves scellées et masquées",
-          "Chaîne de preuve par contrôle"
-        ],
+        "highlights": [],
         "slug": "attest",
         "cats": [
           "ia",
@@ -1201,8 +828,8 @@
         "cover": {
           "src": "/assets/attest-rapport.webp",
           "w": 1600,
-          "h": 1156,
-          "alt": "Rapport d'audit généré par Attest pour une banque fictive : opinion « Insuffisant » au constat puis « À améliorer » après remédiation, sept contrôles testés, six constats"
+          "h": 990,
+          "alt": "Rapport d'audit généré par Attest pour une banque fictive : opinion « Insuffisant » au constat puis « À améliorer » après remédiation, sept contrôles testés"
         },
         "key": "attest",
         "start": "2026-10-30",
@@ -1219,13 +846,15 @@
           ],
           [
             "Ce que ça donne",
-            "Sur un audit de démonstration, avec une banque fictive : 7 contrôles testés, 6 défauts trouvés, 5 corrigés puis revérifiés, en 62 secondes et pour 0,13 dollar."
+            "Sur un audit de démonstration, avec une banque fictive : 7 contrôles testés, 6 défauts trouvés, 5 corrigés puis revérifiés, en 62 à 87 secondes selon l'essai, pour environ 0,13 dollar."
           ],
           [
             "Le contexte",
             "Un projet mené seul, pour le hackathon mondial de Meta destiné aux développeurs."
           ]
-        ]
+        ],
+        "palm": "Solo",
+        "tag": "Hackathon Meta, en solo"
       },
       {
         "name": "European AI Championship 2026",
@@ -1242,11 +871,7 @@
         ],
         "url": "https://github.com/BuildRunnerFr/epi84-european-ai-championship-2026",
         "period": "21-22 nov. 2026",
-        "highlights": [
-          "Tatouage : 0,762 au classement public",
-          "Unlearning : 0,324 au classement public",
-          "22 heures, un nœud de 4 GPU"
-        ],
+        "highlights": [],
         "slug": "european-ai-championship",
         "cats": [
           "ia",
@@ -1258,7 +883,8 @@
           "src": "/assets/photos/eaic-salle-1200.webp",
           "w": 1200,
           "h": 800,
-          "alt": "Grande salle où des équipes travaillent sur leurs ordinateurs portables autour de tables blanches"
+          "alt": "Grande salle où des équipes travaillent sur leurs ordinateurs portables autour de tables blanches",
+          "bleed": true
         },
         "key": "eaic",
         "rank": {
@@ -1290,45 +916,94 @@
         }
       },
       {
-        "name": "Clair",
-        "tagline": "Suivi financier personnel",
-        "context": "Application web",
+        "key": "tac",
+        "slug": "tac",
         "logos": [],
         "kind": "personal",
-        "desc": "Comptes bancaires en lecture seule, dépenses classées et assistant en langage naturel. Je l'ai créé d'abord pour gérer mes finances personnelles ; si vous voulez l'utiliser, faites-vous plaisir.",
+        "cats": [
+          "web",
+          "ia"
+        ],
+        "status": "live",
+        "name": "Tac",
+        "tagline": "Un mot en commentaire, et le lien arrive en message privé",
+        "context": "Application web, en service",
+        "period": "Depuis déc. 2026",
+        "tag": "Projet personnel",
+        "tags": [
+          "TypeScript",
+          "React",
+          "Cloudflare Workers",
+          "D1",
+          "API Instagram"
+        ],
+        "desc": "Mon robot Instagram. Quelqu'un écrit un mot sous une de mes vidéos : Tac lui envoie le lien en message privé, puis lui répond sous son commentaire. Il travaille tout seul depuis le 28 décembre 2026.",
+        "highlights": [],
+        "cover": {
+          "src": "/assets/pixel-tac.svg",
+          "w": 840,
+          "h": 525,
+          "art": true,
+          "alt": "Dessin en pixels : un commentaire sort d'un téléphone qui montre une vidéo, un petit robot sourit au milieu, et une enveloppe vole vers un second téléphone où un message privé vient d'arriver"
+        },
+        "story": [
+          [
+            "Le problème",
+            "« Écris ce mot en commentaire et je t'envoie le lien » : à la main, ça devient vite intenable. Le service que j'utilisais signait mes messages à son nom, et une société de plus avait accès à mon compte."
+          ],
+          [
+            "Ce que fait Tac",
+            "Chaque minute, il lit les nouveaux commentaires. S'il reconnaît le mot, il envoie le lien, répond sous le commentaire et range la personne dans mes contacts. Il met aussi de côté les messages qui méritent une vraie réponse de ma part."
+          ],
+          [
+            "Les garde-fous",
+            "Quelqu'un qui recommente ne reçoit pas le lien deux fois, et Tac se tait dès qu'on lui écrit « stop » ou que je reprends la conversation. Essai sur un faux Instagram : 300 commentaires en une heure, 300 liens envoyés, aucun doublon."
+          ],
+          [
+            "Avec Claude",
+            "Je peux demander à Claude de lire les commentaires et de préparer une réponse. Je vois le message reçu et le texte exact : rien ne part sans mon accord."
+          ]
+        ],
+        "shot": {
+          "src": "/assets/tac-accueil.webp",
+          "w": 1440,
+          "h": 900,
+          "alt": "Accueil de Tac : le temps gagné, la meilleure heure pour publier, le lien préféré, puis la liste des automatisations avec leur taux de clic",
+          "caption": "L'accueil de Tac, avec un compte et des chiffres inventés"
+        }
+      },
+      {
+        "name": "Clair",
+        "tagline": "Suivi financier personnel",
+        "context": "Application web, pour mon usage personnel",
+        "logos": [],
+        "kind": "personal",
+        "desc": "Comptes bancaires en lecture seule, dépenses classées et assistant en langage naturel. Je l'ai créé pour gérer mes propres finances.",
         "tags": [
           "Next.js",
           "TypeScript",
           "Supabase"
         ],
-        "url": "https://github.com/BuildRunnerFr/clair",
         "period": "Août à sept. 2026",
-        "highlights": [
-          "Comptes en lecture seule",
-          "Dépenses classées",
-          "Assistant en langage naturel"
-        ],
+        "highlights": [],
         "slug": "clair",
         "cats": [
           "web"
         ],
         "status": "done",
-        "repo": "clair",
         "cover": {
-          "src": "/assets/clair-accueil-fr.webp",
+          "src": "/assets/clair-tableau-fr.webp",
           "w": 1600,
-          "h": 1000,
-          "focus": "50% 0%",
-          "alt": "Page d'accueil de Clair, avec un tableau de bord aux chiffres d'exemple : dépenses du mois, reste du budget, courbe du solde et dépenses par catégorie"
+          "h": 966,
+          "alt": "Tableau de bord de Clair, avec des chiffres d'exemple : dépenses du mois, reste du budget, courbe du solde, dépenses par catégorie et six derniers mois"
         },
         "key": "clair",
         "start": "2026-08-14",
         "end": "2026-09-14",
-        "site": "https://clairfinances.com",
         "story": [
           [
             "Pourquoi",
-            "Je l'ai créé d'abord pour gérer mes finances personnelles : voir d'un coup d'œil où part l'argent."
+            "Je l'ai créé pour gérer mes propres finances : voir d'un coup d'œil où part l'argent."
           ],
           [
             "Ce que ça fait",
@@ -1338,7 +1013,8 @@
             "L'assistant",
             "On peut aussi poser une question en français, par exemple « combien ai-je dépensé en restaurants ce mois-ci ? », et obtenir la réponse."
           ]
-        ]
+        ],
+        "tag": "Projet personnel"
       },
       {
         "name": "TurtleScope",
@@ -1346,11 +1022,7 @@
         "context": "Stage à la SEATRU, Universiti Malaysia Terengganu",
         "period": "Mai à août 2026",
         "desc": "Les visiteurs de l'île s'enregistrent à leur arrivée par un portail Wi-Fi captif, sur un Raspberry Pi installé sur place. L'équipe voit en direct qui est présent, avec des statistiques pour ses rapports.",
-        "highlights": [
-          "Portail Wi-Fi captif",
-          "Raspberry Pi sur l'île",
-          "Présences en direct"
-        ],
+        "highlights": [],
         "note": "Le dépôt de référence appartient à la SEATRU et reste privé.",
         "slug": "turtlescope",
         "cats": [
@@ -1381,11 +1053,11 @@
           "w": 960,
           "h": 1202,
           "alt": "Une dizaine de bébés tortues couverts de sable dans une caisse jaune",
-          "focus": "50% 55%"
+          "focus": "50% 55%",
+          "bleed": true
         },
         "gallery": "seatru",
         "key": "turtlescope",
-        "tile": "logo",
         "story": [
           [
             "Le contexte",
@@ -1399,26 +1071,12 @@
             "Sur place",
             "Le tout tourne sur un Raspberry Pi, un ordinateur de la taille d'une carte de crédit, installé sur l'île."
           ]
-        ]
+        ],
+        "tag": "Stage en Malaisie"
       }
     ],
-    "more": [
-      [
-        "Pipeline de production vidéo automatisé",
-        "Claude API, FFmpeg, Whisper"
-      ],
-      [
-        "Détection d'anomalies sur lignes ADSL/VDSL2",
-        "Python"
-      ],
-      [
-        "Infrastructure réseau sécurisée",
-        "Active Directory, pfSense, Suricata, SIEM, simulations d'attaque avec Caldera"
-      ]
-    ],
     "palmares": {
-      "title": "Sept hackathons en sept semaines",
-      "solo": "projet solo, sans classement",
+      "title": "Mes hackathons",
       "items": [
         [
           "attest",
@@ -1434,7 +1092,7 @@
           "eaic",
           "21-22 nov.",
           "European AI Championship",
-          "Unlearning et watermarking"
+          "Sécurité de l'IA"
         ],
         [
           "deezer",
@@ -1457,7 +1115,8 @@
           "Kaoly"
         ]
       ]
-    }
+    },
+    "credits": "en crédits"
   },
   "skills": {
     "eyebrow": "Compétences",
@@ -1468,11 +1127,11 @@
         "name": "IA et agents",
         "items": [
           [
-            "Claude",
+            "Claude · Claude Code",
             "claude"
           ],
           [
-            "ChatGPT",
+            "Mistral",
             ""
           ],
           [
@@ -1484,16 +1143,12 @@
             ""
           ],
           [
-            "Microsoft Copilot Studio",
+            "Copilot Studio",
             ""
           ],
           [
             "PyTorch",
             "pytorch"
-          ],
-          [
-            "Mistral",
-            ""
           ],
           [
             "Langfuse",
@@ -1514,15 +1169,7 @@
             "pandas"
           ],
           [
-            "NumPy",
-            "numpy"
-          ],
-          [
             "SQL",
-            ""
-          ],
-          [
-            "Alteryx",
             ""
           ],
           [
@@ -1534,54 +1181,30 @@
             ""
           ],
           [
-            "MongoDB",
-            "mongodb"
-          ],
-          [
-            "Statistiques et probabilités",
+            "Alteryx",
             ""
           ]
         ]
       },
       {
         "key": "dev",
-        "name": "Langages et développement",
+        "name": "Développement",
         "items": [
-          [
-            "C",
-            "c"
-          ],
-          [
-            "C++",
-            "cplusplus"
-          ],
-          [
-            "Java",
-            ""
-          ],
           [
             "TypeScript",
             "typescript"
           ],
           [
-            "JavaScript",
-            "javascript"
-          ],
-          [
-            "Bash",
-            "gnubash"
-          ],
-          [
-            "HTML · CSS",
-            "html5"
+            "Next.js",
+            "nextdotjs"
           ],
           [
             "FastAPI",
             "fastapi"
           ],
           [
-            "Next.js",
-            "nextdotjs"
+            "Bash",
+            "gnubash"
           ],
           [
             "Git",
@@ -1590,55 +1213,21 @@
           [
             "GitHub Actions",
             "githubactions"
-          ],
-          [
-            "GitLab",
-            "gitlab"
-          ]
-        ]
-      },
-      {
-        "key": "net",
-        "name": "Réseaux et télécoms",
-        "items": [
-          [
-            "TCP/IP",
-            ""
-          ],
-          [
-            "OSPF",
-            ""
-          ],
-          [
-            "BGP",
-            ""
-          ],
-          [
-            "VLAN",
-            ""
-          ],
-          [
-            "DNS",
-            ""
-          ],
-          [
-            "VPN",
-            ""
-          ],
-          [
-            "Fibre optique",
-            ""
-          ],
-          [
-            "Wireshark",
-            "wireshark"
           ]
         ]
       },
       {
         "key": "sec",
-        "name": "Cybersécurité",
+        "name": "Réseaux et cybersécurité",
         "items": [
+          [
+            "Routage OSPF · BGP",
+            ""
+          ],
+          [
+            "Wireshark",
+            "wireshark"
+          ],
           [
             "Splunk",
             "splunk"
@@ -1648,23 +1237,11 @@
             "elastic"
           ],
           [
-            "Suricata",
-            ""
-          ],
-          [
             "pfSense",
             "pfsense"
           ],
           [
-            "Stormshield",
-            ""
-          ],
-          [
             "Active Directory",
-            ""
-          ],
-          [
-            "PKI et cryptographie",
             ""
           ],
           [
@@ -1672,15 +1249,7 @@
             ""
           ],
           [
-            "Caldera",
-            ""
-          ],
-          [
             "Conformité NIS2 · DORA",
-            ""
-          ],
-          [
-            "CTF",
             ""
           ]
         ]
@@ -1694,24 +1263,20 @@
             "googlecloud"
           ],
           [
-            "Cloud Run",
-            ""
-          ],
-          [
-            "Terraform",
-            "terraform"
+            "Cloudflare",
+            "cloudflare"
           ],
           [
             "Docker",
             "docker"
           ],
           [
-            "Linux",
-            "linux"
+            "Terraform",
+            "terraform"
           ],
           [
-            "Virtualisation",
-            ""
+            "Linux",
+            "linux"
           ]
         ]
       }
@@ -1720,39 +1285,15 @@
   "stats": {
     "eyebrow": "En chiffres",
     "title": "Ce que dit mon GitHub.",
-    "tiles": [
-      [
-        "{repos}",
-        "dépôts",
-        "dont {public} publics"
-      ],
-      [
-        "{contributions}",
-        "contributions",
-        "sur les douze derniers mois"
-      ],
-      [
-        "{langs}",
-        "langages",
-        "dans mes dépôts"
-      ],
-      [
-        "{best}",
-        "contributions en un jour",
-        "le {best_date}"
-      ]
-    ],
-    "activity": "Activité depuis l'ouverture du compte, en {opened}",
-    "activity_label": "{contributions} contributions sur {active} jours actifs depuis {opened}",
-    "activity_note": "Chaque case est un jour. Les pics de novembre et de décembre correspondent à mes sept hackathons et à NodeHop.",
+    "activity": "Activité, jour par jour",
+    "activity_label": "Plus de {contributions} contributions sur {active} jours actifs depuis {opened}",
+    "activity_note": "Chaque case est un jour. Les pics de novembre et de décembre correspondent à mes hackathons et à NodeHop.",
     "languages": "Langages dans mes dépôts",
     "languages_note": "Moyenne par dépôt, dépôts privés compris.",
     "other": "autres",
     "less": "moins",
     "more": "plus",
-    "gantt": "Chronologie des projets",
-    "gantt_note": "Dates des projets quand elles sont connues, sinon du premier commit au dernier push du dépôt. Les dépôts privés apparaissent sans leur nom.",
-    "gantt_label": "Chronologie de mes projets, de {start} à {end}"
+    "lead": "Plus de {contributions} contributions depuis {opened}, publiques et privées, et {repos} dépôts, dont {public} publics. Relevé le {synced}."
   },
   "life": {
     "eyebrow": "À côté",
@@ -1784,10 +1325,6 @@
         "text": "Et investissement personnel."
       }
     ],
-    "play": {
-      "name": "Mon parcours, version jeu",
-      "text": "Une discussion à choix, puis une carte à explorer."
-    },
     "shelf": {
       "name": "Mangas et animés",
       "text": "Les séries que j'ai lues ou vues.",
@@ -1936,15 +1473,14 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Un stage, un projet, un hackathon ? Écrivons-nous.",
-    "text": "Je réponds volontiers aux recruteurs comme aux personnes qui construisent dans l'IA agentique, le ML ou la data.",
+    "title": "Un projet, un hackathon ? Écrivons-nous.",
+    "text": "Je réponds volontiers aux recruteurs et à tous ceux qui ont un projet.",
     "email_label": "E-mail",
     "linkedin": "LinkedIn",
     "github": "GitHub"
   },
   "footer": {
-    "note": "Les logos et marques cités appartiennent à leurs détenteurs respectifs.",
-    "made": "Site statique, fait main."
+    "note": "Les logos et marques cités appartiennent à leurs détenteurs respectifs."
   },
   "journey": {
     "eyebrow": "Parcours",
@@ -1961,20 +1497,6 @@
     "progress": "En préparation",
     "see": "Voir le projet",
     "items": [
-      {
-        "icon": "trophy",
-        "name": "3e place, hackathon Mistral AI × ClickHouse",
-        "by": "Décembre 2026 · avec Amnesia",
-        "state": "earned",
-        "project": "amnesia"
-      },
-      {
-        "icon": "trophy",
-        "name": "2e place, hackathon Deloitte × Google Cloud",
-        "by": "Novembre 2026 · avec TRIAD",
-        "state": "earned",
-        "project": "triad"
-      },
       {
         "badge": "python-essentials-1",
         "name": "Python Essentials 1",

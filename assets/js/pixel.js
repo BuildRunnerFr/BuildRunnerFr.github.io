@@ -23,7 +23,7 @@
 
   var grid = null, shades = [], accent = '#5b4ff0';
   var gx = 0, gy = 0;               // centre de la lueur, en cases
-  var goal = -1, path = [], pathCost = 0, pathTurns = 0;
+  var goal = -1, path = [];
   var pointerOn = false, visible = true, raf = 0, born = 0, lastW = 0, nextWander = 0, capAt = 0;
 
   canvas.setAttribute('aria-hidden', 'true');
@@ -218,9 +218,6 @@
     if (best < 0 || best === goal) return;
     goal = best;
     path = shortest(goal);
-    pathCost = path.length ? g.dist[goal] : 0;
-    pathTurns = 1;
-    for (var k = 2; k < path.length; k++) if (path[k] - path[k - 1] !== path[k - 1] - path[k - 2]) pathTurns++;
     caption();
   }
 
@@ -229,9 +226,8 @@
     var now = performance.now();
     if (now - capAt < 140) return;
     capAt = now;
-    var words = (cap.getAttribute('data-hop') || 'hop|hops').split('|');
-    var tpl = cap.getAttribute(pointerOn ? 'data-you' : 'data-auto') || '';
-    capText.textContent = tpl.replace('{hops}', pathTurns + ' ' + (pathTurns > 1 ? words[1] : words[0])).replace('{cost}', Math.round(pathCost));
+    var say = cap.getAttribute(pointerOn ? 'data-you' : 'data-idle') || '';
+    if (capText.textContent !== say) capText.textContent = say;
   }
 
   function draw(now) {

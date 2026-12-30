@@ -37,21 +37,6 @@
     });
   });
 
-  /* Apparitions au défilement */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    each(reveals, function (el) { el.classList.add('is-in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    each(reveals, function (el) { io.observe(el); });
-  }
-
   /* Lien de navigation actif */
   var navLinks = {};
   each(document.querySelectorAll('[data-nav]'), function (a) { navLinks[a.dataset.nav] = a; });
@@ -69,11 +54,11 @@
   }
 
   /* Parcours : le fil se colore à mesure qu'on descend */
-  var steps = document.querySelectorAll('.step[data-kind]');
+  var steps = document.querySelectorAll('.step');
   function setSteps() {
     var line = window.innerHeight * 0.62;
     each(steps, function (st) {
-      if (st.offsetParent !== null) st.classList.toggle('is-past', st.getBoundingClientRect().top < line);
+      st.classList.toggle('is-past', st.getBoundingClientRect().top < line);
     });
   }
 
@@ -83,30 +68,6 @@
     var max = root.scrollHeight - window.innerHeight;
     if (bar) bar.style.setProperty('--sp', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
     root.classList.toggle('is-scrolled', window.scrollY > 8);
-  }
-
-  /* Chiffres : ils comptent jusqu'à leur valeur quand ils apparaissent */
-  var counters = document.querySelectorAll('[data-count]');
-  if (!reduce && 'IntersectionObserver' in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        var end = parseInt(el.dataset.count, 10);
-        var start = null;
-        cio.unobserve(el);
-        if (!(end > 0)) return;
-        function step(ts) {
-          if (start === null) start = ts;
-          var k = Math.min(1, (ts - start) / 1200);
-          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-          if (k < 1) requestAnimationFrame(step);
-        }
-        el.textContent = '0';
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.6 });
-    each(counters, function (el) { cio.observe(el); });
   }
 
   /* Boutons aimantés : ils suivent très légèrement le pointeur */
@@ -140,46 +101,6 @@
   setActive();
   setSteps();
   setProgress();
-
-  /* Filtres : onglets du parcours, catégories des projets */
-  function chipGroup(buttons, apply) {
-    each(buttons, function (btn) {
-      btn.addEventListener('click', function () {
-        each(buttons, function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        apply(btn);
-      });
-    });
-  }
-  chipGroup(document.querySelectorAll('.chipbtn[data-tab]'), function (btn) {
-    var kind = btn.dataset.tab, last = null;
-    each(steps, function (st) {
-      st.hidden = kind !== 'all' && st.dataset.kind !== kind;
-      st.classList.add('is-in');
-      st.classList.remove('is-last');
-      if (!st.hidden) last = st;
-    });
-    if (last) last.classList.add('is-last');
-    setSteps();
-  });
-  var cards = document.querySelectorAll('.pc[data-cats]');
-  chipGroup(document.querySelectorAll('.chipbtn[data-cat]'), function (btn) {
-    var cat = btn.dataset.cat;
-    each(cards, function (card) {
-      card.hidden = cat !== 'all' && card.dataset.cats.split(' ').indexOf(cat) < 0;
-      card.classList.add('is-in');
-    });
-  });
-
-  /* Thème clair ou sombre : celui du système par défaut, puis le choix du visiteur, retenu d'une visite à l'autre */
-  var themeBtn = document.querySelector('[data-theme-toggle]');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      var next = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) { /* le choix vaut pour cette visite */ }
-    });
-  }
 
   /* Copier l'adresse e-mail */
   var copy = document.querySelector('.copy');
@@ -257,7 +178,7 @@
     });
   }
 
-  /* Lignes qui défilent (compétences, étagère de mangas) : en boucle, à vitesse constante, une ligne sur deux dans l'autre sens.
+  /* Étagère de mangas : elle défile en boucle, à vitesse constante.
      On peut les faire défiler à la main : glisser à la souris ou au doigt (avec un peu d'élan), molette horizontale,
      flèches de l'étagère. Au survol, la ligne ralentit jusqu'à s'arrêter.
      Les copies qui font la boucle ne sont créées que lorsque la ligne approche de l'écran : une image copiée se
