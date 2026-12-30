@@ -19,7 +19,7 @@ SITE = "https://ethanblombou.com"
 EMAIL = "ethancte@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/ethan-blombou"
 GITHUB = "https://github.com/BuildRunnerFr"
-CV = ""        # remettre "/assets/cv-ethan-blombou.pdf" pour réafficher les deux boutons
+CV = "/assets/cv-ethan-blombou.pdf"   # "" cache les deux boutons du CV
 SECTIONS = ["projects", "about", "journey", "skills", "stats", "life", "contact"]
 THEME = "#ffffff"             # couleur de la barre du navigateur sur téléphone
 
@@ -234,7 +234,7 @@ def shell(c, *, title, description, path, alt_path, body, home, page="home", ext
     fr_path, en_path = (path, alt_path) if lang == "fr" else (alt_path, path)
     nav_links = "".join(f'<li><a href="{"" if s == "contact" else home}#{s}" data-nav="{s}">{c["nav"][s]}</a></li>' for s in SECTIONS)
     script_tags = "".join(f'<script src="{asset(f"/assets/js/{s}.js")}" defer></script>' for s in scripts)
-    cv_button = f'      <a class="tool tool--cv" href="{CV}" download>{ui["cv_short"]}{SVG["down"]}</a>\n' if CV else ""
+    cv_button = f'      <a class="tool tool--cv" href="{asset(CV)}" download>{ui["cv_short"]}{SVG["down"]}</a>\n' if CV else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -304,7 +304,7 @@ def night(c, title, text=""):
     """Le contact : sous l'horizon, dans la nuit. Le même en bas de toutes les pages."""
     ui, ct = c["ui"], c["contact"]
     text_html = f'<p class="night__text">{text}</p>' if text else ""
-    cv_link = f'        <li><a class="link" href="{CV}" download>{SVG["down"]}{ui["cv"]}<span class="link__handle">{ui["cv_note"]}</span></a></li>\n' if CV else ""
+    cv_link = f'        <li><a class="link" href="{asset(CV)}" download>{SVG["down"]}{ui["cv"]}<span class="link__handle">{ui["cv_note"]}</span></a></li>\n' if CV else ""
     return f"""  <section class="night" id="contact" aria-labelledby="contact-title">
     <div class="horizon" aria-hidden="true"></div>
     <div class="wrap night__in">
