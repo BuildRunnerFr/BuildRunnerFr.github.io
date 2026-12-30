@@ -158,9 +158,9 @@ SVG = {
 # ---------- graphiques ----------
 
 def heatmap(days, months):
-    """Calendrier d'activité : une colonne par semaine, une case par jour."""
+    """Calendrier d'activité : une colonne par semaine, du dimanche au samedi comme sur GitHub, une case par jour."""
     first = date.fromisoformat(days[0][0])
-    pad = first.weekday()  # lundi = 0
+    pad = (first.weekday() + 1) % 7  # dimanche = 0
     cell, gap = 13, 3
     cols = (pad + len(days) + 6) // 7
     rects, labels, seen = [], [], set()
@@ -406,8 +406,10 @@ def home(c, gh):
         + "".join(palm_item(*it) for it in pm["items"]) + "</ol></div>"
     )
 
-    # projets : une carte par projet, qui ouvre sa page. Un grand, puis des rangées de deux et de trois
-    wide = {1, 2, 3, 4}
+    # projets : une carte par projet, qui ouvre sa page. Un grand, quatre moyens, des rangées de trois,
+    # et des moyens pour finir si la dernière rangée de trois n'est pas pleine
+    last = len(projects) - 1
+    wide = {1, 2, 3, 4} | set(range(last + 1 - {0: 0, 1: 4, 2: 2}[(last - 4) % 3], last + 1))
 
     def card(p, i):
         feat = bool(p.get("spotlight"))
@@ -558,7 +560,7 @@ def home(c, gh):
 
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
-      {shead(pr["title"], "projects-title", pr["intro"])}
+      {shead(pr["title"], "projects-title")}
       {palmares}
       <ul class="pcs">{cards}
       </ul>

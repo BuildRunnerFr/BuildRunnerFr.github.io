@@ -245,7 +245,13 @@ html:not(.js) .netcap { display: none; }
   .pc--feat .pc__link { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 3.2rem); padding: 0.9rem; background: var(--wash); border-radius: calc(var(--r) + 0.9rem); }
   .pc--feat .pc__body { padding: 1rem 1rem 1rem 0; }
 }
-/* une rangée de deux, une de trois, une de deux, une de trois */
+/* tablette : un projet seul sur la dernière rangée la remplit, le texte à droite de l'image */
+@media (min-width: 640px) and (max-width: 999px) {
+  .pc:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .pc:last-child:nth-child(even) .pc__link { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.4rem, 3vw, 2.4rem); }
+  .pc:last-child:nth-child(even) .pc__body { padding-top: 0; }
+}
+/* ordinateur : des rangées de deux et de trois, choisies dans build.py pour que la dernière soit pleine */
 @media (min-width: 1000px) {
   .pcs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .pc { grid-column: span 2; }
